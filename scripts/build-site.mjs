@@ -89,6 +89,7 @@ const BOOKS = [
       'ch07_sft.md',
       'ch08_dpo.md',
       'ch09_rl.md',
+      'ch10_distill.md',
     ],
   },
   {

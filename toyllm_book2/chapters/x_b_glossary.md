@@ -15,7 +15,7 @@
 | 基于人类反馈的强化学习 | Reinforcement Learning from Human Feedback，简称RLHF | 先训奖励模型，再用强化学习让模型追高分 | 第一章、第八章 |
 | 直接偏好优化 | Direct Preference Optimization，简称DPO | 绕过奖励模型，直接在成对的回答上训练 | 第一章、第八章 |
 | 强化学习 | Reinforcement Learning | 不给标准答案，只在模型答完之后告诉它好不好 | 第一章、第八章、第九章 |
-| 蒸馏 | Distillation | 让大模型当老师，把它会的东西教给小模型 | 第一章 |
+| 蒸馏 | Distillation | 让大模型当老师，把它会的东西教给小模型 | 第一章、第十章 |
 | LoRA | Low-Rank Adaptation | 冻住原来的权重，只训练旁边加上的一小部分参数 | 第一章 |
 | Chinchilla法则 | Chinchilla Scaling Law | 算力固定时，训练的词元数取参数量的20倍左右最划算 | 第一章、第六章 |
 | 合成数据 | Synthetic Data | 让能力强的大模型按指定的主题和风格批量写出来的数据 | 第二章 |
@@ -103,3 +103,6 @@
 | 冷启动 | Cold Start | 强化学习之前的一次短SFT，让模型至少偶尔做对 | 第九章 |
 | GRPO | Group Relative Policy Optimization | 每道题写一组回答，用组内平均当基准，不需要价值模型 | 第九章 |
 | 优势 | Advantage | 一个回答比同组平均好多少，减去组内平均再除以组内标准差 | 第九章 |
+| logit蒸馏 | Logit Distillation | 学生学老师在每个位置上的完整概率分布，要求两边词表一样 | 第十章 |
+| 序列级蒸馏 | Sequence-Level Distillation | 老师把回答写出来，学生在上面做SFT | 第十章 |
+| 左补齐 | Left Padding | 一批长短不一的提示词在左边补齐，回答从同一列开始写 | 第十章 |

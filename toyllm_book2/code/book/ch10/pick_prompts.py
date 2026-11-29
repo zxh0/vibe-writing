@@ -32,7 +32,7 @@ import pyarrow.parquet as pq
 from tokenizers import Tokenizer
 
 from chat_template import TOKENIZER, ChatTemplate
-from config import DATA
+from config import CODE, DATA
 
 BASE = "https://huggingface.co/datasets/HuggingFaceTB/smol-smoltalk/resolve/main/data"
 RAW = DATA / "smol-smoltalk"
@@ -117,8 +117,9 @@ def main():
     for split, files in names.items():
         records = []
         for name in files:
-            print(f"下载 {name} ...", flush=True)
-            download(f"{BASE}/{name}", args.raw / name)
+            if not (args.raw / name).exists():
+                print(f"下载 {name} ...", flush=True)
+                download(f"{BASE}/{name}", args.raw / name)
             records += pq.read_table(args.raw / name).to_pylist()
         n = args.n_val if split == "val" else args.n
         out, status = pick(chat, records, n, args.seed, split, seen)
@@ -130,14 +131,15 @@ def main():
             print(f"  {s}{' ' * (18 - width(s))}{c:>7,}  {c / n_seen:6.1%}")
         items = [f"{s} {c:,}" for s, c in
                  Counter(p["source"] for p in out).most_common()]
-        for k in range(0, len(items), 3):       # 一行三个，免得太宽
-            print(("  来源：" if k == 0 else " " * 8) + "，".join(items[k:k + 3]))
+        for k in range(0, len(items), 2):       # 一行两个，免得太宽
+            print(("  来源：" if k == 0 else " " * 8) + "，".join(items[k:k + 2]))
 
     path = args.out / "prompts.jsonl"
     with path.open("w") as f:
         for p in picked:
             f.write(json.dumps(p, ensure_ascii=False) + "\n")
-    print(f"写到 {path}")
+    shown = path.relative_to(CODE) if path.is_relative_to(CODE) else path
+    print(f"写到 {shown}")
 
 
 if __name__ == "__main__":

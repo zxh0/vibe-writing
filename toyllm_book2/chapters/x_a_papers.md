@@ -20,6 +20,8 @@
 | 2025 | 《DeepSeek-R1: Incentivizing Reasoning Capability in LLMs via Reinforcement Learning》（arXiv:2501.12948） | 用可验证的奖励做强化学习，练出思考模型；先冷启动再强化学习 | 第九章 |
 | 2024 | 《DeepSeekMath: Pushing the Limits of Mathematical Reasoning in Open Language Models》（arXiv:2402.03300） | GRPO，以及它用的KL估计 | 第九章 |
 | 2025 | 《Does Reinforcement Learning Really Incentivize Reasoning Capacity in LLMs Beyond the Base Model?》（arXiv:2504.13837） | 强化学习让pass@1涨，可 $k$ 很大时，pass@k反而不如强化学习之前 | 第九章 |
+| 2015 | 《Distilling the Knowledge in a Neural Network》（arXiv:1503.02531） | logit蒸馏：学生学老师的完整概率分布 | 第十章 |
+| 2016 | 《Sequence-Level Knowledge Distillation》（arXiv:1606.07947） | 序列级蒸馏：老师写出回答，学生在上面训练 | 第十章 |
 
 ## 其他资料
 

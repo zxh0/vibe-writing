@@ -107,7 +107,8 @@ def main():
                 [{"role": "user", "content": p["prompt"]}], tokenize=False,
                 add_generation_prompt=True, enable_thinking=False)
                 for p in batch]
-            enc = tok(texts, return_tensors="pt", padding=True).to(args.device)
+            enc = tok(texts, return_tensors="pt", padding=True)
+            enc = enc.to(args.device)
             with torch.no_grad():
                 out = model.generate(
                     **enc, max_new_tokens=args.max_new, do_sample=True,
