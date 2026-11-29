@@ -17,7 +17,7 @@
 | 强化学习 | Reinforcement Learning | 不给标准答案，只在模型答完之后告诉它好不好 | 第一章、第八章、第九章 |
 | 蒸馏 | Distillation | 让大模型当老师，把它会的东西教给小模型 | 第一章、第十章 |
 | LoRA | Low-Rank Adaptation | 冻住原来的权重，只训练旁边加上的一小部分参数 | 第一章 |
-| Chinchilla法则 | Chinchilla Scaling Law | 算力固定时，训练的词元数取参数量的20倍左右最划算 | 第一章、第六章 |
+| Chinchilla法则 | Chinchilla Scaling Law | 算力固定时，训练的词元数取参数量的20倍左右最划算 | 第一章、第六章、第十二章 |
 | 合成数据 | Synthetic Data | 让能力强的大模型按指定的主题和风格批量写出来的数据 | 第二章 |
 | 数据配比 | Data Mixture | 网页、代码、书籍等不同来源的数据怎么搭配 | 第二章 |
 | 快照 | Snapshot | Common Crawl的一次抓取，每个快照有二十多亿个网页 | 第二章 |
@@ -28,7 +28,7 @@
 | 去重 | Deduplication | 去掉重复的文档，分精确去重和近似去重 | 第二章 |
 | 个人身份信息 | Personally Identifiable Information，简称PII | 邮件地址、IP地址这类能认出某个人的信息 | 第二章 |
 | PII脱敏 | PII Removal | 把个人身份信息换成固定的占位内容 | 第二章 |
-| 数据污染 | Data Contamination | 基准测试的题目和答案混进了训练数据 | 第二章 |
+| 数据污染 | Data Contamination | 基准测试的题目和答案混进了训练数据 | 第二章、第十三章 |
 | 去污染 | Decontamination | 把训练数据和测试集比对，去掉有重叠的文档 | 第二章 |
 | 行组 | Row Group | Parquet文件内部可以单独读出来的一块 | 第二章 |
 | 切片 | Shingling | 把文档按词切开，每连续 $n$ 个词算一个片段 | 第二章 |
@@ -106,3 +106,20 @@
 | logit蒸馏 | Logit Distillation | 学生学老师在每个位置上的完整概率分布，要求两边词表一样 | 第十章 |
 | 序列级蒸馏 | Sequence-Level Distillation | 老师把回答写出来，学生在上面做SFT | 第十章 |
 | 左补齐 | Left Padding | 一批长短不一的提示词在左边补齐，回答从同一列开始写 | 第十章 |
+| 数据并行 | Data Parallelism | 每张卡一份完整的模型，各算一部分数据，梯度加起来求平均；PyTorch里叫DDP | 第十二章 |
+| all-reduce | All-Reduce | 各张卡的张量加起来，结果发回每张卡 | 第十二章 |
+| reduce-scatter | Reduce-Scatter | 各张卡的张量加起来，每张卡只拿回其中自己负责的一份 | 第十二章 |
+| ZeRO | Zero Redundancy Optimizer | 把优化器状态、梯度、权重依次切开，每张卡只存一份 | 第十二章 |
+| FSDP | Fully Sharded Data Parallel | PyTorch里ZeRO第3阶段的实现，连权重也切开 | 第十二章 |
+| 激活重计算 | Activation Recomputation | 前向时不存中间结果，反向用到时再算一遍，用计算换内存 | 第十二章 |
+| 张量并行 | Tensor Parallelism | 把一层里的矩阵切给几张卡，每层都要通信 | 第十二章 |
+| 流水线并行 | Pipeline Parallelism | 按层把模型切给几张卡，数据分成微批次依次流过 | 第十二章 |
+| loss尖峰 | Loss Spike | 训练中途loss突然往上一跳 | 第十二章 |
+| 模型浮点利用率 | Model FLOPs Utilization，简称MFU | 实际做的浮点运算占卡的峰值的比例 | 第十二章 |
+| 基准测试 | Benchmark | 一组公开的题目和判分规则，用来比较模型 | 第六章、第十三章 |
+| 少样本提示 | Few-shot Prompting | 在题目前面先放几道带答案的例题，0-shot就是一道都不放 | 第十三章 |
+| 完形 | Cloze | 不列选项，把每个选项接在题目后面比对数概率 | 第十三章 |
+| acc_norm | Length-Normalized Accuracy | 选项的对数概率先除以字符数再比，长选项不吃亏 | 第十三章 |
+| 对抗过滤 | Adversarial Filtering | 专门挑当时的模型容易上当的错误选项 | 第十三章 |
+| 大模型当裁判 | LLM-as-a-Judge | 让大模型给回答打分或者两两比较 | 第十三章 |
+| 标准误差 | Standard Error | 题目有限带来的误差， $n$ 道题上量出 $p$ 时约为 $\sqrt{p(1-p)/n}$ | 第十三章 |
