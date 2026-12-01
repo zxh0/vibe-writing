@@ -10,7 +10,7 @@ Read the working docs before anything substantial. They are drafts that change w
 
 | File | What it holds |
 |------|---------------|
-| `idea.md` | positioning, why this book, the route (第一部分 跑通 / 第二部分 后训练), dataset candidates, prior art |
+| `idea.md` | positioning, why this book, the route (第一部分 预训练 / 第二部分 后训练 / 第三部分 走出去), dataset candidates, prior art |
 | `design.md` | the code design: hardware constraints (Colab T4, the author's Intel Mac), the one model config, datasets, `code/` layout, modules, the interface to book 1, the validation table, PoC questions, per-chapter code plan, and its 待定 list |
 | `TODO.md` | open manuscript decisions; **not part of the book**, the linters skip it |
 | `reviews/` | read-through reviews, one dated file each: `2026-12-01-Claude通读意见.md` (full read-through of the ch01–ch13 draft; A/B items are facts and contradictions, section 2 book-wide habits) |
@@ -37,6 +37,7 @@ See also the workspace `../CLAUDE.md`: prose rules, notation, and the shared lin
 ## Conventions specific to this book
 
 - **Notation is book 1's**: Goodfellow, so matrices are **bold uppercase**. The `符号记法/粗体大写` lint rule is off for this book in `../.claude/lint-scope.json`; do not "fix" bold matrices.
+- **Terms (decided with the author 2026-12-01)**: a term is bolded with its English, **中文**（English，简称X）, where it is first *defined*, not first mentioned; a chapter that only mentions it leaves it plain (ch01's roadmap defines 基座模型, 监督微调, 偏好对齐, 强化学习, RLHF, DPO, 蒸馏, LoRA; 分词器 waits for ch03, 基准测试 for ch13). Names (chapter titles, section headings) use the settled Chinese term where one exists (监督微调, 强化学习); running text uses what practitioners actually say: SFT, DPO, LoRA, GRPO as abbreviations, but 强化学习 and 蒸馏 in Chinese. Diagrams stay English (SFT, RL).
 - **The author is “我” in the prose** (decided 2026-11-22), never “作者”: 我的Mac, 我选了后者. 作者 stays only for other people's work (a paper's authors).
 - **Never write 对拍**, in chapters, docs, comments or code. The author dislikes the word. Use 核对、核对结果、和参考实现核对、对答案. Book 1 still has 对拍 in places, so do not carry it over when borrowing text or code.
 - **Verify against a reference**, as book 1 does: every component is checked against `transformers` / `torch` (logits, loss and gradients to relative error < 1e-5 in fp32, the exact standards are in `design.md`'s 验证 table). `transformers` is a dev dependency only, used in checking scripts, never in the chapters' main code. One exception, agreed 2026-11-26: ch10's `teacher.py` runs the Qwen3-0.6B teacher with `transformers` on Colab, because book 1's engine writes one answer at a time and the teacher must write 20,000; the prose presents the teacher as a data tool whose architecture book 1 already covered. A second exception, agreed 2026-11-29: ch13's `lm.py` loads all three benchmarked models (SmolLM2-135M, Qwen3-0.6B and our own exported model, which is already a Llama-format directory) with `transformers`, because the chapter is about how scores are computed, not about model structure, and book 1's ch13 already hand-wrote Qwen3.
