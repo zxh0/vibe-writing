@@ -22,6 +22,10 @@
 | 2025 | 《Does Reinforcement Learning Really Incentivize Reasoning Capacity in LLMs Beyond the Base Model?》（arXiv:2504.13837） | 强化学习让pass@1涨，可 $k$ 很大时，pass@k反而不如强化学习之前 | 第九章 |
 | 2015 | 《Distilling the Knowledge in a Neural Network》（arXiv:1503.02531） | logit蒸馏：学生学老师的完整概率分布 | 第十章 |
 | 2016 | 《Sequence-Level Knowledge Distillation》（arXiv:1606.07947） | 序列级蒸馏：老师写出回答，学生在上面训练 | 第十章 |
+| 2021 | 《LoRA: Low-Rank Adaptation of Large Language Models》（arXiv:2106.09685） | LoRA：冻住原来的权重，只训练旁边一条低秩的支路 | 第十一章 |
+| 2020 | 《Intrinsic Dimensionality Explains the Effectiveness of Language Model Fine-Tuning》（arXiv:2012.13255） | 预训练过的模型，微调只需要在一个很小的子空间里调整 | 第十一章 |
+| 2024 | 《LoRA Learns Less and Forgets Less》（arXiv:2405.09673） | 和全量微调比，LoRA学会的少，忘掉的也少 | 第十一章 |
+| 2023 | 《QLoRA: Efficient Finetuning of Quantized LLMs》（arXiv:2305.14314） | QLoRA：基座量化到4位，只训LoRA | 第十一章 |
 | 2019 | 《ZeRO: Memory Optimizations Toward Training Trillion Parameter Models》（arXiv:1910.02054） | ZeRO：把优化器状态、梯度、权重依次切给各张卡；每个参数16字节的记账法 | 第十二章 |
 | 2020 | 《PyTorch Distributed: Experiences on Accelerating Data Parallel Training》（arXiv:2006.15704） | PyTorch的DDP：梯度分桶，边反向边通信 | 第十二章 |
 | 2023 | 《PyTorch FSDP: Experiences on Scaling Fully Sharded Data Parallel》（arXiv:2304.11277） | FSDP，PyTorch里ZeRO第3阶段的实现 | 第十二章 |

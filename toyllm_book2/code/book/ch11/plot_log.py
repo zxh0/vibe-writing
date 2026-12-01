@@ -60,7 +60,7 @@ def main():
         ax.set_title(title)
         ax.set_xlabel("步数")
         ax.grid(alpha=0.3)
-        ax.legend(fontsize=8, loc="lower right")
+        ax.legend(fontsize=8, loc="upper left")
     axes[0].set_ylabel("3位数加法的正确率（%）")
     IMAGES.mkdir(parents=True, exist_ok=True)
     fig.tight_layout()

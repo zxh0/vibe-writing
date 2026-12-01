@@ -16,7 +16,7 @@
 | 直接偏好优化 | Direct Preference Optimization，简称DPO | 绕过奖励模型，直接在成对的回答上训练 | 第一章、第八章 |
 | 强化学习 | Reinforcement Learning | 不给标准答案，只在模型答完之后告诉它好不好 | 第一章、第八章、第九章 |
 | 蒸馏 | Distillation | 让大模型当老师，把它会的东西教给小模型 | 第一章、第十章 |
-| LoRA | Low-Rank Adaptation | 冻住原来的权重，只训练旁边加上的一小部分参数 | 第一章 |
+| LoRA | Low-Rank Adaptation | 冻住原来的权重，只训练旁边加上的一小部分参数 | 第一章、第十一章 |
 | Chinchilla法则 | Chinchilla Scaling Law | 算力固定时，训练的词元数取参数量的20倍左右最划算 | 第一章、第六章、第十二章 |
 | 合成数据 | Synthetic Data | 让能力强的大模型按指定的主题和风格批量写出来的数据 | 第二章 |
 | 数据配比 | Data Mixture | 网页、代码、书籍等不同来源的数据怎么搭配 | 第二章 |
@@ -106,6 +106,12 @@
 | logit蒸馏 | Logit Distillation | 学生学老师在每个位置上的完整概率分布，要求两边词表一样 | 第十章 |
 | 序列级蒸馏 | Sequence-Level Distillation | 老师把回答写出来，学生在上面做SFT | 第十章 |
 | 左补齐 | Left Padding | 一批长短不一的提示词在左边补齐，回答从同一列开始写 | 第十章 |
+| 全量微调 | Full Fine-Tuning | 微调时更新模型的全部参数 | 第十一章 |
+| 更新量 | Update | 一次训练前后权重的差 $\Delta\mathbf{W}$ | 第十一章 |
+| 秩 | Rank | 一个矩阵里有多少个独立的方向；LoRA学的更新量，秩最多是 $r$ | 第十一章 |
+| 适配器 | Adapter | 只存LoRA的 $\mathbf{A}$ 和 $\mathbf{B}$ ，挂到基座上用，可以随时换 | 第十一章 |
+| 量化 | Quantization | 用更少的位数存权重，比如4位，省内存，损失一点精度 | 第十一章 |
+| QLoRA | Quantized LoRA | 基座量化到4位，只训LoRA | 第十一章 |
 | 数据并行 | Data Parallelism | 每张卡一份完整的模型，各算一部分数据，梯度加起来求平均；PyTorch里叫DDP | 第十二章 |
 | all-reduce | All-Reduce | 各张卡的张量加起来，结果发回每张卡 | 第十二章 |
 | reduce-scatter | Reduce-Scatter | 各张卡的张量加起来，每张卡只拿回其中自己负责的一份 | 第十二章 |
