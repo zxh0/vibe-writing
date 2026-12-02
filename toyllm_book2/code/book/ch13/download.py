@@ -9,7 +9,7 @@
     GSM8K      小学数学应用题，要写出解题过程和答案，测试集1,319道
                （openai/gsm8k，MIT许可证）
 
-模型存到models/：SmolLM2-135M和Qwen3-0.6B，第四章、第十章已经下过的
+模型存到models/：SmolLM2-135M和Qwen3-0.6B，第四章已经下过的
 就跳过。我们自己的模型在runs/pretrain/model/，第六章训的。
 
 运行（总共两三百兆，几分钟）：

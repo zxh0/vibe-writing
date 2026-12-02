@@ -191,7 +191,7 @@ def parse_args():
     ap.add_argument("--dtype", choices=["fp16", "fp32"], default=None,
                     help="默认CUDA上fp16，其他设备fp32")
     ap.add_argument("--init-scale", type=float, default=2.0 ** 16)
-    ap.add_argument("--compile", action="store_true", help="用torch.compile，要torch 2.x新版")
+    ap.add_argument("--compile", action="store_true", help="用torch.compile；torch 2.2只支持Python 3.11及以下")
     ap.add_argument("--log-every", type=int, default=10)
     ap.add_argument("--eval-every", type=int, default=100)
     ap.add_argument("--eval-batches", type=int, default=20)

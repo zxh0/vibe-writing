@@ -191,7 +191,7 @@ def parse_args():
                     help="默认CUDA上fp16，其他设备fp32")
     ap.add_argument("--init-scale", type=float, default=2.0 ** 16,
                     help="GradScaler一开始把loss放大多少倍")
-    ap.add_argument("--compile", action="store_true", help="用torch.compile，要torch 2.x新版")
+    ap.add_argument("--compile", action="store_true", help="用torch.compile；torch 2.2只支持Python 3.11及以下")
     ap.add_argument("--log-every", type=int, default=10)
     ap.add_argument("--eval-every", type=int, default=250)
     ap.add_argument("--eval-batches", type=int, default=20)
