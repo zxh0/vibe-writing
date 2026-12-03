@@ -1,5 +1,7 @@
 # Agent循环（Agent Loop）
 
+![cover](../aigc/ch01.png)
+
 这一章先写一个几十行的Agent，让它真的修好一个bug，再看它还缺什么。后面的二十一章，都是在给这几十行代码补课。
 
 
@@ -91,7 +93,7 @@ When the task is done, reply with a short summary and no bash tag."""
 
 这段提示词一共七行，把约定说清楚了：命令放在哪里，每次只放一条，结果会在下一条消息里，`cd`不会保留，做完了就不要再放标签。最后一条就是循环的出口。程序这边只要用一个正则表达式，从回复里找出第一对`<bash>`标签就行了。
 
-这是一种土办法。现在各家的模型API都支持正式的“工具调用”，用JSON Schema描述工具，模型返回结构化的调用请求，不用我们自己解析。第四章会把这个循环改成正式的工具调用，并且对比两种办法。之所以第一章用土办法，是因为它把事情摆在明面上：工具调用说到底，就是模型按约定输出了一段特殊的文本。
+这是一种土办法。现在各家的模型API都支持正式的“工具调用”，用JSON Schema描述工具，模型返回结构化的调用请求，不用我们自己解析。第三章会把这个循环改成正式的工具调用，并且对比两种办法。之所以第一章用土办法，是因为它把事情摆在明面上：工具调用说到底，就是模型按约定输出了一段特殊的文本。
 
 
 
@@ -139,9 +141,9 @@ def agent(task):
 
 在循环开始之前，消息列表里只有两条：系统提示词和用户的任务。每转一圈，先把整段对话发给模型，得到一条回复，追加到列表末尾。接着从回复里找`<bash>`标签：找不到，说明模型认为任务完成了，循环结束；找到了，就执行里面的命令，把输出作为一条`user`消息追加到列表末尾，然后进入下一圈。
 
-这里命令的输出是以`user`的身份交回去的。对模型来说，它分不清这条消息是用户敲的，还是程序执行命令得到的，它只知道“对面”回了一段文本。第四章的正式工具调用会给工具结果一个专门的角色，到时候再看两者有什么区别。
+这里命令的输出是以`user`的身份交回去的。对模型来说，它分不清这条消息是用户敲的，还是程序执行命令得到的，它只知道“对面”回了一段文本。第三章的正式工具调用会给工具结果一个专门的角色，到时候再看两者有什么区别。
 
-于是，消息列表只会越来越长：系统提示词、任务、回复、输出、回复、输出……每一圈都要把这整个列表重新发一遍。这件事现在看起来无所谓，但到第十三章讲上下文工程时，它会成为最头疼的问题。
+于是，消息列表只会越来越长：系统提示词、任务、回复、输出、回复、输出……每一圈都要把这整个列表重新发一遍。这件事现在看起来无所谓，但到第十二章讲上下文工程时，它会成为最头疼的问题。
 
 
 
@@ -188,7 +190,7 @@ print("all tests passed")
 
 模型负责“想”：看到当前的对话，决定下一步做什么。Harness负责其他一切：把对话整理好交给模型，把模型的决定落实成真实的动作，把动作的结果整理好再交给模型。同一个模型，配上不同的Harness，表现可能天差地别；反过来，Harness写得再好，也替代不了模型的判断力。
 
-本书不训练模型，也不改模型，**本书写的就是Harness**。用Claude Code、Codex时，我们感受到的那些体验，比如命令要先经过我们同意、长对话不会把上下文撑爆、能读懂项目里的`CLAUDE.md`，绝大多数都来自Harness，而不是来自模型。第二十一章会回到这个话题，看看一个真实的Coding Agent，代码都花在了哪里。
+本书不训练模型，也不改模型，**本书写的就是Harness**。用Claude Code、Codex时，我们感受到的那些体验，比如命令要先经过我们同意、长对话不会把上下文撑爆、能读懂项目里的`CLAUDE.md`，绝大多数都来自Harness，而不是来自模型。第二十三章会回到这个话题，看看一个真实的Coding Agent，代码都花在了哪里。
 
 
 
@@ -199,21 +201,24 @@ print("all tests passed")
 | 毛病 | 补在哪里 |
 |------|---------|
 | `llm`是个黑盒子，请求里有什么、怎么计费都不知道 | 第2章 |
-| 要等模型把整段回复生成完，屏幕上才有字 | 第3章 |
-| 工具调用靠自己解析标签，模型稍不按格式就失灵 | 第4章 |
-| 只会说一家的协议 | 第5章 |
-| 读文件靠`cat`，改文件靠`sed`，输出再长也一股脑交给模型 | 第6章 |
-| 模型说执行什么就执行什么，连`rm -rf`也不问一声 | 第7章 |
-| 界面就是`print`，没法边看边打断 | 第8～10章 |
-| 系统提示词只有七行 | 第11章 |
-| 每次运行都从零开始，记不住项目的约定和上次的事 | 第12章 |
-| 消息列表只增不减，长任务迟早撑爆上下文 | 第13章 |
-| 项目一大，找不到相关的代码 | 第14章 |
-| 大任务不会先拆再做 | 第15章 |
-| 想加新工具、新能力，只能改源码 | 第16～19章 |
-| 改了一处，不知道是变好了还是变坏了 | 第20章 |
+| 工具调用靠自己解析标签，模型稍不按格式就失灵 | 第3章 |
+| 读文件靠`cat`，改文件靠`sed`，输出再长也一股脑交给模型 | 第4章 |
+| 模型说执行什么就执行什么，连`rm -rf`也不问一声 | 第5章 |
+| 要等模型把整段回复生成完，屏幕上才有字 | 第6章 |
+| 只会说一家的协议 | 第7章 |
+| 界面就是`print`，没法边看边打断 | 第8～9章 |
+| 系统提示词只有七行 | 第10章 |
+| 每次运行都从零开始，记不住项目的约定和上次的事 | 第11章 |
+| 消息列表只增不减，长任务迟早撑爆上下文 | 第12章 |
+| 项目一大，找不到相关的代码 | 第13章 |
+| 大任务不会先拆再做 | 第14章 |
+| 一次只能做一件事，时间都花在等上 | 第15章 |
+| 做砸了只会继续做，不知道自己该停 | 第16章 |
+| 改动没法回退，一步错就得手工收拾 | 第17章 |
+| 想加新工具、新能力，只能改源码 | 第18～21章 |
+| 改了一处，不知道是变好了还是变坏了 | 第22章 |
 
-最后两章（第21、22章）不再加功能，而是跳出代码，对照几个真实的Agent，看它们在同样的问题上做了什么取舍。
+最后两章（第23、24章）不再加功能，而是跳出代码，对照几个真实的Agent，看它们在同样的问题上做了什么取舍。
 
 
 
@@ -234,7 +239,7 @@ if __name__ == "__main__":
 
 服务地址、密钥和模型名都从环境变量读，这样同一份代码既能连云端的模型，也能连本地的模型，换模型时不用改代码。命令行参数拼起来，就是交给Agent的任务。
 
-在运行之前，有一点必须提醒：**这个Agent会真的执行模型给出的任何命令**，而且不会先问我们。所以一定要先把`demo/`目录复制到别处，在副本里运行，不要在重要的目录里试。第七章会给它加上权限和沙箱。
+在运行之前，有一点必须提醒：**这个Agent会真的执行模型给出的任何命令**，而且不会先问我们。所以一定要先把`demo/`目录复制到别处，在副本里运行，不要在重要的目录里试。第五章会给它加上权限和沙箱。
 
 
 
@@ -248,9 +253,93 @@ python3 test_stats.py
 python3 /path/to/agent.py "Run python3 test_stats.py and fix the failing test."
 ```
 
-（待补：用真实模型跑一遍，把完整输出贴在这里，并注明模型名。）
+模型用的是DeepSeek-V4.1-Flash（模型名`deepseek-flash`），运行日期是2026年12月3日。下面是实际跑出来的输出。三处排版改动：目录路径按本章前面用的`/tmp/demo`写，过长的行折了行，命令末尾一个没起作用的`2>/dev/null`省掉了。
 
-（待补：根据真实输出，讲一讲模型走了几轮、每轮做了什么，改文件用的是哪种命令。预期它会先跑测试，再读`stats.py`，然后用`sed`或者重定向改掉那一行，最后再跑一遍测试确认。）
+```text
+$ python3 test_stats.py
+Traceback (most recent call last):
+  File "/tmp/demo/test_stats.py", line 5, in <module>
+    assert median([4, 1, 3, 2]) == 2.5
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError
+
+$ python3 agent.py "Run python3 test_stats.py and fix the failing test."
+
+[assistant]
+I'll start by running the test to see what fails.
+
+<bash>python3 test_stats.py</bash>
+
+[bash]
+exit code: 1
+Traceback (most recent call last):
+  File "/tmp/demo/test_stats.py", line 5, in <module>
+    assert median([4, 1, 3, 2]) == 2.5
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError
+
+[assistant]
+Let me look at the code.
+
+<bash>ls -la; echo '---'; cat test_stats.py; echo '---'; cat stats.py</bash>
+
+[bash]
+exit code: 0
+total 8
+drwxr-xr-x   4 zxh  wheel   128 2026-12-03 09:19 .
+drwxrwxrwt 665 root  wheel 21280 2026-12-03 09:19 ..
+-rw-r--r--   1 zxh  wheel   194 2026-11-18 17:45 stats.py
+-rw-r--r--   1 zxh  wheel   156 2026-11-18 17:45 test_stats.py
+---
+from stats import mean, median
+
+assert mean([1, 2, 3, 4]) == 2.5
+assert median([3, 1, 2]) == 2
+assert median([4, 1, 3, 2]) == 2.5
+print("all tests passed")
+---
+def mean(xs):
+    return sum(xs) / len(xs)
+
+def median(xs):
+    xs = sorted(xs)
+    n = len(xs)
+    mid = n // 2
+    if n % 2 == 1:
+        return xs[mid]
+    return (xs[mid] + xs[mid + 1]) / 2
+
+[assistant]
+Found it: for even-length lists, `median` averages `xs[mid]` and
+`xs[mid + 1]`, but it should use the two middle elements `xs[mid - 1]`
+and `xs[mid]`. Fixing:
+
+<bash>python3 - <<'EOF'
+p = 'stats.py'
+s = open(p).read()
+s = s.replace("return (xs[mid] + xs[mid + 1]) / 2",
+              "return (xs[mid - 1] + xs[mid]) / 2")
+open(p, 'w').write(s)
+EOF
+python3 test_stats.py</bash>
+
+[bash]
+exit code: 0
+all tests passed
+
+[assistant]
+Fixed the bug in `stats.py`. The even-length branch of `median` was
+averaging the upper-middle element with the element *after* it
+(`xs[mid]` and `xs[mid + 1]`), which is off by one. Changed it to
+average the two actual middle elements, `xs[mid - 1]` and `xs[mid]`.
+All tests now pass.
+```
+
+四轮就干完了，每轮做的事和我们预想的差不多。
+
+第一轮直接跑测试，拿到那条`AssertionError`。第二轮一条命令里塞了三件事：看目录、读测试、读源码。它没有分三次问，因为每多一轮就要把整段对话重发一次，这个代价在第二章会算清楚。第三轮说出判断，然后动手改。第四轮总结，告诉我们都改了什么、为什么。
+
+改文件的方式值得单独看一眼。它没有用`sed`，也没有用重定向覆盖整个文件，而是用heredoc把一段Python脚本喂给`python3`，在脚本里做字符串替换。原因不难猜：要替换的那一行里全是括号和斜杠，`sed`的转义很容易写错，而Python的`str.replace`只要两边字符串对得上就行。这段命令还顺手把改完之后的测试也跑了，所以第三轮一次往返就完成了“改”和“验证”两件事，没有单独占一轮。
 
 不管模型具体走了几轮，消息列表的变化规律都是一样的。第一次请求只有系统提示词和任务两条消息，此后每多一轮就多两条：模型的回复和命令的输出。如果模型走了四轮，最后一次请求就要带上八条消息。
 
@@ -260,9 +349,11 @@ python3 /path/to/agent.py "Run python3 test_stats.py and fix the failing test."
 
 本章的Agent小得有点寒酸，但它并不是一个玩具式的特例。真实世界里，就有人把这个思路做到了极致。
 
-拿mini-swe-agent来说，它是SWE-bench和SWE-agent的作者们做的一个极简Agent。据它的README介绍，核心的Agent类只有一百行左右，而且只有bash一个工具，连正式的工具调用接口都不用，而是从模型的回复里解析出命令，和本章的做法如出一辙（待核实）。它的每条命令也都是用`subprocess.run`单独执行的，不保留shell的状态，好处同样是简单，而且容易放进沙箱。
+拿mini-swe-agent来说，它是SWE-bench和SWE-agent的作者们（普林斯顿和斯坦福的团队）做的一个极简Agent。按它README的说法，Agent类只有一百行左右的Python，没有bash以外的任何工具，连模型的工具调用接口都不用，而是从回复的文本里解析出命令，和本章的做法如出一辙。它的每条命令也是用`subprocess.run`单独执行的，不保留shell的状态，理由和我们前面说的一样：简单，而且容易放进沙箱。
 
-有意思的是，这些作者早先做的SWE-agent，花了很大力气给模型设计专门的工具，比如专门的文件查看器和编辑器。到了mini-swe-agent，他们的看法变了：模型已经足够强，只给它一个bash，在SWE-bench上照样能拿到很高的分数（具体分数待核实）。这说明，当模型足够强时，一个循环加一个bash就已经能走很远了。
+README里还有一句值得注意：它的历史是“完全线性”的，每一步只是往消息列表末尾追加，所以对话轨迹和发给模型的消息是同一个东西。这正是本章的写法，好处是出了问题能一眼看出模型当时到底看到了什么。
+
+有意思的是，这些作者早先做的SWE-agent，花了很大力气给模型设计专门的工具，比如专门的文件查看器和编辑器。到了mini-swe-agent，他们的说法变了：一年之后模型变强了，这些专门的工具接口大多不再必要。README上写的成绩是SWE-bench verified超过74%，而全部工具只有一个bash。这说明当模型足够强时，一个循环加一个bash就能走很远。
 
 那为什么Claude Code、Codex还要写成大得多的程序呢？上面路线图里的每一行，都是一个答案。
 

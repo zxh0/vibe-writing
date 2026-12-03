@@ -1,0 +1,129 @@
+<mxfile host="Electron">
+    <diagram id="ch03-roundtrip" name="roundtrip">
+        <mxGraphModel dx="800" dy="600" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="827" pageHeight="400" math="0" shadow="0">
+            <root>
+                <mxCell id="0"/>
+                <mxCell id="1" parent="0"/>
+                <mxCell id="msgs" value="消息列表&#10;system / user / assistant / tool" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#E6FFCC;fontStyle=1;" parent="1" vertex="1">
+                    <mxGeometry x="30" y="40" width="180" height="70" as="geometry"/>
+                </mxCell>
+                <mxCell id="req" value="请求&#10;messages + tools" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#F5F5F5;" parent="1" vertex="1">
+                    <mxGeometry x="300" y="40" width="170" height="70" as="geometry"/>
+                </mxCell>
+                <mxCell id="model" value="模型" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFCC99;fontStyle=1;" parent="1" vertex="1">
+                    <mxGeometry x="580" y="40" width="150" height="70" as="geometry"/>
+                </mxCell>
+                <mxCell id="resp" value="回复&#10;finish_reason = tool_calls" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFE6CC;" parent="1" vertex="1">
+                    <mxGeometry x="570" y="180" width="170" height="80" as="geometry"/>
+                </mxCell>
+                <mxCell id="harness" value="harness" style="rounded=0;whiteSpace=wrap;html=1;dashed=1;fillColor=none;align=left;verticalAlign=top;spacingLeft=10;spacingTop=4;fontStyle=1;arcSize=4;" parent="1" vertex="1">
+                    <mxGeometry x="240" y="160" width="290" height="200" as="geometry"/>
+                </mxCell>
+                <mxCell id="parse" value="读 tool_calls&#10;json.loads(arguments)&#10;校验参数" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#CCFFFF;" parent="1" vertex="1">
+                    <mxGeometry x="260" y="200" width="160" height="70" as="geometry"/>
+                </mxCell>
+                <mxCell id="run" value="执行&#10;subprocess" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#CCFFFF;" parent="1" vertex="1">
+                    <mxGeometry x="260" y="290" width="160" height="60" as="geometry"/>
+                </mxCell>
+                <mxCell id="result" value="结果&#10;role = tool&#10;tool_call_id = id" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFCC;fontStyle=1;" parent="1" vertex="1">
+                    <mxGeometry x="30" y="270" width="180" height="80" as="geometry"/>
+                </mxCell>
+                <mxCell id="e1" value="整段对话" style="edgeStyle=orthogonalEdgeStyle;html=1;rounded=0;" parent="1" source="msgs" target="req" edge="1">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="e2" style="edgeStyle=orthogonalEdgeStyle;html=1;rounded=0;" parent="1" source="req" target="model" edge="1">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="e3" value="只说不动手" style="edgeStyle=orthogonalEdgeStyle;html=1;rounded=0;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=1;entryY=0.5;entryDx=0;entryDy=0;" parent="1" source="model" target="resp" edge="1">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="e4" style="edgeStyle=orthogonalEdgeStyle;html=1;rounded=0;" parent="1" source="resp" target="parse" edge="1">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="e5" style="edgeStyle=orthogonalEdgeStyle;html=1;rounded=0;" parent="1" source="parse" target="run" edge="1">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="e6" style="edgeStyle=orthogonalEdgeStyle;html=1;rounded=0;exitX=0;exitY=0.5;exitDx=0;exitDy=0;entryX=1;entryY=0.5;entryDx=0;entryDy=0;" parent="1" source="run" target="result" edge="1">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="e7" value="追加，下一轮再发" style="edgeStyle=orthogonalEdgeStyle;html=1;rounded=0;exitX=0.5;exitY=0;exitDx=0;exitDy=0;entryX=0.5;entryY=1;entryDx=0;entryDy=0;" parent="1" source="result" target="msgs" edge="1">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+            </root>
+        </mxGraphModel>
+    </diagram>
+    <diagram id="ch03-tokens" name="tokens">
+        <mxGraphModel dx="800" dy="600" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="827" pageHeight="360" math="0" shadow="0">
+            <root>
+                <mxCell id="0"/>
+                <mxCell id="1" parent="0"/>
+                <mxCell id="t1" value="&lt;|im_start|&gt;&#10;assistant" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#E1D5E7;fontSize=9;" parent="1" vertex="1">
+                    <mxGeometry x="30" y="60" width="80" height="50" as="geometry"/>
+                </mxCell>
+                <mxCell id="t2" value="&lt;tool_call&gt;&#10;151657" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#D5A6BD;fontSize=9;fontStyle=1;" parent="1" vertex="1">
+                    <mxGeometry x="118" y="60" width="80" height="50" as="geometry"/>
+                </mxCell>
+                <mxCell id="t3" value="{&quot;&#10;4913" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#DAE8FC;fontSize=9;" parent="1" vertex="1">
+                    <mxGeometry x="206" y="60" width="60" height="50" as="geometry"/>
+                </mxCell>
+                <mxCell id="t4" value="name&#10;606" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#DAE8FC;fontSize=9;" parent="1" vertex="1">
+                    <mxGeometry x="274" y="60" width="60" height="50" as="geometry"/>
+                </mxCell>
+                <mxCell id="t5" value="&quot;:&#10;788" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#DAE8FC;fontSize=9;" parent="1" vertex="1">
+                    <mxGeometry x="342" y="60" width="50" height="50" as="geometry"/>
+                </mxCell>
+                <mxCell id="t6" value="bash&#10;46216" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFF2CC;fontSize=9;" parent="1" vertex="1">
+                    <mxGeometry x="400" y="60" width="70" height="50" as="geometry"/>
+                </mxCell>
+                <mxCell id="t7" value="arguments&#10;16370" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#DAE8FC;fontSize=9;" parent="1" vertex="1">
+                    <mxGeometry x="478" y="60" width="90" height="50" as="geometry"/>
+                </mxCell>
+                <mxCell id="t8" value="&quot;:&quot;&#10;5631 command" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#DAE8FC;fontSize=9;" parent="1" vertex="1">
+                    <mxGeometry x="576" y="60" width="90" height="50" as="geometry"/>
+                </mxCell>
+                <mxCell id="t9" value="python&#10;12669" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFF2CC;fontSize=9;" parent="1" vertex="1">
+                    <mxGeometry x="30" y="150" width="70" height="50" as="geometry"/>
+                </mxCell>
+                <mxCell id="t10" value="3&#10;18" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFF2CC;fontSize=9;" parent="1" vertex="1">
+                    <mxGeometry x="108" y="150" width="50" height="50" as="geometry"/>
+                </mxCell>
+                <mxCell id="t11" value="test&#10;1273" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFF2CC;fontSize=9;" parent="1" vertex="1">
+                    <mxGeometry x="166" y="150" width="60" height="50" as="geometry"/>
+                </mxCell>
+                <mxCell id="t12" value="_stats&#10;15381" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFF2CC;fontSize=9;" parent="1" vertex="1">
+                    <mxGeometry x="234" y="150" width="70" height="50" as="geometry"/>
+                </mxCell>
+                <mxCell id="t13" value=".py&#10;7197" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFF2CC;fontSize=9;" parent="1" vertex="1">
+                    <mxGeometry x="312" y="150" width="60" height="50" as="geometry"/>
+                </mxCell>
+                <mxCell id="t14" value="&quot;}}&#10;95642" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#DAE8FC;fontSize=9;" parent="1" vertex="1">
+                    <mxGeometry x="380" y="150" width="70" height="50" as="geometry"/>
+                </mxCell>
+                <mxCell id="t15" value="&lt;/tool_call&gt;&#10;151658" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#D5A6BD;fontSize=9;fontStyle=1;" parent="1" vertex="1">
+                    <mxGeometry x="458" y="150" width="80" height="50" as="geometry"/>
+                </mxCell>
+                <mxCell id="t16" value="&lt;|im_end|&gt;&#10;151645" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#E1D5E7;fontSize=9;" parent="1" vertex="1">
+                    <mxGeometry x="546" y="150" width="80" height="50" as="geometry"/>
+                </mxCell>
+                <mxCell id="legend1" value="特殊词元：一个token就按下开关" style="text;html=1;align=left;fontSize=10;" parent="1" vertex="1">
+                    <mxGeometry x="30" y="20" width="260" height="20" as="geometry"/>
+                </mxCell>
+                <mxCell id="legend2" value="JSON的骨架：普通token，和写代码共用" style="text;html=1;align=left;fontSize=10;" parent="1" vertex="1">
+                    <mxGeometry x="30" y="230" width="300" height="20" as="geometry"/>
+                </mxCell>
+                <mxCell id="legend3" value="参数值：会被切碎，一个一个长出来" style="text;html=1;align=left;fontSize=10;" parent="1" vertex="1">
+                    <mxGeometry x="30" y="260" width="300" height="20" as="geometry"/>
+                </mxCell>
+                <mxCell id="sw1" value="" style="rounded=0;html=1;fillColor=#D5A6BD;" parent="1" vertex="1">
+                    <mxGeometry x="640" y="18" width="16" height="16" as="geometry"/>
+                </mxCell>
+                <mxCell id="sw2" value="" style="rounded=0;html=1;fillColor=#DAE8FC;" parent="1" vertex="1">
+                    <mxGeometry x="640" y="228" width="16" height="16" as="geometry"/>
+                </mxCell>
+                <mxCell id="sw3" value="" style="rounded=0;html=1;fillColor=#FFF2CC;" parent="1" vertex="1">
+                    <mxGeometry x="640" y="258" width="16" height="16" as="geometry"/>
+                </mxCell>
+            </root>
+        </mxGraphModel>
+    </diagram>
+</mxfile>

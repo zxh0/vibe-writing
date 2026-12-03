@@ -14,11 +14,12 @@ Build a Toy Coding Agent (from Scratch)
 
 toyllm系列的第一本《自己动手写LLM推理引擎》讲模型怎么跑，第二本《自己动手训练LLM》讲模型怎么训。这一本讲模型怎么用：给模型配上工具和循环，让它替人干活。三本书合起来，正好是一个模型从“训出来”到“跑起来”再到“干起活来”的全过程。
 
-这本书不要求读过前两本。读过的话，第二章的对话模板和采样参数、第三章流式输出里的prefill和decode、第四章工具调用的token细节、第十三章的prompt caching会读得更有体会。
+这本书不要求读过前两本。读过的话，第二章的对话模板和采样参数、第六章流式输出里的prefill和decode、第三章工具调用的token细节、第十二章的prompt caching会读得更有体会。
 
 ## 写作原则
 
 * **一章一个概念。** 第一章就给出一个能干活的循环，之后每章往上加一样东西：工具调用、权限、压缩、检索、MCP、Skills……每加一样都能跑，都能和上一章比。
+* **假设读者已经会用。** 这本书不介绍Coding Agent能干什么，也不铺开讲一遍概念目录。读者多半天天在用，所以每一节都要回答“为什么这样设计，换一种做法差在哪”。深度优先于完整。
 * **先有问题，再有部件。** 不直接介绍“MCP是什么”，而是先让Agent碰到一个解决不了的问题，再引出对应的设计。
 * **不用框架，少用SDK。** 能用标准库和HTTP请求写的，就不引入LangChain之类的框架。框架把循环藏起来了，而循环正是这本书要讲的东西。
 * **API和界面也要拆开看。** LLM API和终端界面都是读者天天碰、却很少细看的东西。API不用SDK，直接看HTTP请求、SSE事件和各家协议的差别；界面不用TUI框架，从ANSI转义序列写起，一直写到差分渲染。框架留到最后再对照。
@@ -32,11 +33,11 @@ toyllm系列的第一本《自己动手写LLM推理引擎》讲模型怎么跑�
 
 * **语言：** Python，和前两本一致，uv管理。
 * **模型接口：** 倾向于用OpenAI兼容的Chat Completions协议，同一份代码既能连云端的大模型，也能连本地的Qwen3（llama.cpp、Ollama、vLLM都提供这个接口）。要不要同时支持Anthropic的Messages接口，待定。
-* **模型：** 日常开发和跑题集用云端模型，Agent的效果才有保证。云端模型已定为DeepSeek V4 Flash，走DeepSeek API的OpenAI兼容接口（`https://api.deepseek.com`），模型名待用`/models`接口确认。讲工具调用的token细节时，用本地的小模型（Qwen3），因为只有本地模型能看到完整的对话模板和原始输出。作者的机器是2019款Intel MacBook Pro，本地跑大一点的模型会很慢，需要实测。
+* **模型：** 日常开发和跑题集用云端模型，Agent的效果才有保证。云端模型已定为DeepSeek-V4.1-Flash，走DeepSeek API的OpenAI兼容接口（`https://api.deepseek.com`），模型名是`deepseek-flash`（用`/models`接口核对过）。讲工具调用的token细节时，用本地的小模型（Qwen3），因为只有本地模型能看到完整的对话模板和原始输出。作者的机器是2019款Intel MacBook Pro，本地跑大一点的模型会很慢，需要实测。
 * **代码组织：** 沿用第一本的做法，`code/book/chNN/`每章一个自包含的目录，每章在上一章的基础上改。
 
 ## 文档索引
 
 * [research.md](research.md)：同类资料调研，以及本书的定位
-* [outline.md](outline.md)：大纲，分五部分共22章
+* [outline.md](outline.md)：大纲，分六部分共24章，末尾有篇幅配额表
 * [chapters/](chapters/)：各章正文，每章一个文件；目前都还只是框子，只有标题和一两句要点

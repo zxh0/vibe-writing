@@ -23,4 +23,20 @@ TASK="Run python3 test_stats.py and fix the failing test."
 TRACE=1 python3 /path/to/agent.py "$TASK"
 ```
 
-想看截断的效果，把`MAX_TOKENS`设成20左右。
+密钥和价格可以放在`code/book/.env`里（这个文件被`.gitignore`挡住，不会提交），跑之前加载一次：
+
+```bash
+cd code/book && set -a && . ./.env && set +a
+```
+
+`.env`里现在是这三行：
+
+```text
+OPENAI_BASE_URL=https://api.deepseek.com
+OPENAI_API_KEY=sk-...
+MODEL=deepseek-flash
+```
+
+价格不写进`.env`，因为要按当时段手动挑：平峰`PRICE_HIT=0.003 PRICE_MISS=0.15 PRICE_OUT=0.6`，高峰翻倍。忘了设也能跑，只是`cost`打印成0。
+
+想看截断的效果，把`MAX_TOKENS`设成20左右。注意这个值连一条完整命令都装不下，跑到后面会在“被截断”和“重发”之间打转，不是可用的配置。

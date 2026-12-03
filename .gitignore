@@ -14,3 +14,5 @@ docs/*/
 docs/.vitepress/sidebar.json
 docs/.vitepress/dist/
 docs/.vitepress/cache/
+/.workbuddy
+toyllm_book3/code/book/.env

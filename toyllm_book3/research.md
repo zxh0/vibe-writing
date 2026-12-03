@@ -46,7 +46,7 @@
 * **OpenAI，Responses vs. Chat Completions**（官方迁移指南）。Chat Completions无状态，每次发完整的消息列表，工具循环由调用方自己写；Responses面向Agent，可以由服务器保存对话状态，还带内置工具。OpenAI建议新项目用Responses，Chat Completions继续支持。<https://developers.openai.com/api/docs/guides/responses-vs-chat-completions>
 * **Anthropic Messages API**（官方文档）。同样无状态，但内容是分块的（text、tool_use、tool_result、thinking），system提示词放在顶层，`max_tokens`必填。
 * 三套协议的对比文章不少，多出自API网关厂商（Portkey等），可以当索引用，具体参数要回官方文档核对。<https://portkey.ai/blog/open-ai-responses-api-vs-chat-completions-vs-anthropic-anthropic-messages-api>
-* 一个现成的对照：Claude Code只说Messages，Codex CLI只说Responses。Pi则自己封装了一层统一的多厂商接口（pi-ai），这层怎么抹平各家差别，正好是第五章的参考。（待核实）
+* 一个现成的对照：Claude Code只说Messages，Codex CLI只说Responses。Pi则自己封装了一层统一的多厂商接口（pi-ai），这层怎么抹平各家差别，正好是第七章的参考。（待核实）
 * 本地推理服务：llama.cpp的`llama-server`、Ollama、vLLM都提供OpenAI兼容的接口，但工具调用、流式、思考内容的兼容程度不一，要实测。
 
 ### 终端界面
@@ -55,7 +55,7 @@
 * **Peter Steinberger，Signature flicker**。讲Claude Code长期存在的闪烁问题，以及2.0.72版的修复，顺带把Pi的差分渲染当成标杆。是观点文章，不是测评，但很适合当第九章“全量重绘为什么闪”的引子。<https://steipete.me/posts/2025/signature-flicker>
 * **Claude Code的界面**。用React写终端界面，组件树经过Yoga（flexbox布局引擎）排版再转成ANSI输出。用的是npm上的Ink，还是自己基于react-reconciler写的类Ink渲染器，各家分析说法不一，待核实。社区还有人用Rust和ratatui重写了一个界面，自称内存降了一个数量级（自述数字）。
 * **Codex CLI的界面**。核心是Rust，界面一般说是ratatui加crossterm，也有说法是另一层TypeScript外壳，要直接看codex-rs的仓库确认。
-* **TUI框架综述**：有几篇比较Ink、Bubble Tea、ratatui、Textual的文章，讲声明式、Elm式、立即模式几种思路的取舍，第十章可以参考。<https://www.youngju.dev/blog/culture/2026-05-14-tui-development-ratatui-bubbletea-ink-textual-terminal-ui-renaissance-deep-dive-2026.en>
+* **TUI框架综述**：有几篇比较Ink、Bubble Tea、ratatui、Textual的文章，讲声明式、Elm式、立即模式几种思路的取舍，第九章最后一节可以参考。<https://www.youngju.dev/blog/culture/2026-05-14-tui-development-ratatui-bubbletea-ink-textual-terminal-ui-renaissance-deep-dive-2026.en>
 * 终端本身的原理（tty、pty、termios、ANSI转义序列）是老知识，资料很多，写第八章时挑一两份经典的就行，比如xterm的控制序列文档。
 
 ## 开源教学项目
@@ -95,6 +95,6 @@
 * [ ] Manning那本和Leanpub那本的目录（定位）
 * [ ] learn-claude-code和Hello-Agents的目录（避免撞车）
 * [ ] MCP规范、Agent Skills规范（对应章节）
-* [ ] OpenAI和Anthropic的API文档，尤其是流式事件和工具调用的格式（第二到五章）
-* [ ] pi-ai和pi-tui的源码（第五章、第九章）
-* [ ] codex-rs的界面代码，确认用的是不是ratatui（第十章）
+* [ ] OpenAI和Anthropic的API文档，尤其是流式事件和工具调用的格式（第二章、第三章、第六章、第七章）
+* [ ] pi-ai和pi-tui的源码（第七章、第九章）
+* [ ] codex-rs的界面代码，确认用的是不是ratatui（第九章）
