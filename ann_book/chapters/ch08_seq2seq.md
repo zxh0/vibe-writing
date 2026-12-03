@@ -1,4 +1,4 @@
-## 第八章：编解码结构
+# 第八章：编解码结构
 
 Seq2Seq？？（要不要单独一章）
 
@@ -8,7 +8,7 @@ sequence-to-sequence problems/ Sequence Modelling problems
 
 
 
-### 序列问题
+## 序列问题
 
 https://arxiv.org/abs/1406.1078
 
@@ -38,7 +38,7 @@ Sequence-to-Sequence (Seq2Seq) problems
 
 
 
-### 编解码结构
+## 编解码结构
 
 编码器模块=>解码器模块
 
@@ -60,24 +60,24 @@ Learning Phrase Representations using RNN Encoder–Decoder for Statistical Mach
 
 
 
-### 编码器
+## 编码器
 
 TODO
 
 
 
-### 解码器
+## 解码器
 
 TODO
 
 
 
-### 例子（翻译）
+## 例子（翻译）
 
 TODO
 
 
 
-### 本章小结
+## 本章小结
 
 TODO

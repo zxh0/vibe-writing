@@ -12,7 +12,7 @@ const publicDir = path.join(docsDir, 'public')
 // ---- 内容表 ----
 //
 // 站点地址：/notes 是笔记，/<route> 是一本书，/<route>/tools 是这本书的小工具（如果有）。
-// 生成的页面文件放在 docs/<仓库目录>/ 下、沿用仓库里的相对路径（docs/ann_book/chapters/03_ch01_neuron.md），
+// 生成的页面文件放在 docs/<仓库目录>/ 下、沿用仓库里的相对路径（docs/ann_book/chapters/ch01_neuron.md），
 // 再用 VitePress 的 rewrites 映射到干净的地址（/ann/ch01-neuron）。这样 editLink 拿到的
 // filePath 就是仓库里的源文件路径，「在 GitHub 上纠错」能直接对回去。
 //
@@ -151,17 +151,13 @@ const BOOKS = [
     status: '连载中',
     blurb: '一本入门书：只用中学数学，从最简单的人工神经元入手，循序渐进搭起完整的知识体系，一直讲到 Transformer 和大语言模型。',
     cover: 'aigc/ann.png',
-    // 分章文件名是 NN_slug.md，章标题写成 ##（扉页的 # 是书名），单独成页时提一级
-    chapterRe: /^\d+_(.+)\.md$/,
-    skipTitle: '人人能懂的人工神经网络',
-    promote: true,
-    published: ['02_ch00_basics.md', '03_ch01_neuron.md'],
+    published: ['ch00_basics.md', 'ch01_neuron.md'],
   },
 ]
 
 // 笔记文件名约定：YYYY-MM-DD-Slug.md
 const NOTE_RE = /^(\d{4}-\d{2}-\d{2})-(.+)\.md$/
-// 除 ann_book 外各本书的分章文件：前言、chNN_slug.md，外加后记和附录；
+// 各本书的分章文件：前言、chNN_slug.md，外加后记和附录；
 // _front.md / todo.md 不匹配，自然被挡在外面。前言和章节一样，列进 published 才上站。
 const CHAPTER_RE = /^(_preface|ch\d+_.+|afterword|appendix|x_[a-z]_.+)\.md$/
 // 分章文件的排序：前言、正文章节、后记、附录；组内按文件名
@@ -200,19 +196,6 @@ function cleanup(md, rebases) {
     .replace(/<div style="page-break-after: always;"><\/div>/g, '') // 只对 PDF 有意义
     .replace(/\n{3,}/g, '\n\n')
     .trim()
-}
-
-/** 分章文件里章标题是 ##，单独成页时要提到 #，正文各级标题跟着上移一级。
- *  代码块里的 # 是注释，不能动。 */
-function promoteHeadings(md) {
-  let inFence = false
-  return md
-    .split('\n')
-    .map((line) => {
-      if (/^\s*```/.test(line)) inFence = !inFence
-      return !inFence && /^#{2,6} /.test(line) ? line.slice(1) : line
-    })
-    .join('\n')
 }
 
 /** 收集页面内的 ## 小节，用于侧边栏展开。代码块里的 ## 不算。 */
@@ -339,30 +322,29 @@ function buildBook(book) {
   fs.rmSync(outDir, { recursive: true, force: true })
   fs.mkdirSync(path.join(outDir, 'chapters'), { recursive: true })
 
-  const chapterRe = book.chapterRe ?? CHAPTER_RE
   const published = new Set(book.published)
   const names = fs
     .readdirSync(chaptersDir)
-    .filter((n) => chapterRe.test(n))
+    .filter((n) => CHAPTER_RE.test(n))
     .sort((a, b) => groupOf(a) - groupOf(b) || a.localeCompare(b))
 
   const chapters = []
   for (const name of names) {
     const raw = fs.readFileSync(path.join(chaptersDir, name), 'utf8')
     const title = firstHeadingOf(raw)
-    if (!title || title === book.skipTitle) continue
+    if (!title) continue
 
     if (!published.has(name)) {
       chapters.push({ title })
       continue
     }
 
-    const slug = name.replace(chapterRe, '$1').replace(/^_/, '').replace(/_/g, '-')
+    const slug = name.replace(CHAPTER_RE, '$1').replace(/^_/, '').replace(/_/g, '-')
     const cleaned = cleanup(raw, [
       ['../images/', `/${book.route}/images/`],
       ['../aigc/', `/${book.route}/aigc/`],
     ])
-    const body = book.promote ? promoteHeadings(cleaned) : cleaned
+    const body = cleaned
     fs.writeFileSync(path.join(outDir, 'chapters', name), body + '\n')
     rewrites[`${book.dir}/chapters/${name}`] = `${book.route}/${slug}.md`
 
@@ -406,7 +388,6 @@ function buildBook(book) {
 
   return {
     ...book,
-    chapterRe: undefined,
     tools,
     link: `/${book.route}`,
     cover: book.cover ? `/${book.route}/cover.png` : undefined,

@@ -2,16 +2,15 @@
 """把 chapters/ 下的分章 Markdown 合并成完整的 Book.md。
 
 一份代码，全工作区共用：书目录里不再各存一份，直接调这个文件。按仓库的规矩，
-脚本不 fork，书与书之间的差异靠自动识别，不靠各存一份。
+脚本不 fork，书与书之间的差异靠自动识别，不靠各存一份；各书的章节命名也已统一，
+不再分新旧两套。
 
 用法（先 cd 进书目录，脚本从当前目录认书）：
     python3 ../scripts/merge.py                  # 生成 Book.md
     python3 ../scripts/merge.py -o /tmp/out.md   # 输出到指定文件
     python3 ../scripts/merge.py --check          # 只检查，不写入（有差异时退出码为 1）
 
-两种章节命名，自动识别：
-
-一、新约定（toyllm 系列、gpu_book）：有 _front.md
+一、合并哪些文件
 - 只合并 _front.md、_preface.md、chNN_slug.md、afterword.md、appendix.md
   和附录 x_X_slug.md（X 是一个小写字母），顺序是：扉页、前言、各章、后记、
   总附录、各分附录，同一类里按文件名排；todo.md 不是书的内容，不合并。
@@ -20,10 +19,7 @@
 - 分章文件里章标题是一级标题（#），合并时整体降一级（# -> ##，## -> ###，
   依此类推），全书只保留扉页的书名一个一级标题；代码块里的 # 是注释，不动。
 
-二、旧约定（ann_book）：没有 _front.md
-- chapters/ 下的文件按文件名排序（NN_slug.md）决定章节顺序，标题不降级。
-
-两种约定共有的：
+二、共同的加工（每本书都一样）
 - 每章之间自动插入分页符 <div style="page-break-after: always;"></div>；
 - 分章文件里资源路径写作 ../images/xxx、../aigc/xxx，合并后统一改回 ./xxx；
 - 书名下方自动插入“自动生成”提示，分章文件里不要写这行；
@@ -64,13 +60,6 @@ def rank(path: Path):  # 不写 -> int | None：系统 python3 是 3.9，不认�
 
 
 def chapter_files(chapters: Path) -> list[Path]:
-    if not (chapters / FRONT).exists():
-        # 旧约定：文件名自带顺序，全收，按名字排
-        files = sorted(chapters.glob("*.md"))
-        if not files:
-            sys.exit(f"没有找到分章文件：{chapters}")
-        return files
-
     ranked = [(rank(p), p.name, p) for p in chapters.glob("*.md")]
     files = [p for r, _, p in sorted(t for t in ranked if t[0] is not None)]
     if not files or files[0].name != FRONT:
@@ -92,7 +81,6 @@ def demote_headings(text: str) -> str:
 
 def build(chapters: Path) -> str:
     files = chapter_files(chapters)
-    demote = (chapters / FRONT).exists()  # 只有新约定才降标题
     parts = []
     for path in files:
         text = path.read_text(encoding="utf-8").strip()
@@ -100,7 +88,7 @@ def build(chapters: Path) -> str:
         text = text.replace(PAGE_BREAK, "").replace(GENERATED_NOTICE, "").strip()
         # 资源路径：../images/、../aigc/ 等一律 ../ -> ./
         text = text.replace("](../", "](./").replace('src="../', 'src="./')
-        if demote and path.name != FRONT:
+        if path.name != FRONT:
             text = demote_headings(text)
         parts.append(text)
 

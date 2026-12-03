@@ -71,7 +71,7 @@ version: 1.3.0
 python3 scripts/check.py .
 
 # 单个章节 / 单个玩具代码文件
-python3 scripts/check.py ann_book/chapters/03_ch01_neuron.md
+python3 scripts/check.py ann_book/chapters/ch01_neuron.md
 python3 scripts/check.py ann_book/code/ch05/toy_rnn.py
 
 # 整本书 / 只看玩具代码
@@ -292,7 +292,7 @@ $...$」的正则会把这 13 处全改错，而且改完读起来还挺顺，�
 （第三章）是2015年Sennrich等人的机器翻译论文《Neural Machine Translation of Rare Words with Subword Units》（arXiv:1508.07909）带起来的，
 ```
 
-检测方法：`scripts/check.py` 的 `rule_paper_citation`。“全书第一次”按 `chapters/` 里的文件名顺序算，认两种命名：`_front`、`_preface`、`ch01`……`afterword`，或者 `00_front`、`01_preface`、`02_ch00_basics`……这样的编号前缀，附录不算，
+检测方法：`scripts/check.py` 的 `rule_paper_citation`。“全书第一次”按 `chapters/` 里的文件名顺序算，按 `_front`、`_preface`、`ch01`……`afterword` 排，附录不算，
 所以只查一章时，脚本也会先读它前面的各章。书名号里是英文、并且前后30个字符内有“论文”二字或者已经带了编号的，才当作论文；
 《Build a Large Language Model (From Scratch)》这样的书不受这条约束。报两种问题：
 

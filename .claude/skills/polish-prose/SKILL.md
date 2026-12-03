@@ -33,7 +33,7 @@ version: 0.1.0
 
 | 路径 | 原因 |
 |---|---|
-| `chapters/_preface.md`（ann_book 是 `01_preface.md`） | 作者第一人称，**只增不改写**（见 `CLAUDE.md`） |
+| `chapters/_preface.md` | 作者第一人称，**只增不改写**（见 `CLAUDE.md`） |
 | `chapters/todo.md` | 不是书稿，是待办清单 |
 | `code/**`（含 `README.md`、docstring） | 不是书稿。但它是**素材来源**，见下文 |
 

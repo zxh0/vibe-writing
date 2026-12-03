@@ -1,4 +1,4 @@
-## 第十章：Transformer架构
+# 第十章：Transformer架构
 
 自注意力机制，单独一章？
 
@@ -16,7 +16,7 @@ GPT：只用 Decoder（生成型模型）
 
 
 
-### Q、K、V
+## Q、K、V
 
 TODO：
 
@@ -54,7 +54,7 @@ def calc_qkv(mat_w_q, mat_w_k, mat_w_v, mat_x):
 
 
 
-### 分数
+## 分数
 
 介绍
 
@@ -85,7 +85,7 @@ def calc_score(mat_q, mat_k, mat_v, sqrt_d_k):
 
 
 
-### 自注意力
+## 自注意力
 
 <img src="../images/ch09/attention.png" alt="attention" style="zoom:50%;" />
 
@@ -112,7 +112,7 @@ def calc_self_attention(mat_w_q, mat_w_k, mat_w_v, sqrt_d_k, mat_x):
 
 
 
-### 多头自注意力
+## 多头自注意力
 
 多个W矩阵，计算出多个Z
 
@@ -133,30 +133,30 @@ def new_multi_head(heads, mat_w_o):
 
 
 
-### 编码器
+## 编码器
 
 TODO
 
 
 
-### 解码器
+## 解码器
 
 TODO
 
 
 
-### 整体架构
+## 整体架构
 
 TODO
 
 
 
-### PyTorch实现
+## PyTorch实现
 
 TODO
 
 
 
-### 本章小结
+## 本章小结
 
 TODO

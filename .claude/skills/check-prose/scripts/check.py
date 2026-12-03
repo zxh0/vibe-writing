@@ -143,25 +143,20 @@ NO_ARXIV = {
 }
 
 
-# 附录：x_a_matrix.md（toyllm）、18_appendix_a_scientists.md（ann_book）、appendix.md（gpu/tpu）
-APPENDIX_PAT = re.compile(r'^(x_[a-z]_.+|(\d{2}_)?appendix(_.+)?)\.md$')
-NUMBERED_PAT = re.compile(r'^\d{2}_.+\.md$')
+# 附录：x_a_matrix.md（toyllm）、x_a_scientists.md（ann_book）、appendix.md（gpu/tpu）
+APPENDIX_PAT = re.compile(r'^(x_[a-z]_.+|appendix(_.+)?)\.md$')
 
 
 def _book_order(path):
     """同目录下按书里的顺序排好的书稿，不含附录（附录不查这条规则，见下）。
 
-    认两种命名，和各书 merge.py 的顺序一致：
-    - 编号前缀 00_front、01_preface、02_ch00_basics……17_afterword：按文件名排；
-    - _front、_preface、ch01……ch14、afterword：afterword 排在最后。
-    只对 chapters/ 这种「一章一个文件」的目录有意义；两种都不像时返回只含
-    自己的列表，规则退化成单文件内检查。
+    和 merge.py 的顺序一致：_front、_preface、ch01……ch14、afterword
+    （afterword 排在最后）。只对 chapters/ 这种「一章一个文件」的目录有意义；
+    不像书稿时返回只含自己的列表，规则退化成单文件内检查。
     """
     d = os.path.dirname(os.path.abspath(path))
     names = sorted(n for n in os.listdir(d)
                    if n.endswith('.md') and not APPENDIX_PAT.match(n))
-    if any(NUMBERED_PAT.match(n) for n in names):
-        return [os.path.join(d, n) for n in names if NUMBERED_PAT.match(n)]
     if not any(re.match(r'ch\d{2}_', n) for n in names):
         return [os.path.abspath(path)]
     head = [n for n in names if n.startswith('_') or re.match(r'ch\d{2}_', n)]

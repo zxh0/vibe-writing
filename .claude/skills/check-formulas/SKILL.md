@@ -27,7 +27,7 @@ SKILL.md）；目前公式规则在所有区域都全开，只排除了 `CLAUDE.
 python3 scripts/check.py .
 
 # 单个文件 / 整本书 / 笔记
-python3 scripts/check.py ann_book/chapters/03_ch01_neuron.md
+python3 scripts/check.py ann_book/chapters/ch01_neuron.md
 python3 scripts/check.py ann_book/ llm_notes/
 
 # 自动修复（覆盖原文件）。fix.py 是整体一趟改写，无法只改部分规则，
