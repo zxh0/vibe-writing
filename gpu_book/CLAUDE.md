@@ -15,9 +15,9 @@ See also the workspace `../CLAUDE.md`: prose rules, notation, and the shared lin
 | Path | Role |
 |------|------|
 | `chapters/_front.md`, `chNN_slug.md`, `appendix.md` | the manuscript, `ch01`–`ch17` |
-| `Book.md` | **generated** by `python3 merge.py` (`--check` to verify), gitignored. Never edit by hand |
+| `Book.md` | **generated** by `python3 ../scripts/merge.py` (`--check` to verify), gitignored. Never edit by hand |
 | `code/chNN/` | per-chapter code: Python and C on the CPU (`ch01`–`ch04`), CUDA from `ch05` on. Chapters with measurements have a `Makefile`, a `bench.sh` and its saved output `results.txt` |
-| `draw/chNN.drawio`, `images/chNN/` | diagram sources, one page per figure, page name = image file name; `python3 export_drawio.py chNN` exports and shrinks |
+| `draw/chNN.drawio`, `images/chNN/` | diagram sources, one page per figure, page name = image file name; `python3 ../scripts/export_drawio.py chNN` exports and shrinks |
 | `tools/` | standalone HTML tools the chapters point readers to (`matmul-demo/`, `loop-order/`, `cuda-grid/`, `gpu-arch/`, `t4-explorer/`) |
 
 ## Chapter status
@@ -38,5 +38,5 @@ See also the workspace `../CLAUDE.md`: prose rules, notation, and the shared lin
 ```bash
 python3 ../.claude/skills/check-formulas/scripts/check.py chapters/chNN_slug.md
 python3 ../.claude/skills/check-prose/scripts/check.py    chapters/chNN_slug.md
-python3 merge.py
+python3 ../scripts/merge.py
 ```

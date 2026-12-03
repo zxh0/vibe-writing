@@ -16,7 +16,7 @@ PDF 版本：https://github.com/zxh0/llm-engine-book/releases
 >
 > 从 GPU 入手，会比较难；从 CPU 入手，就比较简单，然后再去学 GPU。
 
-完整的写作动机、目标读者和阅读约定，见 [前言](chapters/_preface.md)。想要全书合成一个文件的版本，在本地运行 `python3 merge.py` 生成 `Book.md`。
+完整的写作动机、目标读者和阅读约定，见 [前言](chapters/_preface.md)。想要全书合成一个文件的版本，在本地运行 `python3 ../scripts/merge.py` 生成 `Book.md`。
 
 ## 目录
 
@@ -49,7 +49,7 @@ PDF 版本：https://github.com/zxh0/llm-engine-book/releases
 | 路径 | 说明 |
 |---|---|
 | `chapters/` | 书稿，一章一个文件；`_front.md` 是扉页，`_preface.md` 是前言 |
-| `merge.py` | 把 `chapters/` 合并成全书单文件 `Book.md`（本地生成，不入库） |
+| `../scripts/merge.py` | 把 `chapters/` 合并成全书单文件 `Book.md`（本地生成，不入库） |
 | `code/` | 代码，见 [code/README.md](code/README.md) |
 | `images/` | 章节配图（PNG） |
 | `draw/` | 配图的 draw.io 源文件 |

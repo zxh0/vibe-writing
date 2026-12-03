@@ -23,8 +23,10 @@ GPU 擅长的是大规模数据并行和高吞吐。矩阵乘法特别适合 GPU
 - [chapters/](chapters/)：各章正文，每章一个文件；第 1 到 7 章已经写完，其余各章目前还是大纲
 - [research.md](research.md)：同类资料调研，以及本书的定位
 - [draw/](draw/)：配图的 drawio 源文件，每章一个 `chNN.drawio`，一页一张图，页名就是图片的文件名
-- [merge.py](merge.py)：把 `chapters/` 下的各章合并成 `Book.md`（自动生成，不进 git），用法 `python3 merge.py`
-- [export_drawio.py](export_drawio.py)：把某一章的 drawio 逐页导出到 `images/chNN/`，用法如 `python3 export_drawio.py ch01`
+- [../scripts/merge.py](../scripts/merge.py)：把 `chapters/` 下的各章合并成 `Book.md`（自动生成，不进 git）
+- [../scripts/export_drawio.py](../scripts/export_drawio.py)：把某一章的 drawio 逐页导出到 `images/chNN/`
+
+这两个脚本工作区里只有一份，放在 [../scripts/](../scripts/)；在本书目录里这样跑：`python3 ../scripts/merge.py`、`python3 ../scripts/export_drawio.py ch01`。
 
 ## 实验环境
 

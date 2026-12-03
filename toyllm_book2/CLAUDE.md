@@ -26,7 +26,7 @@ See also the workspace `../CLAUDE.md`: prose rules, notation, and the shared lin
 | `code/` | one uv project (torch pinned to 2.2.2 for the author's Intel Mac; code uses only torch-2.2 APIs so it also runs on Colab's newer torch) |
 | `code/book/chNN/` | the book's code, one directory per chapter, each runnable on its own |
 | `code/data/`, `code/models/` | corpora and weights, not in git; `code/download_model.sh` fetches SmolLM2-135M, used as the reference answer |
-| `draw/chNN.drawio`, `images/chNN/` | diagram sources and exported PNGs; `python3 export_drawio.py chNN` exports one chapter and shrinks the PNGs |
+| `draw/chNN.drawio`, `images/chNN/` | diagram sources and exported PNGs; `python3 ../scripts/export_drawio.py chNN` exports one chapter and shrinks the PNGs |
 
 `merge.py` (a copy of book 1's) concatenates `chapters/` into `Book.md`, which is gitignored; never edit `Book.md` by hand.
 

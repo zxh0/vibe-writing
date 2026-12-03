@@ -20,15 +20,15 @@ See also the repo-wide conventions in `../CLAUDE.md` — notation, the prose/for
 | `chapters/NN_slug.md` | **the manuscript source** — one file per chapter, `NN` fixes the order, e.g. `03_ch01_neuron.md`. Edit these. |
 | `chapters/00_front.md` | 扉页 — title, English subtitle, version stamp, disclaimer, cover image |
 | `Book.md` | **generated** single-file manuscript. Never edit by hand. |
-| `merge.py` | the generator — see below |
+| `merge.py` | the generator, shared at `../scripts/merge.py` — see below |
 | `code/chNN/` | Python examples, one directory per chapter (`ch00`–`ch10`) |
 | `draw/chNN_slug.drawio` | draw.io sources, one per chapter; `images/chNN/` holds the exported PNGs |
 | `aigc/` | AI-generated art (the cover) |
 
 ```bash
-python3 merge.py            # regenerate Book.md
-python3 merge.py -o /tmp/out.md
-python3 merge.py --check    # exit 1 if Book.md is out of sync with chapters/ (version stamp ignored)
+python3 ../scripts/merge.py            # regenerate Book.md
+python3 ../scripts/merge.py -o /tmp/out.md
+python3 ../scripts/merge.py --check    # exit 1 if Book.md is out of sync with chapters/ (version stamp ignored)
 ```
 
 `merge.py` concatenates `chapters/*.md` sorted by filename and, on the way through: inserts the page-break `<div>` between chapters, rewrites every relative asset path `../` → `./` (covering `../images/` and the cover's `../aigc/`), inserts the 自动生成 banner under the H1, and stamps `版本：vYYYY.MM.DD` with today's date. So **chapter files must not contain the page-break div or the banner**, and asset paths in `chapters/` are always written `../images/...` / `../aigc/...`.
@@ -80,7 +80,7 @@ The preface (公式、图表、代码) splits the examples into two kinds, and t
 ```bash
 python3 ../.claude/skills/check-formulas/scripts/check.py chapters/03_ch01_neuron.md
 python3 ../.claude/skills/check-prose/scripts/check.py    chapters/03_ch01_neuron.md
-python3 merge.py
+python3 ../scripts/merge.py
 ```
 
 The online edition is https://zxh0.github.io/vibe-writing/ann, built by the workspace-wide pipeline (`scripts/build-site.mjs` at the repo root, see the root `CLAUDE.md`). Chapters go up one at a time: add the chapter file's name to this book's `published` list there.

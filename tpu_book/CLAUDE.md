@@ -12,6 +12,6 @@ See also the workspace `../CLAUDE.md`: prose rules, notation, and the shared lin
 
 ## Layout and status
 
-`chapters/chNN_slug.md` (`ch01`–`ch19`) and `appendix.md` hold only per-chapter outlines so far, each opening with 本章要回答的问题. There is no `code/`, `draw/`, `images/`, `merge.py` or `_front.md` yet; when they arrive, follow `gpu_book`'s layout.
+`chapters/chNN_slug.md` (`ch01`–`ch19`) and `appendix.md` hold only per-chapter outlines so far, each opening with 本章要回答的问题. There is no `code/`, `draw/`, `images/` or `_front.md` yet; when they arrive, follow `gpu_book`'s layout. The two generators already exist in `../scripts/` (`merge.py`, `export_drawio.py`), run from the book directory.
 
 The outlines were written in an older style: spaces between CJK and Latin, 第 N 章 in the H1, a few em-dashes. Bring a chapter in line with `../CLAUDE.md` when it is turned into prose, not before.

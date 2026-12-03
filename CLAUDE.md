@@ -19,7 +19,17 @@ A Chinese-language vibe-writing workspace: several books in progress, side by si
 
 **Every book has its own CLAUDE.md; read it before working on that book.** It holds only what differs from this file (layout, status, book-specific conventions) and points to the book's `README.md`/`outline.md`/`idea.md` for the plan rather than repeating it. This file holds what is true across the whole workspace. A new book gets a CLAUDE.md in the same shape.
 
-Book layout is mostly shared: `chapters/` is the manuscript source, `code/` the examples, `draw/*.drawio` the diagram sources with exported PNGs in `images/`, `aigc/` AI-generated art, and `merge.py` generates a single-file `Book.md` (never edit `Book.md` by hand).
+Book layout is mostly shared: `chapters/` is the manuscript source, `code/` the examples, `draw/*.drawio` the diagram sources with exported PNGs in `images/`, `aigc/` AI-generated art, and `python3 ../scripts/merge.py` (run inside a book) generates that book's single-file `Book.md` (never edit `Book.md` by hand).
+
+The two generator scripts live once, in `scripts/`, and no book keeps its own copy — the same rule as the skills in `.claude/skills/`. Fix a bug there once and all books get it; never copy a script into a book or fork it per book. Run them from the book directory, which is how they find the book:
+
+```bash
+cd toyllm_book3
+python3 ../scripts/merge.py                 # 生成 Book.md
+python3 ../scripts/export_drawio.py ch03    # 导出这一章的图
+```
+
+Differences between books are detected, not configured: `merge.py` switches between the `_front.md` convention (ordered, headings demoted) and the older numbered-filename one by whether `chapters/_front.md` exists, and `export_drawio.py` skips the shrink step when the skill is absent.
 
 ## Git
 
@@ -74,7 +84,7 @@ The author's standing preferences for book prose, given while revising toyllm an
 
 ## Diagrams
 
-The author opens `draw/*.drawio` in draw.io and re-saves them, which reformats the XML and may carry hand tweaks. For a small change (a label, a unit), patch the committed file in place (string replacement on the `value` attributes) and re-export with `python3 export_drawio.py chNN`. Never regenerate a whole saved file from a script: that once produced a 2000-line diff and would silently drop manual edits. Generate from scratch only for a brand-new page or file.
+The author opens `draw/*.drawio` in draw.io and re-saves them, which reformats the XML and may carry hand tweaks. For a small change (a label, a unit), patch the committed file in place (string replacement on the `value` attributes) and re-export with `python3 ../scripts/export_drawio.py chNN`. Never regenerate a whole saved file from a script: that once produced a 2000-line diff and would silently drop manual edits. Generate from scratch only for a brand-new page or file.
 
 ## Custom Skills
 
@@ -86,7 +96,7 @@ python3 .claude/skills/check-prose/scripts/check.py ann_book        # Chinese bo
 uv run --no-project .claude/skills/shrink-images/scripts/shrink.py --dry-run ann_book/images
 ```
 
-From inside a book directory the same scripts are `../.claude/skills/...`. The books' `export_drawio.py` call `shrink-images` from there too.
+From inside a book directory the same scripts are `../.claude/skills/...`. `../scripts/export_drawio.py` calls `shrink-images` from there too.
 
 `check-formulas` rules: inline `$...$` needs surrounding spaces, blank lines around block formulas, `\begin{aligned}` for multi-line, `\tag{}` after `\end{aligned}`, no `\operatorname`, multi-letter function names in `\mathrm{}`.
 

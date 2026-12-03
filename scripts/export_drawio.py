@@ -1,6 +1,9 @@
 #!/usr/bin/env python3
 """把某一章的 draw/chNN.drawio 逐页导出成 images/chNN/<页名>.png。
 
+一份代码，全工作区共用：书目录里不再各存一份，直接调这个文件。按仓库的规矩，
+脚本不 fork，书与书之间的差异靠自动识别，不靠各存一份。
+
 一章一个 .drawio 文件，一页一张图，页名就是图片的文件名。导出靠 draw.io 桌面版
 自带的命令行，只用标准库，系统自带的 python3 就能跑。
 
@@ -9,15 +12,15 @@
 网格的尺寸和颜色，是从 VS Code 插件里截的旧图上量出来的。
 
 导完再调用工作区根目录的 shrink-images 技能（../.claude/skills/shrink-images/），把刚导出的图
-压成8位调色板，一般能省一半多。压缩要用 uv，第一次会下载 pillow。
+压成8位调色板，一般能省一半多。压缩要用 uv，第一次会下载 pillow。技能不在就跳过。
 
-用法（在本书根目录下）：
-    python3 export_drawio.py ch06             # 也可以写成 6
-    python3 export_drawio.py ch06 view        # 只导出页名是 view 的那一页
-    python3 export_drawio.py ch06 view mask   # 可以一次写好几页
-    python3 export_drawio.py ch06 -n          # 只列出会导出什么，不真导出
-    python3 export_drawio.py ch06 --grid      # 带编辑器里那种网格
-    python3 export_drawio.py ch06 --no-shrink # 导完不压缩
+用法（先 cd 进书目录）：
+    python3 ../scripts/export_drawio.py ch06             # 也可以写成 6
+    python3 ../scripts/export_drawio.py ch06 view        # 只导出页名是 view 的那一页
+    python3 ../scripts/export_drawio.py ch06 view mask   # 可以一次写好几页
+    python3 ../scripts/export_drawio.py ch06 -n          # 只列出会导出什么，不真导出
+    python3 ../scripts/export_drawio.py ch06 --grid      # 带编辑器里那种网格
+    python3 ../scripts/export_drawio.py ch06 --no-shrink # 导完不压缩
 
 注意 images/ 不在 git 里，导出会直接覆盖同名的图，覆盖了就找不回来。
 """
@@ -32,8 +35,6 @@ from pathlib import Path
 
 DRAWIO = "/Applications/draw.io.app/Contents/MacOS/draw.io"
 CHROME = "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"
-ROOT = Path(__file__).resolve().parent  # 本书根目录
-SHRINK = ROOT.parent / ".claude" / "skills" / "shrink-images" / "scripts" / "shrink.py"  # 工作区共用的技能
 
 SCALE = 2    # 两倍图，正文按一半显示（<img width="像素宽度的一半">），在高分屏上正好清楚
 BORDER = 10  # 四周留白，单位是 draw.io 里的单位，导出后乘以 SCALE
@@ -59,6 +60,14 @@ img {{ display: block; }}
 """
 
 
+def book_root() -> Path:
+    """书目录靠当前目录认：draw/ 和 images/ 都相对它。"""
+    if (Path.cwd() / "draw").is_dir() or (Path.cwd() / "chapters").is_dir():
+        return Path.cwd()
+    sys.exit("找不到 draw/ 和 chapters/：先 cd 进书目录再运行，比如\n"
+             "  cd toyllm_book3 && python3 ../scripts/export_drawio.py ch03")
+
+
 def chapter_name(arg):
     """`6`、`06`、`ch6`、`ch06` 都认，统一成 `ch06`。"""
     num = arg.lower().removeprefix("ch")
@@ -79,8 +88,10 @@ def is_default_name(name):
 
 def export_png(drawio, index, out, transparent=False):
     """用 draw.io 的命令行导出一页。页码从1开始。"""
+    # --no-sandbox：这台机器上 Electron 自己的沙箱初始化不了，不加就报
+    # "sandbox initialization failed"。只是本地离线渲染自己的图，关掉无妨。
     cmd = [DRAWIO, "-x", "-f", "png", "-p", str(index), "-s", str(SCALE),
-           "-b", str(BORDER), "-o", str(out), str(drawio)]
+           "-b", str(BORDER), "-o", str(out), "--no-sandbox", str(drawio)]
     if transparent:
         cmd.insert(2, "-t")
     result = subprocess.run(cmd, capture_output=True, text=True)
@@ -112,19 +123,24 @@ def add_grid(transparent_png, out):
         sys.exit(f"加网格失败：{out.name}\n{result.stderr[-2000:]}")
 
 
-def shrink(pngs):
+def shrink(root, pngs):
     """调用 shrink-images 技能，把刚导出的图压一遍。
 
     shrink.py 用 PEP 723 声明依赖，必须用 uv 跑，系统 python3 没有 pillow。
     --native-tls 让 uv 用系统证书下载 pillow，否则在某些网络环境下会报证书错误。
+    技能不在这个工作区里就跳过（比如别的仓库里只有这本书）。
     """
+    skill = root.parent / ".claude" / "skills" / "shrink-images" / "scripts" / "shrink.py"
+    if not skill.exists():
+        print(f"  没找到 {skill}，跳过压缩")
+        return
     uv = shutil.which("uv")
     if uv is None:
         print("  没找到 uv，跳过压缩。可以装上 uv 以后重新导出，或者加 --no-shrink 不压缩")
         return
     print("\n压缩：", flush=True)
-    cmd = [uv, "run", "--native-tls", "--no-project", str(SHRINK)] + [str(p.relative_to(ROOT)) for p in pngs]
-    result = subprocess.run(cmd, cwd=ROOT, capture_output=True, text=True)
+    cmd = [uv, "run", "--native-tls", "--no-project", str(skill)] + [str(p.relative_to(root)) for p in pngs]
+    result = subprocess.run(cmd, cwd=root, capture_output=True, text=True)
     for line in result.stdout.splitlines():
         print(f"  {line}" if line else "")
     if result.returncode != 0:
@@ -132,25 +148,27 @@ def shrink(pngs):
 
 
 def main():
+    root = book_root()
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("chapter", help="要导出哪一章，比如 ch06 或者 6")
     parser.add_argument("pages", nargs="*", help="只导出这几页（按页名），不写就是整章")
     parser.add_argument("-n", "--dry-run", action="store_true", help="只列出，不导出")
-    parser.add_argument("--grid", action="store_true", help="带网格，默认是纯白底")
+    parser.add_argument("--grid", action="store_true", help="带编辑器里那种网格，默认是纯白底")
+    parser.add_argument("--no-grid", dest="grid", action="store_false", help="纯白底，不要网格（默认）")
     parser.add_argument("--no-shrink", action="store_true", help="导完不压缩")
     args = parser.parse_args()
 
     chapter = chapter_name(args.chapter)
-    drawio = ROOT / "draw" / f"{chapter}.drawio"
-    out_dir = ROOT / "images" / chapter
+    drawio = root / "draw" / f"{chapter}.drawio"
+    out_dir = root / "images" / chapter
     if not Path(DRAWIO).exists():
         sys.exit(f"找不到 draw.io 桌面版：{DRAWIO}")
     if args.grid and not Path(CHROME).exists():
         sys.exit(f"找不到 Google Chrome：{CHROME}，加网格要用它。不要网格的话去掉 --grid")
     if not drawio.exists():
-        sys.exit(f"找不到 {drawio.relative_to(ROOT)}")
+        sys.exit(f"找不到 {drawio.relative_to(root)}")
     if drawio.stat().st_size == 0:
-        sys.exit(f"{drawio.relative_to(ROOT)} 是空文件")
+        sys.exit(f"{drawio.relative_to(root)} 是空文件")
 
     names = page_names(drawio)
     dupes = sorted({n for n in names if names.count(n) > 1 and not is_default_name(n)})
@@ -162,7 +180,7 @@ def main():
         valid = ", ".join(n for n in names if not is_default_name(n))
         sys.exit(f"{drawio.name} 里没有这些页：{', '.join(unknown)}\n有的页是：{valid}")
 
-    print(f"{drawio.relative_to(ROOT)}  {len(names)}页")
+    print(f"{drawio.relative_to(root)}  {len(names)}页")
     out_dir.mkdir(parents=True, exist_ok=True)
     tmp = Path(tempfile.mkdtemp(prefix="export_drawio_"))
     exported = []
@@ -173,7 +191,7 @@ def main():
             print(f"  跳过  第{index:>2}页 {name!r}（默认页名）")
             continue
         out = out_dir / f"{name}.png"
-        print(f"  {'覆盖' if out.exists() else '新增'}  第{index:>2}页 → {out.relative_to(ROOT)}", flush=True)
+        print(f"  {'覆盖' if out.exists() else '新增'}  第{index:>2}页 → {out.relative_to(root)}", flush=True)
         if args.dry_run:
             continue
         if not args.grid:
@@ -185,7 +203,7 @@ def main():
         exported.append(out)
 
     if exported and not args.no_shrink:
-        shrink(exported)
+        shrink(root, exported)
 
     # 正文里的 <img> 要写 width="像素宽度的一半"。图的尺寸变了的话，
     # 跑一下 check-prose 的 fix.py，它会把正文里的 width 一起改过来。
@@ -193,7 +211,7 @@ def main():
         print("\n正文里这样引用（width 是像素宽度的一半）：")
         for out in exported:
             w, _h = png_size(out)
-            rel = out.relative_to(ROOT)
+            rel = out.relative_to(root)
             print(f'  <img src="../{rel}" alt="{out.stem}" width="{round(w / 2)}" />')
 
     # 有图没页：多半是页名和文件名对不上，或者这张图画在别处。只导几页时不必查。
@@ -201,7 +219,7 @@ def main():
         return
     orphans = sorted(p.name for p in out_dir.glob("*.png") if p.stem not in names)
     if orphans:
-        print(f"  {out_dir.relative_to(ROOT)}里没有对应页的图：{', '.join(orphans)}")
+        print(f"  {out_dir.relative_to(root)}里没有对应页的图：{', '.join(orphans)}")
 
 
 if __name__ == "__main__":
