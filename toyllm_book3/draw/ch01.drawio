@@ -51,4 +51,36 @@
             </root>
         </mxGraphModel>
     </diagram>
+    <diagram id="ch01-def" name="def">
+        <mxGraphModel dx="700" dy="500" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="700" pageHeight="400" math="0" shadow="0">
+            <root>
+                <mxCell id="0"/>
+                <mxCell id="1" parent="0"/>
+                <mxCell id="goal" value="一句话的目标" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#E6FFCC;" parent="1" vertex="1">
+                    <mxGeometry x="40" y="40" width="130" height="50" as="geometry"/>
+                </mxCell>
+                <mxCell id="model" value="模型" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFCC99;fontStyle=1;" parent="1" vertex="1">
+                    <mxGeometry x="270" y="30" width="150" height="70" as="geometry"/>
+                </mxCell>
+                <mxCell id="tool" value="工具（bash）" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFCCCC;" parent="1" vertex="1">
+                    <mxGeometry x="270" y="210" width="150" height="70" as="geometry"/>
+                </mxCell>
+                <mxCell id="done" value="结束" style="ellipse;whiteSpace=wrap;html=1;fillColor=#E6E6E6;" parent="1" vertex="1">
+                    <mxGeometry x="520" y="40" width="110" height="50" as="geometry"/>
+                </mxCell>
+                <mxCell id="d1" value="任务" style="edgeStyle=orthogonalEdgeStyle;html=1;rounded=0;" parent="1" source="goal" target="model" edge="1">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="d2" value="提出调用" style="edgeStyle=orthogonalEdgeStyle;html=1;rounded=0;exitX=0.3;exitY=1;exitDx=0;exitDy=0;entryX=0.3;entryY=0;entryDx=0;entryDy=0;" parent="1" source="model" target="tool" edge="1">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="d3" value="执行结果" style="edgeStyle=orthogonalEdgeStyle;html=1;rounded=0;exitX=0.7;exitY=0;exitDx=0;exitDy=0;entryX=0.7;entryY=1;entryDx=0;entryDy=0;" parent="1" source="tool" target="model" edge="1">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="d4" value="不再调用" style="edgeStyle=orthogonalEdgeStyle;html=1;rounded=0;" parent="1" source="model" target="done" edge="1">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+            </root>
+        </mxGraphModel>
+    </diagram>
 </mxfile>
