@@ -6,6 +6,10 @@
 
 偏好对齐最有名的做法是RLHF：先训一个奖励模型给回答打分，再用强化学习让模型去追高分。它太重了，本书只讲原理。我们动手写的是DPO，它绕过了奖励模型，直接在成对的回答上训练，训练循环和SFT几乎一样，只是loss换了。数据用的是UltraFeedback，SmolLM2的对话版做偏好对齐时用的也是它。在T4上训了1,364步，每步随机抽32对，一共抽了43,648对，纯训练37分钟，验证集上分辨好坏回答的准确率从0升到了66.2%。
 
+后训练的这几章，每章都从前面某个模型出发，训出新的模型。下图把它们画成一棵树，绿色的是这一章的：DPO从第七章的SFT模型出发，训出`dpo`。后面比较几个`beta`的短训练，也都从SFT模型出发，图里就不画了。
+
+<img src="../images/ch08/models.png" alt="models" width="682" />
+
 结果并不全是好消息。模型确实学会了偏向好回答，可它同时学会了写得更长、更不愿意停下。这一章会花不少篇幅弄清楚这件事是怎么发生的，以及控制它的那个超参数`beta`。
 
 这一章的代码在`code/book/ch08/`下面。`config.py`、`model.py`、`adamw.py`、`schedule.py`、`export.py`、`chat_template.py`和`chat.py`从第七章原样复制。新写的有：`prepare_dpo.py`下载偏好数据，把每一对回答按对话模板分好词；`dpo.py`是第七章`sft.py`改出来的训练脚本；`check_dpo.py`按公式手算，核对DPO的loss；`plot_log.py`画训练曲线；`length_bias.py`、`answer_len.py`和`compare_beta.py`分析训练的结果。`colab.ipynb`是在Colab上运行它们的笔记本。

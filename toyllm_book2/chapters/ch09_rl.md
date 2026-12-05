@@ -6,6 +6,10 @@
 
 练习题选的是多位数加法，答案一算就知道对不对。可第七章的模型连12加7都算不对，一组回答全错，强化学习就无从学起，所以先用加法题做一次短短的SFT，教会它答题的格式，这一步叫冷启动。然后用GRPO训练：每道题让模型写8个回答，比同组平均好的加强，差的削弱。在T4上训了600步，纯训练5分钟，3位数加法的贪婪正确率从87.5%升到了94.5%。
 
+和上一章一样，下图标出了这一章的模型在整棵树里的位置：冷启动从第七章的SFT模型出发，训出`cold`；GRPO再从`cold`出发，训出`grpo`。它和第八章的`dpo`是从同一个起点长出来的两枝，互不相干。
+
+<img src="../images/ch09/models.png" alt="models" width="682" />
+
 同样清楚的，是它做不到的事：4位数、5位数的题，训练前一道也做不对，训练后还是一道也做不对。强化学习能把模型“偶尔做对”的事变成“总能做对”，却很难教会它从来没做对过的事。这一章的后半部分就是在量这条边界。
 
 这一章的代码在`code/book/ch09/`下面。`config.py`、`adamw.py`、`schedule.py`、`export.py`和`chat_template.py`从第八章原样复制；`model.py`加了KV缓存，`chat.py`改用它。新写的有：`addition.py`出题和判分；`rollout.py`让模型做一批题、量正确率；`cold_start.py`是冷启动；`grpo.py`是强化学习的训练脚本；`check_cache.py`和`check_grpo.py`核对KV缓存和GRPO；`compare.py`、`errors.py`和`compare_runs.py`分析结果；`plot_log.py`画训练曲线。`colab.ipynb`是在Colab上运行它们的笔记本。
