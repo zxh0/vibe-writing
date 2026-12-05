@@ -1,0 +1,916 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>张量操作可视化</title>
+<style>
+:root{
+  --bg:#f7f7f8; --panel:#ffffff; --border:#e3e5e8; --text:#16181d; --muted:#6b7280;
+  --accent:#2563eb; --accent-soft:#eff4ff; --err:#c62828; --err-soft:#fdecec; --ok:#1b7f4b; --ok-soft:#e7f6ee;
+  --cell-l:74%; --cell-s:72%; --cell-text:#16181d;
+  --val-lo:#eef1f5; --val-hi:#8796ad; --dim-cell:.18;
+  --d0:#d9363e; --d1:#1f9254; --d2:#2f5bd3; --d3:#d9730d; --d4:#8e4ec6;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --bg:#15171c; --panel:#1c1f26; --border:#2d3139; --text:#e6e8ec; --muted:#9aa1ad;
+    --accent:#6ea8fe; --accent-soft:#1e2637; --err:#ff8a80; --err-soft:#3a1f22; --ok:#6fd39b; --ok-soft:#1b3027;
+    --cell-l:58%; --cell-s:55%; --cell-text:#0f1115;
+    --val-lo:#3a404b; --val-hi:#9aa8bf; --dim-cell:.22;
+    --d0:#ff6b72; --d1:#4cc38a; --d2:#7d9cff; --d3:#ffa057; --d4:#c29bf0;
+  }
+}
+*{box-sizing:border-box}
+body{
+  margin:0; background:var(--bg); color:var(--text);
+  font:14px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+}
+.wrap{max-width:1180px; margin:0 auto; padding:24px 16px 64px}
+h1{font-size:22px; margin:0 0 4px}
+h2{font-size:16px; margin:0 0 4px}
+h3{font-size:13px; margin:0 0 6px; color:var(--muted); font-weight:500}
+.sub{color:var(--muted); margin:0 0 20px}
+.card{background:var(--panel); border:1px solid var(--border); border-radius:10px; padding:16px; margin-bottom:16px}
+code,.mono{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace; font-size:12.5px}
+code{background:var(--bg); padding:1px 4px; border-radius:4px}
+button.mini{
+  background:var(--panel); color:var(--text); border:1px solid var(--border); border-radius:6px;
+  padding:4px 10px; font:12.5px/1.4 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace; cursor:pointer;
+}
+button.mini:hover:not(:disabled){border-color:var(--accent); color:var(--accent)}
+button.mini.on{background:var(--accent-soft); color:var(--accent); border-color:var(--accent)}
+button.mini:disabled{opacity:.4; cursor:not-allowed}
+button.plain{font-family:inherit}
+
+/* ---------- 张量信息 ---------- */
+.info{display:flex; flex-wrap:wrap; gap:6px 18px; align-items:baseline; font-size:13px}
+.info .k{color:var(--muted); margin-right:4px}
+.info .v{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace; font-variant-numeric:tabular-nums}
+.badge{display:inline-block; font-size:12px; padding:1px 8px; border-radius:10px; border:1px solid currentColor}
+.badge.view{color:var(--ok); background:var(--ok-soft)}
+.badge.copy{color:var(--muted)}
+.toolbar{display:flex; flex-wrap:wrap; gap:8px 14px; align-items:center; font-size:12px; color:var(--muted); margin-top:10px}
+.toolbar input[type=range]{width:90px; vertical-align:middle}
+
+/* ---------- 3D场景 ---------- */
+.stage{position:relative; margin-top:6px; border-radius:8px; background:
+  radial-gradient(ellipse at center, var(--accent-soft) 0%, transparent 70%);}
+.scenes{display:flex; flex-wrap:wrap; justify-content:center; gap:4px 12px; cursor:grab; user-select:none; touch-action:none; padding:8px 0}
+.scenes:active{cursor:grabbing}
+.scene{position:relative; perspective:1600px}
+.scene .cap{position:absolute; left:0; right:0; top:2px; text-align:center; font:12px ui-monospace,Menlo,monospace; color:var(--muted)}
+.world{position:absolute; left:50%; top:50%; width:0; height:0; transform-style:preserve-3d; transition:transform .55s ease}
+.dragging .world,.dragging .cube{transition:none !important}
+.cube{position:absolute; left:0; top:0; transform-style:preserve-3d; transition:transform .55s ease, opacity .35s}
+.cube.new{opacity:0}
+.face{
+  position:absolute; left:0; top:0; width:var(--s); height:var(--s);
+  display:flex; align-items:center; justify-content:center;
+  background:var(--c); color:var(--cell-text); border:1px solid rgba(0,0,0,.22);
+  font:600 var(--fs)/1 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace; font-variant-numeric:tabular-nums;
+  backface-visibility:hidden; white-space:nowrap; overflow:hidden;
+}
+.face.f{transform:translateZ(calc(var(--s) / 2))}
+.face.b{transform:rotateY(180deg) translateZ(calc(var(--s) / 2))}
+.face.r{transform:rotateY(90deg) translateZ(calc(var(--s) / 2)); box-shadow:inset 0 0 0 999px rgba(0,0,0,.14)}
+.face.l{transform:rotateY(-90deg) translateZ(calc(var(--s) / 2)); box-shadow:inset 0 0 0 999px rgba(0,0,0,.14)}
+.face.t{transform:rotateX(90deg) translateZ(calc(var(--s) / 2)); box-shadow:inset 0 0 0 999px rgba(255,255,255,.28)}
+.face.d{transform:rotateX(-90deg) translateZ(calc(var(--s) / 2)); box-shadow:inset 0 0 0 999px rgba(0,0,0,.25)}
+.cube.hl .face{border:2px solid var(--text)}
+.cube.fade{opacity:.25}
+.tick{position:absolute; left:0; top:0; font:600 11px ui-monospace,Menlo,monospace; white-space:nowrap; pointer-events:none}
+.tick.title{font-size:12px}
+.hover{min-height:22px; font-size:13px; text-align:center; color:var(--muted); font-variant-numeric:tabular-nums}
+.hover b{color:var(--text); font-family:ui-monospace,Menlo,monospace}
+
+/* ---------- 存储 ---------- */
+.storage{display:flex; flex-wrap:wrap; gap:2px; margin-top:6px}
+.scell{
+  min-width:26px; height:22px; padding:0 3px; border-radius:3px; display:flex; align-items:center; justify-content:center;
+  font:11px ui-monospace,Menlo,monospace; color:var(--cell-text); background:var(--c); cursor:default; position:relative;
+  border:1px solid rgba(0,0,0,.15);
+}
+.scell.unused{opacity:var(--dim-cell)}
+.scell.hl{outline:2px solid var(--text); outline-offset:1px}
+.scell.start::before{content:""; position:absolute; left:-3px; top:-4px; bottom:-4px; border-left:2px solid var(--text)}
+.snote{font-size:12px; color:var(--muted); margin-top:6px}
+
+/* ---------- 操作 ---------- */
+.groups{display:grid; grid-template-columns:repeat(auto-fit,minmax(250px,1fr)); gap:14px}
+.group .btns{display:flex; flex-wrap:wrap; gap:6px}
+.params{margin-top:14px; border-top:1px dashed var(--border); padding-top:12px}
+.params .row{display:flex; flex-wrap:wrap; align-items:center; gap:8px 14px; font-size:13px}
+.params label{display:inline-flex; align-items:center; gap:6px; color:var(--muted)}
+.params select,.params input[type=text],.params input[type=number]{
+  font:13px ui-monospace,Menlo,monospace; color:var(--text); background:var(--bg);
+  border:1px solid var(--border); border-radius:6px; padding:3px 6px;
+}
+.params input[type=number]{width:64px}
+.params input[type=text]{width:130px}
+.params .codeline{margin-top:10px; font:14px ui-monospace,Menlo,monospace; padding:8px 12px; background:var(--bg); border-radius:6px; overflow-x:auto; white-space:pre}
+.params .desc{margin:8px 0 0; color:var(--muted); font-size:13px}
+.err{margin-top:8px; padding:8px 12px; border-radius:6px; background:var(--err-soft); color:var(--err); font:12.5px/1.5 ui-monospace,Menlo,monospace; white-space:pre-wrap}
+.err:empty{display:none}
+.newrow{display:flex; flex-wrap:wrap; gap:6px; align-items:center}
+.newrow input{font:13px ui-monospace,Menlo,monospace; width:90px; color:var(--text); background:var(--bg); border:1px solid var(--border); border-radius:6px; padding:3px 6px}
+
+/* ---------- 历史 ---------- */
+.hist{font:13px/1.7 ui-monospace,Menlo,monospace; background:var(--bg); border-radius:6px; padding:8px 0; overflow-x:auto}
+.hist div{padding:0 12px; cursor:pointer; white-space:pre; display:flex; gap:12px}
+.hist div:hover{background:var(--accent-soft)}
+.hist div.cur{background:var(--accent-soft); color:var(--accent); font-weight:600}
+.hist div.after{opacity:.4}
+.hist .sh{color:var(--muted); font-weight:400; margin-left:auto}
+.hbar{display:flex; gap:6px; margin-bottom:8px; align-items:center}
+.note{font-size:12px; color:var(--muted); margin-top:10px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>张量操作可视化</h1>
+  <p class="sub">点下面的操作，看上面的张量怎么变。颜色跟着元素走：一个元素被挪到哪里，它的颜色就跟到哪里，所以 <code>permute</code>、<code>view</code>、<code>transpose</code> 到底挪了谁，一眼就能看出来。三维张量可以拖动旋转。</p>
+
+  <div class="card">
+    <div class="info" id="info"></div>
+    <div class="stage">
+      <div class="scenes" id="scenes"></div>
+      <div class="hover" id="hover">把鼠标放到某个元素上，看它的下标和它在存储里的位置</div>
+    </div>
+    <div class="toolbar">
+      <button class="mini plain" id="resetCam">复位视角</button>
+      <label>层间距 <input type="range" id="spread" min="1" max="3" step="0.1" value="1.6"></label>
+      <span>拖动旋转；方块之间留了缝，可以看到后面的层</span>
+    </div>
+    <h3 style="margin-top:14px">底层存储（内存里的一维数组）</h3>
+    <div class="storage" id="storage"></div>
+    <div class="snote" id="snote"></div>
+  </div>
+
+  <div class="card">
+    <h2>常见操作</h2>
+    <div class="newrow" style="margin:6px 0 14px">
+      <span style="color:var(--muted); font-size:13px">新建：</span>
+      <button class="mini" data-new="6">arange(6)</button>
+      <button class="mini" data-new="3,4">arange(12).reshape(3, 4)</button>
+      <button class="mini" data-new="2,3,4">arange(24).reshape(2, 3, 4)</button>
+      <button class="mini" data-new="3,3,3">arange(27).reshape(3, 3, 3)</button>
+      <span style="color:var(--muted); font-size:13px; margin-left:8px">自定义形状</span>
+      <input id="newShape" value="2, 2, 3">
+      <button class="mini" id="newBtn">新建</button>
+    </div>
+    <div class="groups" id="groups"></div>
+    <div class="params" id="params"></div>
+  </div>
+
+  <div class="card">
+    <h2>代码</h2>
+    <div class="hbar">
+      <button class="mini plain" id="undo">撤销</button>
+      <button class="mini plain" id="copy">复制代码</button>
+      <span class="note" style="margin:0">点一行回到那一步。这就是一段能直接在Python里跑的代码。</span>
+    </div>
+    <div class="hist" id="hist"></div>
+  </div>
+</div>
+
+<script>
+"use strict";
+const MAXN = 512;          // 画得下的元素上限
+const DIMC = ['--d0','--d1','--d2','--d3','--d4','--d5'].map(v=>`var(${v})`);
+const dimColor = d => DIMC[d % DIMC.length];
+
+/* =====================================================================
+ * 张量：一块存储 + shape + stride + offset，和PyTorch一样。
+ * 存储里每个元素是 {v: 值, id: 最初位置}，id 用来上色、跟踪元素。
+ * ===================================================================== */
+let storageUid = 0;
+let idSpace = 1;
+function makeStorage(data){ return {data, uid: ++storageUid}; }
+const prod = a => a.reduce((x,y)=>x*y, 1);
+function contigStride(shape){
+  const st = new Array(shape.length); let s = 1;
+  for (let i = shape.length-1; i >= 0; i--){ st[i] = s; s *= shape[i]; }
+  return st;
+}
+function isContig(t){
+  let s = 1;
+  for (let i = t.shape.length-1; i >= 0; i--){
+    if (t.shape[i] === 1) continue;
+    if (t.stride[i] !== s) return false;
+    s *= t.shape[i];
+  }
+  return true;
+}
+function forEachIndex(shape, cb){
+  const n = prod(shape), idx = new Array(shape.length).fill(0);
+  for (let k = 0; k < n; k++){
+    cb(idx, k);
+    for (let d = shape.length-1; d >= 0; d--){ if (++idx[d] < shape[d]) break; idx[d] = 0; }
+  }
+}
+const sidx = (t, idx) => idx.reduce((o, i, d) => o + i*t.stride[d], t.offset);
+function elems(t){ const out = []; forEachIndex(t.shape, idx => out.push(t.storage.data[sidx(t, idx)])); return out; }
+function fromElems(shape, data, dtype){
+  if (prod(shape) > MAXN) throw new Error(`结果有 ${prod(shape)} 个元素，为了画得下，这里限制在 ${MAXN} 个以内。`);
+  return {storage: makeStorage(data), shape: shape.slice(), stride: contigStride(shape), offset: 0, dtype};
+}
+const at = (t, idx) => t.storage.data[sidx(t, idx)];
+const tup = a => a.length === 1 ? `(${a[0]},)` : `(${a.join(', ')})`;
+const size = a => `torch.Size([${a.join(', ')}])`;
+function nd(t){ return t.shape.length; }
+function err(msg){ throw new Error(msg); }
+function checkDim(t, d, extra=0){
+  const n = Math.max(nd(t)+extra, 1);
+  if (d < -n || d >= n) err(`IndexError: Dimension out of range (expected to be in range of [${-n}, ${n-1}], but got ${d})`);
+  return d < 0 ? d + n : d;
+}
+
+/* ---------- 形状推断与 view 的 stride 计算（照抄 PyTorch 的 computeStride） ---------- */
+function inferShape(shape, n){
+  const neg = shape.filter(s => s === -1).length;
+  if (neg > 1) err('RuntimeError: only one dimension can be inferred');
+  if (shape.some(s => s < -1 || !Number.isInteger(s))) err(`RuntimeError: invalid shape dimension`);
+  const known = prod(shape.filter(s => s !== -1));
+  const out = shape.slice();
+  if (neg){
+    if (known === 0 || n % known) err(`RuntimeError: shape '[${shape.join(', ')}]' is invalid for input of size ${n}`);
+    out[out.indexOf(-1)] = n / known;
+  }
+  if (prod(out) !== n) err(`RuntimeError: shape '[${shape.join(', ')}]' is invalid for input of size ${n}`);
+  return out;
+}
+function computeStride(oldshape, oldstride, newshape){
+  if (oldshape.length === 0) return contigStride(newshape);
+  const newstride = new Array(newshape.length);
+  let view_d = newshape.length - 1;
+  let chunk = oldstride[oldstride.length-1];
+  let tn = 1, vn = 1;
+  for (let td = oldshape.length-1; td >= 0; td--){
+    tn *= oldshape[td];
+    if (td === 0 || (oldshape[td-1] !== 1 && oldstride[td-1] !== tn*chunk)){
+      while (view_d >= 0 && (vn < tn || newshape[view_d] === 1)){
+        newstride[view_d] = vn*chunk; vn *= newshape[view_d]; view_d--;
+      }
+      if (vn !== tn) return null;
+      if (td > 0){ chunk = oldstride[td-1]; tn = 1; vn = 1; }
+    }
+  }
+  if (view_d !== -1) return null;
+  return newstride;
+}
+
+/* ---------- 视图操作：只改 shape / stride / offset ---------- */
+const asView = (t, shape, stride, offset=t.offset) => ({storage: t.storage, shape, stride, offset, dtype: t.dtype});
+function opView(t, shape){
+  shape = inferShape(shape, prod(t.shape));
+  const st = computeStride(t.shape, t.stride, shape);
+  if (!st) err('RuntimeError: view size is not compatible with input tensor\'s size and stride '
+    + '(at least one dimension spans across two contiguous subspaces). Use .reshape(...) instead.');
+  return asView(t, shape, st);
+}
+function opReshape(t, shape){
+  shape = inferShape(shape, prod(t.shape));
+  const st = computeStride(t.shape, t.stride, shape);
+  if (st) return asView(t, shape, st);
+  return fromElems(shape, elems(t), t.dtype);
+}
+function opContiguous(t){ return isContig(t) ? t : fromElems(t.shape, elems(t), t.dtype); }
+function opFlatten(t, a, b){
+  if (nd(t) === 0) return opReshape(t, [1]);
+  a = checkDim(t, a); b = checkDim(t, b);
+  if (a > b) err('RuntimeError: flatten() has invalid args: start_dim cannot come after end_dim');
+  const shape = [...t.shape.slice(0, a), prod(t.shape.slice(a, b+1)), ...t.shape.slice(b+1)];
+  return opReshape(t, shape);
+}
+function opPermute(t, dims){
+  if (dims.length !== nd(t)) err(`RuntimeError: permute(sparse_coo): number of dimensions in the tensor input does not match the length of the desired ordering of dimensions i.e. input.dim() = ${nd(t)} is not equal to len(dims) = ${dims.length}`);
+  dims = dims.map(d => checkDim(t, d));
+  if (new Set(dims).size !== dims.length) err('RuntimeError: permute(): duplicate dims are not allowed.');
+  return asView(t, dims.map(d => t.shape[d]), dims.map(d => t.stride[d]));
+}
+function opTranspose(t, a, b){
+  a = checkDim(t, a); b = checkDim(t, b);
+  const dims = t.shape.map((_, i) => i); dims[a] = b; dims[b] = a;
+  return opPermute(t, dims);
+}
+function opUnsqueeze(t, d){
+  d = checkDim(t, d, 1);
+  const shape = t.shape.slice(), stride = t.stride.slice();
+  const s = d >= nd(t) ? 1 : t.shape[d]*t.stride[d];
+  shape.splice(d, 0, 1); stride.splice(d, 0, s);
+  return asView(t, shape, stride);
+}
+function opSqueeze(t, d){
+  if (d === null){
+    const keep = t.shape.map((s, i) => s !== 1 ? i : -1).filter(i => i >= 0);
+    return asView(t, keep.map(i => t.shape[i]), keep.map(i => t.stride[i]));
+  }
+  d = checkDim(t, d);
+  if (t.shape[d] !== 1) return asView(t, t.shape.slice(), t.stride.slice());
+  return asView(t, t.shape.filter((_, i) => i !== d), t.stride.filter((_, i) => i !== d));
+}
+function opExpand(t, shape){
+  if (shape.length < nd(t)) err(`RuntimeError: expand(torch.LongTensor{[${t.shape.join(', ')}]}, size=[${shape.join(', ')}]): the number of sizes provided (${shape.length}) must be greater or equal to the number of dimensions in the tensor (${nd(t)})`);
+  const lead = shape.length - nd(t), outS = [], outT = [];
+  shape.forEach((s, i) => {
+    const j = i - lead;
+    if (j < 0){
+      if (s < 0) err(`RuntimeError: The expanded size of the tensor (-1) isn't allowed in a leading, non-existing dimension ${i}`);
+      outS.push(s); outT.push(0); return;
+    }
+    if (s === -1 || s === t.shape[j]){ outS.push(t.shape[j]); outT.push(t.stride[j]); return; }
+    if (t.shape[j] !== 1) err(`RuntimeError: The expanded size of the tensor (${s}) must match the existing size (${t.shape[j]}) at non-singleton dimension ${i}.  Target sizes: [${shape.join(', ')}].  Tensor sizes: [${t.shape.join(', ')}]`);
+    outS.push(s); outT.push(0);
+  });
+  if (prod(outS) > MAXN) err(`结果有 ${prod(outS)} 个元素，为了画得下，这里限制在 ${MAXN} 个以内。`);
+  return asView(t, outS, outT);
+}
+function opSelect(t, d, i){
+  d = checkDim(t, d);
+  const n = t.shape[d];
+  if (i < -n || i >= n) err(`IndexError: index ${i} is out of bounds for dimension ${d} with size ${n}`);
+  if (i < 0) i += n;
+  return asView(t, t.shape.filter((_, k) => k !== d), t.stride.filter((_, k) => k !== d), t.offset + i*t.stride[d]);
+}
+function opSlice(t, d, start, end, step){
+  d = checkDim(t, d);
+  const n = t.shape[d];
+  if (step <= 0) err('ValueError: step must be greater than zero');
+  const norm = (v, def) => v === null ? def : Math.min(Math.max(v < 0 ? v + n : v, 0), n);
+  const s = norm(start, 0), e = Math.max(norm(end, n), s);
+  const len = Math.ceil((e - s) / step);
+  const shape = t.shape.slice(), stride = t.stride.slice();
+  shape[d] = len; stride[d] = t.stride[d]*step;
+  return asView(t, shape, stride, t.offset + s*t.stride[d]);
+}
+
+/* ---------- 复制操作：按逻辑顺序读出来，写进一块新存储 ---------- */
+function gen(t, shape, f, dtype=t.dtype){
+  if (prod(shape) > MAXN) err(`结果有 ${prod(shape)} 个元素，为了画得下，这里限制在 ${MAXN} 个以内。`);
+  const out = []; forEachIndex(shape, idx => out.push(f(idx)));
+  return fromElems(shape, out, dtype);
+}
+function opFlip(t, d){
+  d = checkDim(t, d);
+  return gen(t, t.shape, idx => { const j = idx.slice(); j[d] = t.shape[d]-1-j[d]; return at(t, j); });
+}
+function opRoll(t, shift, d){
+  d = checkDim(t, d);
+  const n = t.shape[d];
+  return gen(t, t.shape, idx => { const j = idx.slice(); j[d] = ((j[d]-shift) % n + n) % n; return at(t, j); });
+}
+function opRepeat(t, reps){
+  if (reps.length < nd(t)) err('RuntimeError: Number of dimensions of repeat dims can not be smaller than number of dimensions of tensor');
+  const lead = reps.length - nd(t);
+  const src = [...new Array(lead).fill(1), ...t.shape];
+  const shape = src.map((s, i) => s*reps[i]);
+  return gen(t, shape, idx => at(t, idx.slice(lead).map((v, i) => v % t.shape[i])));
+}
+function opCat(t, d){
+  if (nd(t) === 0) err('RuntimeError: zero-dimensional tensor (at position 0) cannot be concatenated');
+  d = checkDim(t, d);
+  const shape = t.shape.slice(); shape[d] *= 2;
+  return gen(t, shape, idx => { const j = idx.slice(); j[d] %= t.shape[d]; return at(t, j); });
+}
+function opStack(t, d){
+  d = checkDim(t, d, 1);
+  const shape = t.shape.slice(); shape.splice(d, 0, 2);
+  return gen(t, shape, idx => at(t, idx.filter((_, k) => k !== d)));
+}
+function opTri(t, k, lower){
+  if (nd(t) < 2) err(`RuntimeError: ${lower ? 'tril' : 'triu'}: input tensor must have at least 2 dimensions`);
+  const zero = {v: 0, id: null};
+  return gen(t, t.shape, idx => {
+    const i = idx[idx.length-2], j = idx[idx.length-1];
+    const keep = lower ? j - i <= k : j - i >= k;
+    return keep ? at(t, idx) : zero;
+  });
+}
+
+/* ---------- 归约与计算：结果是新算出来的数，不再带原来的颜色（max除外） ---------- */
+function reduce(t, d, keepdim, f, dtype){
+  if (d === null){
+    const r = f(elems(t), null);
+    return fromElems(keepdim ? t.shape.map(() => 1) : [], [r], dtype);
+  }
+  d = checkDim(t, d);
+  const outShape = t.shape.slice(); outShape[d] = 1;
+  const r = gen(t, outShape, idx => {
+    const line = [];
+    for (let k = 0; k < t.shape[d]; k++){ const j = idx.slice(); j[d] = k; line.push(at(t, j)); }
+    return f(line);
+  }, dtype);
+  if (!keepdim) return {...r, shape: r.shape.filter((_, k) => k !== d), stride: r.stride.filter((_, k) => k !== d)};
+  return r;
+}
+const sumOf = line => line.reduce((s, e) => s + e.v, 0);
+const fdt = t => t.dtype === 'int64' ? 'float32' : t.dtype;
+function opSum(t, d, kd){ return reduce(t, d, kd, l => ({v: sumOf(l), id: null}), t.dtype === 'bool' ? 'int64' : t.dtype); }
+function opMean(t, d, kd){ return reduce(t, d, kd, l => ({v: sumOf(l)/l.length, id: null}), fdt(t)); }
+function opMax(t, d, kd){ return reduce(t, d, kd, l => l.reduce((m, e) => e.v > m.v ? e : m), t.dtype); }
+function opArgmax(t, d, kd){
+  return reduce(t, d, kd, l => { let b = 0; l.forEach((e, i) => { if (e.v > l[b].v) b = i; }); return {v: b, id: null}; }, 'int64');
+}
+function opCumsum(t, d){
+  d = checkDim(t, d);
+  return gen(t, t.shape, idx => { let s = 0; for (let k = 0; k <= idx[d]; k++){ const j = idx.slice(); j[d] = k; s += at(t, j).v; } return {v: s, id: null}; });
+}
+function opSoftmax(t, d){
+  d = checkDim(t, d);
+  return gen(t, t.shape, idx => {
+    const vals = []; for (let k = 0; k < t.shape[d]; k++){ const j = idx.slice(); j[d] = k; vals.push(at(t, j).v); }
+    const m = Math.max(...vals), ex = vals.map(v => Math.exp(v - m)), z = ex.reduce((a, b) => a + b, 0);
+    return {v: ex[idx[d]]/z, id: null};
+  }, fdt(t));
+}
+function opMatmul(t){
+  if (nd(t) === 0) err('RuntimeError: both arguments to matmul need to be at least 1D, but they are 0D and 0D');
+  if (nd(t) === 1) return fromElems([], [{v: elems(t).reduce((s, e) => s + e.v*e.v, 0), id: null}], t.dtype);
+  const m = t.shape[nd(t)-2], n = t.shape[nd(t)-1];
+  const shape = [...t.shape.slice(0, -2), m, m];
+  return gen(t, shape, idx => {
+    const b = idx.slice(0, -2), i = idx[idx.length-2], j = idx[idx.length-1];
+    let s = 0; for (let k = 0; k < n; k++) s += at(t, [...b, i, k]).v * at(t, [...b, j, k]).v;
+    return {v: s, id: null};
+  });
+}
+function opCompare(t, c){ return gen(t, t.shape, idx => ({v: at(t, idx).v > c ? 1 : 0, id: null}), 'bool'); }
+function opMaskedFill(t, c){
+  const z = {v: 0, id: null};
+  return gen(t, t.shape, idx => at(t, idx).v > c ? z : at(t, idx));
+}
+
+/* =====================================================================
+ * 操作表：参数、生成的代码、说明
+ * ===================================================================== */
+const P = {
+  dim:     (n='dim', def=t=>Math.max(nd(t)-1, 0)) => ({n, t:'dim', def}),
+  dimNone: (n='dim', def=()=>null) => ({n, t:'dimNone', def}),
+  dimIns:  (n='dim', def=()=>0) => ({n, t:'dimIns', def}),
+  int:     (n, def) => ({n, t:'int', def: typeof def === 'function' ? def : () => def}),
+  optInt:  (n, def) => ({n, t:'optInt', def: typeof def === 'function' ? def : () => def}),
+  shape:   (n, def) => ({n, t:'shape', def}),
+  bool:    (n, def=false) => ({n, t:'bool', def: () => def}),
+};
+const idxPrefix = (d) => ':, '.repeat(d);
+const kw = (p) => (p.keepdim ? ', keepdim=True' : '');
+function defaultReshape(t){
+  const s = t.shape;
+  if (s.length >= 3) return [s[0], s.slice(1).reduce((a, b) => a*b)];
+  if (s.length === 2) return [s[1], s[0]];
+  const n = prod(s);
+  for (let f = 2; f <= n; f++) if (n % f === 0 && f*f >= n) return [n/f, f].sort((a, b) => a-b);
+  return [n];
+}
+const need = (k, msg) => t => nd(t) >= k ? null : msg;
+const OPS = [
+  {group:'视图：不复制数据，只换个看法', items:[
+    {key:'view', label:'view', params:[P.shape('shape', defaultReshape)],
+     code:p=>`x = x.view(${p.shape.join(', ')})`, run:(t,p)=>opView(t,p.shape),
+     desc:'换一个形状来看同一块存储。元素个数不变，按存储顺序（行优先）重新分行分列。可以写一个 -1 让它自己算。张量不连续时会报错，试试先 transpose 再 view。'},
+    {key:'transpose', label:'transpose', params:[P.dim('dim0', ()=>0), P.dim('dim1', t=>Math.max(nd(t)-1,0))], ok:need(1,'至少要一维'),
+     code:p=>`x = x.transpose(${p.dim0}, ${p.dim1})`, run:(t,p)=>opTranspose(t,p.dim0,p.dim1),
+     desc:'交换两个维度。存储一点没动，只是把这两个维度的 shape 和 stride 对调了，所以结果往往不再连续。'},
+    {key:'permute', label:'permute', params:[P.shape('dims', t=>t.shape.map((_,i)=>i).reverse())], ok:need(1,'至少要一维'),
+     code:p=>`x = x.permute(${p.dims.join(', ')})`, run:(t,p)=>opPermute(t,p.dims),
+     desc:'按给定的顺序重排所有维度：新的第 i 维是原来的第 dims[i] 维。transpose 是它只换两个维度的特例。注意力里 (T, 9, 64) → (9, T, 64) 就是这一步。'},
+    {key:'unsqueeze', label:'unsqueeze', params:[P.dimIns()],
+     code:p=>`x = x.unsqueeze(${p.dim})`, run:(t,p)=>opUnsqueeze(t,p.dim),
+     desc:'在第 dim 个位置插入一个大小为1的维度。数据不变，多了一层括号。常用来给广播凑形状。'},
+    {key:'squeeze', label:'squeeze', params:[P.dimNone('dim')],
+     code:p=>p.dim===null?'x = x.squeeze()':`x = x.squeeze(${p.dim})`, run:(t,p)=>opSqueeze(t,p.dim),
+     desc:'去掉大小为1的维度；不给 dim 时去掉所有大小为1的维度。dim 那一维不是1时什么都不做，也不报错。'},
+    {key:'expand', label:'expand', params:[P.shape('shape', t=>t.shape.length ? [2, ...t.shape.map(s=>s===1?3:s)] : [3])],
+     code:p=>`x = x.expand(${p.shape.join(', ')})`, run:(t,p)=>opExpand(t,p.shape),
+     desc:'把大小为1的维度“拉长”，也可以在最前面加新维度。不复制数据：拉长的那一维 stride 是0，几个位置指向存储里同一个元素。悬停看看。'},
+    {key:'select', label:'x[i]', params:[P.dim('dim', ()=>0), P.int('index', 0)], ok:need(1,'0维张量不能再索引'),
+     code:p=>`x = x[${idxPrefix(p.dim)}${p.index}]`, run:(t,p)=>opSelect(t,p.dim,p.index),
+     desc:'在一个维度上取第 index 个，这一维就消失了。只是 offset 往后挪了，还是同一块存储。'},
+    {key:'slice', label:'x[a:b:s]', params:[P.dim('dim', ()=>0), P.optInt('start', null), P.optInt('end', t=>Math.max(1, t.shape[0]-1)), P.int('step', 1)], ok:need(1,'0维张量不能切片'),
+     code:p=>{const s=(p.start??'')+':'+(p.end??'')+(p.step!==1?':'+p.step:''); return `x = x[${idxPrefix(p.dim)}${s}]`;}, run:(t,p)=>opSlice(t,p.dim,p.start,p.end,p.step),
+     desc:'在一个维度上切一段，这一维还在，只是变短了。没用到的存储变暗。step 大于1时 stride 跟着翻倍。'},
+  ]},
+  {group:'变形与复制：会分配新的存储', items:[
+    {key:'reshape', label:'reshape', params:[P.shape('shape', defaultReshape)],
+     code:p=>`x = x.reshape(${p.shape.join(', ')})`, run:(t,p)=>opReshape(t,p.shape),
+     desc:'和 view 一样换形状。能 view 的时候就是 view（不复制）；不能的时候先复制成连续的再 view。看上面的标签是“视图”还是“新存储”。'},
+    {key:'flatten', label:'flatten', params:[P.dim('start_dim', ()=>0), P.dim('end_dim', t=>Math.max(nd(t)-1,0))],
+     code:p=>(p.start_dim===0&&p.end_dim===nd(cur())-1)?'x = x.flatten()':`x = x.flatten(${p.start_dim}, ${p.end_dim})`, run:(t,p)=>opFlatten(t,p.start_dim,p.end_dim),
+     desc:'把 start_dim 到 end_dim 这几维压成一维，相当于一个特定的 reshape。'},
+    {key:'contiguous', label:'contiguous', params:[],
+     code:()=>'x = x.contiguous()', run:t=>opContiguous(t),
+     desc:'如果已经连续，原样返回；否则按当前的逻辑顺序复制一份，让存储顺序和看到的顺序一致。transpose 之后再点一下试试。'},
+    {key:'flip', label:'flip', params:[P.dim()], ok:need(1,'至少要一维'),
+     code:p=>`x = x.flip(${p.dim})`, run:(t,p)=>opFlip(t,p.dim),
+     desc:'沿某一维倒过来。PyTorch 不支持负 stride，所以 flip 总是复制。'},
+    {key:'roll', label:'roll', params:[P.int('shifts', 1), P.dim()], ok:need(1,'至少要一维'),
+     code:p=>`x = x.roll(${p.shifts}, ${p.dim})`, run:(t,p)=>opRoll(t,p.shifts,p.dim),
+     desc:'沿某一维循环移位：往后挪 shifts 格，挪出去的从头上回来。'},
+    {key:'repeat', label:'repeat', params:[P.shape('repeats', t=>t.shape.map((_,i)=>i===0?2:1).concat(t.shape.length?[]:[2]))],
+     code:p=>`x = x.repeat(${p.repeats.join(', ')})`, run:(t,p)=>opRepeat(t,p.repeats),
+     desc:'整块平铺：每一维重复几次。和 expand 不同，repeat 真的复制数据，大小为1以外的维度也能重复。'},
+    {key:'cat', label:'cat', params:[P.dim('dim', ()=>0)], ok:need(1,'0维张量不能拼接'),
+     code:p=>`x = torch.cat([x, x], dim=${p.dim})`, run:(t,p)=>opCat(t,p.dim),
+     desc:'把两个张量沿已有的一维接起来（这里拿 x 自己和自己拼），这一维变长，维数不变。'},
+    {key:'stack', label:'stack', params:[P.dimIns()],
+     code:p=>`x = torch.stack([x, x], dim=${p.dim})`, run:(t,p)=>opStack(t,p.dim),
+     desc:'把两个形状相同的张量在一个新维度上叠起来，维数加1。等于先各自 unsqueeze(dim) 再 cat。'},
+    {key:'tril', label:'tril', params:[P.int('diagonal', 0)], ok:need(2,'至少要二维'),
+     code:p=>p.diagonal?`x = x.tril(${p.diagonal})`:'x = x.tril()', run:(t,p)=>opTri(t,p.diagonal,true),
+     desc:'只留最后两维的下三角（含对角线），其余置0。因果掩码就是这个形状：第 i 行只能看前 i 列。'},
+    {key:'triu', label:'triu', params:[P.int('diagonal', 1)], ok:need(2,'至少要二维'),
+     code:p=>p.diagonal?`x = x.triu(${p.diagonal})`:'x = x.triu()', run:(t,p)=>opTri(t,p.diagonal,false),
+     desc:'只留上三角，其余置0。triu(1) 正好挑出因果掩码里要遮住的那些位置。'},
+  ]},
+  {group:'归约与计算：算出新的数', items:[
+    {key:'sum', label:'sum', params:[P.dimNone('dim', t=>nd(t)?nd(t)-1:null), P.bool('keepdim')],
+     code:p=>p.dim===null?`x = x.sum(${p.keepdim?'dim=None, keepdim=True':''})`:`x = x.sum(dim=${p.dim}${kw(p)})`, run:(t,p)=>opSum(t,p.dim,p.keepdim),
+     desc:'沿 dim 加起来，这一维消失（keepdim=True 时留下一个大小为1的维度，方便后面广播）。不给 dim 就全部加成一个数。'},
+    {key:'mean', label:'mean', params:[P.dimNone('dim', t=>nd(t)?nd(t)-1:null), P.bool('keepdim')],
+     code:p=>{const f=cur().dtype==='int64'?'.float()':''; return p.dim===null?`x = x${f}.mean(${p.keepdim?'dim=None, keepdim=True':''})`:`x = x${f}.mean(dim=${p.dim}${kw(p)})`;}, run:(t,p)=>opMean(t,p.dim,p.keepdim),
+     desc:'沿 dim 求平均。整数张量不能直接 mean，所以代码里先 .float()。RMSNorm 里的 x.pow(2).mean(-1, keepdim=True) 就是 dim=-1、keepdim=True。'},
+    {key:'max', label:'max', params:[P.dimNone('dim', t=>nd(t)?nd(t)-1:null), P.bool('keepdim')],
+     code:p=>p.dim===null?'x = x.max()':`x = x.max(dim=${p.dim}${kw(p)}).values`, run:(t,p)=>opMax(t,p.dim,p.keepdim),
+     desc:'沿 dim 取最大值。给了 dim 时返回 (values, indices) 两个张量，这里取 values。被选中的元素保留原来的颜色。'},
+    {key:'argmax', label:'argmax', params:[P.dimNone('dim', t=>nd(t)?nd(t)-1:null), P.bool('keepdim')],
+     code:p=>p.dim===null?'x = x.argmax()':`x = x.argmax(dim=${p.dim}${kw(p)})`, run:(t,p)=>opArgmax(t,p.dim,p.keepdim),
+     desc:'最大值在这一维上的下标。不给 dim 时，返回的是展平之后的下标。贪心解码就是对最后一维 logits 做 argmax。'},
+    {key:'softmax', label:'softmax', params:[P.dim()], ok:need(1,'至少要一维'),
+     code:p=>`x = x${cur().dtype==='int64'?'.float()':''}.softmax(dim=${p.dim})`, run:(t,p)=>opSoftmax(t,p.dim),
+     desc:'沿 dim 做 softmax：这一维上的数变成加起来等于1的概率。形状不变。'},
+    {key:'cumsum', label:'cumsum', params:[P.dim()], ok:need(1,'至少要一维'),
+     code:p=>`x = x.cumsum(dim=${p.dim})`, run:(t,p)=>opCumsum(t,p.dim),
+     desc:'沿 dim 累加：第 k 个位置是前 k+1 个数的和。top-p 采样里就用它算累计概率。'},
+    {key:'matmul', label:'x @ x.mT', params:[], ok:need(1,'至少要一维'),
+     code:()=>nd(cur())===1?'x = x @ x':'x = x @ x.mT', run:t=>opMatmul(t),
+     desc:'矩阵乘法，只看最后两维，前面的维度当成批次。(…, m, n) @ (…, n, m) → (…, m, m)，注意力分数 Q @ K.mT 就是这个形状。一维时是点积。'},
+    {key:'gt', label:'x > c', params:[P.int('c', t=>Math.floor((Math.min(...elems(t).map(e=>e.v))+Math.max(...elems(t).map(e=>e.v)))/2))],
+     code:p=>`x = x > ${p.c}`, run:(t,p)=>opCompare(t,p.c),
+     desc:'逐元素比较，得到一个 bool 张量（这里显示成1和0）。它常被当成掩码用。'},
+    {key:'masked_fill', label:'masked_fill', params:[P.int('c', t=>Math.floor((Math.min(...elems(t).map(e=>e.v))+Math.max(...elems(t).map(e=>e.v)))/2))],
+     code:p=>`x = x.masked_fill(x > ${p.c}, 0)`, run:(t,p)=>opMaskedFill(t,p.c),
+     desc:'掩码为 True 的位置填成指定的值（这里填0），其余不变。注意力里是把要遮住的位置填成 -inf。'},
+  ]},
+];
+const OPMAP = {}; OPS.forEach(g => g.items.forEach(o => OPMAP[o.key] = o));
+
+/* =====================================================================
+ * 状态：一串步骤，每一步一个张量和生成它的代码
+ * ===================================================================== */
+let steps = [];      // [{t, code}]
+let pos = 0;         // 当前在第几步
+let session = null;  // {key, params, base}：正在调参数的那一步
+const cur = () => steps[pos].t;
+
+function arangeTensor(shape){
+  const n = prod(shape);
+  if (n > MAXN) err(`为了画得下，元素个数限制在 ${MAXN} 个以内。`);
+  if (shape.some(s => s < 1)) err('每一维都至少是1。');
+  idSpace = n;
+  return fromElems(shape, Array.from({length: n}, (_, i) => ({v: i, id: i})), 'int64');
+}
+function newTensor(shape){
+  const n = prod(shape);
+  const code = shape.length === 1 ? `x = torch.arange(${n})` : `x = torch.arange(${n}).reshape(${shape.join(', ')})`;
+  steps = [{t: arangeTensor(shape), code}]; pos = 0; session = null;
+  renderAll(true); renderParams();
+}
+
+function startOp(key){
+  const op = OPMAP[key], t = cur();
+  const params = {}; op.params.forEach(p => params[p.n] = p.def(t));
+  session = {key, params, base: pos};
+  applySession();
+}
+function applySession(){
+  const op = OPMAP[session.key];
+  steps = steps.slice(0, session.base + 1); pos = session.base;
+  const t = cur();
+  let code;
+  try{
+    code = op.code(session.params);
+    const r = op.run(t, session.params);
+    steps.push({t: r, code}); pos = steps.length - 1;
+    session.error = '';
+  }catch(e){
+    session.error = e.message;
+  }
+  session.code = code;
+  renderAll(); renderParams();
+}
+
+/* =====================================================================
+ * 渲染
+ * ===================================================================== */
+const $ = s => document.querySelector(s);
+let rx = 0, ry = 0, spread = 1.6, lastLayout = '';
+const nodes = new Map();       // key → cube 元素（单场景时复用，变化可以有动画）
+
+function fmt(v, dtype){
+  if (dtype === 'bool') return v ? 'T' : 'F';
+  if (dtype === 'float32'){
+    if (Number.isInteger(v)) return v + '.';
+    const s = Math.abs(v) < 1 ? v.toFixed(2).replace(/^0/, '').replace(/^-0/, '-') : v.toFixed(Math.abs(v) < 10 ? 2 : 1);
+    return s;
+  }
+  return String(v);
+}
+function colorOf(e, lo, hi){
+  if (e.id !== null && e.id !== undefined){
+    const h = idSpace > 1 ? e.id / (idSpace - 1) * 290 : 200;
+    return `hsl(${(h + 200) % 360} var(--cell-s) var(--cell-l))`;
+  }
+  const p = hi > lo ? (e.v - lo) / (hi - lo) * 100 : 50;
+  return `color-mix(in oklab, var(--val-hi) ${p.toFixed(0)}%, var(--val-lo))`;
+}
+
+function defaultCam(n){ return n >= 3 ? [-24, -30] : [0, 0]; }
+function applyCam(){ document.querySelectorAll('.world').forEach(w => w.style.transform = `rotateX(${rx}deg) rotateY(${ry}deg)`); }
+
+function renderInfo(){
+  const t = cur(), prev = pos > 0 ? steps[pos-1].t : null;
+  const shapeHtml = t.shape.length
+    ? '(' + t.shape.map((s, d) => `<span style="color:${dimColor(d)}">${s}</span>`).join(', ') + (t.shape.length === 1 ? ',' : '') + ')'
+    : '()';
+  let badge = '';
+  if (prev) badge = prev.storage === t.storage
+    ? '<span class="badge view">视图：和上一步共用同一块存储</span>'
+    : '<span class="badge copy">新存储：数据被复制或重新算出</span>';
+  $('#info').innerHTML = `
+    <span><span class="k">shape</span><span class="v" style="font-size:16px;font-weight:700">${shapeHtml}</span></span>
+    <span><span class="k">stride</span><span class="v">${tup(t.stride).replace('(,)','()')}</span></span>
+    <span><span class="k">offset</span><span class="v">${t.offset}</span></span>
+    <span><span class="k">dtype</span><span class="v">torch.${t.dtype === 'bool' ? 'bool' : t.dtype}</span></span>
+    <span><span class="k">is_contiguous()</span><span class="v">${isContig(t) ? 'True' : 'False'}</span></span>
+    <span><span class="k">numel</span><span class="v">${prod(t.shape)}</span></span>
+    ${badge}`;
+}
+
+function renderScene(resetCam){
+  const t = cur(), n = nd(t), host = $('#scenes');
+  const all = elems(t), vals = all.map(e => e.v);
+  const lo = Math.min(...vals), hi = Math.max(...vals);
+  // 最后三维画成一个立方体；更高的维度拆成一排立方体
+  const inner = t.shape.slice(Math.max(0, n-3));
+  const outer = t.shape.slice(0, Math.max(0, n-3));
+  const nScenes = prod(outer);
+  const k = inner.length;
+  const X = k >= 1 ? inner[k-1] : 1, Y = k >= 2 ? inner[k-2] : 1, Z = k >= 3 ? inner[k-3] : 1;
+  const layout = `${n}|${nScenes}`;
+  const rebuild = layout !== lastLayout || nScenes > 1;
+  if (resetCam || (layout !== lastLayout && Math.min(n,3) !== Math.min(+lastLayout.split('|')[0] || 0, 3))){
+    [rx, ry] = defaultCam(n);
+  }
+  lastLayout = layout;
+
+  const W = host.clientWidth || 900;
+  const cols = nScenes > 1 ? Math.min(nScenes, Math.max(1, Math.floor(W / 260))) : 1;
+  const avail = (W - 24) / cols - 40;
+  const zf = Z > 1 ? spread : 0;
+  let pitch = Math.min(52, avail / (X + Z*zf*0.55 + 1.2), (nScenes > 1 ? 240 : 360) / (Y + Z*zf*0.45 + 1.2));
+  pitch = Math.max(pitch, 14);
+  const c = Math.round(pitch * 0.8);
+  const longest = Math.max(...all.map(e => fmt(e.v, t.dtype).length));
+  const fs = Math.max(8, Math.min(c*0.42, c*1.5/Math.max(longest, 1)));
+  const sceneW = Math.max(160, (X + Z*zf*0.55 + 2.4)*pitch);
+  const sceneH = Math.max(120, (Y + Z*zf*0.45 + 2.2)*pitch + (nScenes > 1 ? 18 : 0));
+
+  if (rebuild){ host.innerHTML = ''; nodes.clear(); }
+  const seen = new Set(), occ = new Map();
+  const dimOff = n - k;  // inner 的第一维在原张量里是第几维
+
+  for (let s = 0; s < nScenes; s++){
+    // 外层下标
+    const oidx = []; { let r = s; for (let d = outer.length-1; d >= 0; d--){ oidx.unshift(r % outer[d]); r = Math.floor(r / outer[d]); } }
+    let scene = host.children[s], world;
+    if (!scene){
+      scene = document.createElement('div'); scene.className = 'scene';
+      if (nScenes > 1){ const cap = document.createElement('div'); cap.className = 'cap'; scene.appendChild(cap); }
+      world = document.createElement('div'); world.className = 'world';
+      scene.appendChild(world); host.appendChild(scene);
+    }
+    world = scene.querySelector('.world');
+    if (nScenes > 1) scene.querySelector('.cap').innerHTML = 'x[' + oidx.map((v, d) => `<span style="color:${dimColor(d)}">${v}</span>`).join(', ') + ']';
+    scene.style.width = sceneW + 'px'; scene.style.height = sceneH + 'px';
+    world.style.setProperty('--s', c + 'px'); world.style.setProperty('--fs', fs.toFixed(1) + 'px');
+    if (nScenes > 1) world.style.top = 'calc(50% + 9px)'; else world.style.top = '50%';
+
+    const P3 = (ix, iy, iz) => [
+      (ix - (X-1)/2) * pitch,
+      (iy - (Y-1)/2) * pitch,
+      ((Z-1)/2 - iz) * pitch * (Z > 1 ? spread : 1)];
+
+    forEachIndex(inner, idx => {
+      const full = [...oidx, ...idx];
+      const si = sidx(t, full), e = t.storage.data[si];
+      const ix = k >= 1 ? idx[k-1] : 0, iy = k >= 2 ? idx[k-2] : 0, iz = k >= 3 ? idx[k-3] : 0;
+      const base = e.id !== null && e.id !== undefined ? 'i' + e.id : 'v' + full.join('_');
+      const o = (occ.get(base) || 0); occ.set(base, o + 1);
+      const key = base + '#' + o;
+      seen.add(key);
+      let cube = nodes.get(key);
+      const [x, y, z] = P3(ix, iy, iz);
+      const tf = `translate3d(${(x - c/2).toFixed(1)}px, ${(y - c/2).toFixed(1)}px, ${z.toFixed(1)}px)`;
+      const txt = fmt(e.v, t.dtype);
+      if (!cube || cube.parentNode !== world){
+        if (cube) cube.remove();
+        cube = document.createElement('div'); cube.className = 'cube new';
+        cube.innerHTML = '<div class="face f"></div><div class="face b"></div><div class="face r"></div><div class="face l"></div><div class="face t"></div><div class="face d"></div>';
+        cube.style.transform = tf;
+        world.appendChild(cube); nodes.set(key, cube);
+        requestAnimationFrame(() => requestAnimationFrame(() => cube.classList.remove('new')));
+      }
+      cube.style.transform = tf;
+      cube.style.setProperty('--c', colorOf(e, lo, hi));
+      const faces = cube.children;
+      for (let f = 0; f < 4; f++) faces[f].textContent = txt;
+      cube.dataset.idx = full.join(',');
+      cube.dataset.si = si;
+    });
+
+    // 坐标轴刻度
+    world.querySelectorAll('.tick').forEach(x => x.remove());
+    const addTick = (txt, d, x, y, z, cls='', align='c') => {
+      const el = document.createElement('div'); el.className = 'tick ' + cls; el.textContent = txt;
+      el.style.color = dimColor(d);
+      world.appendChild(el);
+      const w = el.offsetWidth, h = el.offsetHeight;
+      const dx = align === 'r' ? -w : align === 'l' ? 0 : -w/2;
+      el.style.transform = `translate3d(${(x+dx).toFixed(1)}px, ${(y-h/2).toFixed(1)}px, ${z.toFixed(1)}px)`;
+    };
+    const top = -(Y-1)/2*pitch - c/2 - 10, left = -(X-1)/2*pitch - c/2 - 8;
+    const zFront = P3(0,0,0)[2], zBack = P3(0,0,Z-1)[2];
+    if (k >= 1){
+      const d = dimOff + k - 1;
+      for (let i = 0; i < X; i++) addTick(i, d, P3(i,0,0)[0], top, zBack);
+      addTick(`dim ${d} →`, d, (X-1)/2*pitch + c/2 + 8, top, zBack, 'title', 'l');
+    }
+    if (k >= 2){
+      const d = dimOff + k - 2;
+      for (let i = 0; i < Y; i++) addTick(i, d, left, P3(0,i,0)[1], zFront, '', 'r');
+      addTick(`dim ${d} ↓`, d, left, (Y-1)/2*pitch + c/2 + 12, zFront, 'title', 'r');
+    }
+    if (k >= 3){
+      const d = dimOff;
+      for (let i = 0; i < Z; i++){ const [, , z] = P3(0,0,i); addTick(i, d, left - 8, top, z, '', 'r'); }
+      addTick(`dim ${d}`, d, left - 8, top - 16, zBack - pitch*0.4, 'title', 'r');
+    }
+    if (n === 0) addTick('0维张量（标量）', 0, 0, c/2 + 16, 0, 'title');
+  }
+  if (!rebuild) for (const [key, el] of nodes) if (!seen.has(key)){ el.remove(); nodes.delete(key); }
+  applyCam();
+}
+
+function renderStorage(){
+  const t = cur(), data = t.storage.data;
+  const used = new Map();
+  forEachIndex(t.shape, idx => { const s = sidx(t, idx); used.set(s, (used.get(s) || 0) + 1); });
+  const vals = data.map(e => e.v), lo = Math.min(...vals), hi = Math.max(...vals);
+  $('#storage').innerHTML = data.map((e, i) =>
+    `<div class="scell${used.has(i) ? '' : ' unused'}${i === t.offset ? ' start' : ''}" data-si="${i}" style="--c:${colorOf(e, lo, hi)}">${fmt(e.v, t.dtype)}</div>`).join('');
+  const multi = [...used.values()].some(v => v > 1);
+  const unused = data.length - used.size;
+  let s = `存储里有 ${data.length} 个元素，张量用到了 ${used.size} 个。竖线标出 offset。`;
+  if (unused) s += ` 变暗的 ${unused} 个这个张量看不到，但还在内存里。`;
+  if (multi) s += ' 有的存储元素被张量里好几个位置同时引用（stride 为0），这就是 expand 不占内存的原因。';
+  s += ' 元素 x[i, j, …] 在存储里的位置 = offset + i×stride[0] + j×stride[1] + …';
+  $('#snote').textContent = s;
+}
+
+function renderHist(){
+  $('#hist').innerHTML = steps.map((s, i) =>
+    `<div data-i="${i}" class="${i === pos ? 'cur' : i > pos ? 'after' : ''}"><span>${s.code}</span><span class="sh"># ${tup(s.t.shape).replace('(,)','()')}</span></div>`).join('');
+}
+
+function renderAll(resetCam=false){ renderInfo(); renderScene(resetCam); renderStorage(); renderHist(); renderGroups(); }
+
+function renderGroups(){
+  const t = cur();
+  $('#groups').innerHTML = OPS.map(g => `<div class="group"><h3>${g.group}</h3><div class="btns">${
+    g.items.map(o => { const why = o.ok ? o.ok(t) : null;
+      return `<button class="mini${session && session.key === o.key ? ' on' : ''}" data-op="${o.key}" ${why ? `disabled title="${why}"` : ''}>${o.label}</button>`; }).join('')
+  }</div></div>`).join('');
+}
+
+function renderParams(){
+  const box = $('#params');
+  if (!session){ box.innerHTML = '<p class="desc" style="margin:0">点一个操作试试。点完之后可以在这里改参数，上面的张量会跟着变。</p>'; return; }
+  const op = OPMAP[session.key], base = steps[session.base].t, n = nd(base);
+  const ctl = op.params.map(p => {
+    const v = session.params[p.n];
+    const opt = (val, label, sel) => `<option value="${val}"${sel ? ' selected' : ''}>${label}</option>`;
+    const dimOpts = (cnt) => Array.from({length: cnt}, (_, d) => opt(d, d < n ? `${d}（大小 ${base.shape[d]}）` : `${d}（末尾）`, v === d)).join('');
+    let h = '';
+    if (p.t === 'dim') h = `<select data-p="${p.n}">${dimOpts(Math.max(n,1))}</select>`;
+    else if (p.t === 'dimIns') h = `<select data-p="${p.n}">${dimOpts(n+1)}</select>`;
+    else if (p.t === 'dimNone') h = `<select data-p="${p.n}">${opt('none', 'None（全部）', v === null)}${dimOpts(n)}</select>`;
+    else if (p.t === 'int') h = `<input type="number" data-p="${p.n}" value="${v}">`;
+    else if (p.t === 'optInt') h = `<input type="number" data-p="${p.n}" value="${v ?? ''}" placeholder="省略">`;
+    else if (p.t === 'shape') h = `<input type="text" data-p="${p.n}" value="${v.join(', ')}">`;
+    else if (p.t === 'bool') h = `<input type="checkbox" data-p="${p.n}"${v ? ' checked' : ''}>`;
+    return `<label>${p.n} ${h}</label>`;
+  }).join('');
+  box.innerHTML = `
+    <div class="row"><b class="mono">${op.label}</b>${ctl || '<span style="color:var(--muted)">没有参数</span>'}
+      <button class="mini plain" id="again">再做一次</button></div>
+    <div class="codeline">${session.code || ''}</div>
+    <div class="err">${session.error || ''}</div>
+    <p class="desc">${op.desc}</p>`;
+}
+
+/* =====================================================================
+ * 交互
+ * ===================================================================== */
+$('#params').addEventListener('change', e => {
+  const el = e.target, name = el.dataset.p; if (!name || !session) return;
+  const p = OPMAP[session.key].params.find(q => q.n === name);
+  let v;
+  if (p.t === 'dim' || p.t === 'dimIns') v = +el.value;
+  else if (p.t === 'dimNone') v = el.value === 'none' ? null : +el.value;
+  else if (p.t === 'int') v = parseInt(el.value, 10) || 0;
+  else if (p.t === 'optInt') v = el.value.trim() === '' ? null : parseInt(el.value, 10);
+  else if (p.t === 'bool') v = el.checked;
+  else if (p.t === 'shape'){
+    v = el.value.replace(/[()\[\]]/g, '').split(/[,\s]+/).filter(Boolean).map(Number);
+    if (v.some(isNaN)){ session.error = '形状要写成用逗号分开的整数，比如 2, -1'; renderParams(); return; }
+  }
+  session.params[name] = v;
+  applySession();
+});
+$('#params').addEventListener('click', e => {
+  if (e.target.id === 'again' && session){ const key = session.key; if (!session.error) startOp(key); }
+});
+$('#groups').addEventListener('click', e => {
+  const b = e.target.closest('button[data-op]'); if (b && !b.disabled) startOp(b.dataset.op);
+});
+document.querySelectorAll('[data-new]').forEach(b => b.addEventListener('click', () => newTensor(b.dataset.new.split(',').map(Number))));
+$('#newBtn').addEventListener('click', () => {
+  const s = $('#newShape').value.replace(/[()\[\]]/g, '').split(/[,\s]+/).filter(Boolean).map(Number);
+  try{ if (!s.length || s.some(v => !Number.isInteger(v))) err('形状要写成用逗号分开的正整数'); arangeTensor(s); newTensor(s); }
+  catch(ex){ session = {key: null, params: {}, base: pos, error: ex.message}; $('#params').innerHTML = `<div class="err">${ex.message}</div>`; session = null; }
+});
+$('#newShape').addEventListener('keydown', e => { if (e.key === 'Enter') $('#newBtn').click(); });
+$('#hist').addEventListener('click', e => {
+  const d = e.target.closest('[data-i]'); if (!d) return;
+  pos = +d.dataset.i; session = null; renderAll(); renderParams();
+});
+function undo(){ if (pos > 0){ steps = steps.slice(0, pos); pos--; session = null; renderAll(); renderParams(); } }
+$('#undo').addEventListener('click', undo);
+document.addEventListener('keydown', e => {
+  if ((e.metaKey || e.ctrlKey) && e.key === 'z' && !/INPUT|SELECT/.test(document.activeElement.tagName)){ e.preventDefault(); undo(); }
+});
+$('#copy').addEventListener('click', () => {
+  const code = 'import torch\n\n' + steps.slice(0, pos+1).map(s => s.code).join('\n') + '\nprint(x.shape, x.stride(), x.is_contiguous())\nprint(x)\n';
+  navigator.clipboard?.writeText(code).then(() => { $('#copy').textContent = '已复制'; setTimeout(() => $('#copy').textContent = '复制代码', 1200); });
+});
+$('#resetCam').addEventListener('click', () => { [rx, ry] = defaultCam(nd(cur())); applyCam(); });
+$('#spread').addEventListener('input', e => { spread = +e.target.value; renderScene(); });
+
+// 拖动旋转
+let drag = null;
+$('#scenes').addEventListener('pointerdown', e => { drag = {x: e.clientX, y: e.clientY, rx, ry}; $('#scenes').setPointerCapture(e.pointerId); });
+$('#scenes').addEventListener('pointermove', e => {
+  if (!drag) return;
+  const dx = e.clientX - drag.x, dy = e.clientY - drag.y;
+  if (Math.abs(dx) + Math.abs(dy) > 3) document.body.classList.add('dragging');
+  ry = drag.ry + dx * 0.4; rx = Math.max(-89, Math.min(89, drag.rx - dy * 0.4));
+  applyCam();
+});
+const endDrag = () => { drag = null; document.body.classList.remove('dragging'); };
+$('#scenes').addEventListener('pointerup', endDrag);
+$('#scenes').addEventListener('pointercancel', endDrag);
+
+// 悬停联动：张量里的元素 ↔ 存储里的位置
+function clearHl(){ document.querySelectorAll('.hl,.fade').forEach(x => x.classList.remove('hl', 'fade')); }
+function hlStorage(si){
+  document.querySelectorAll(`.scell[data-si="${si}"]`).forEach(x => x.classList.add('hl'));
+  const cubes = [...document.querySelectorAll('.cube')];
+  cubes.forEach(c => c.classList.toggle('hl', c.dataset.si === String(si)));
+  cubes.forEach(c => { if (c.dataset.si !== String(si)) c.classList.add('fade'); });
+}
+$('#scenes').addEventListener('pointerover', e => {
+  if (drag) return;
+  const c = e.target.closest('.cube'); clearHl();
+  if (!c){ return; }
+  const t = cur(), idx = c.dataset.idx ? c.dataset.idx.split(',').map(Number) : [];
+  const si = +c.dataset.si, el = t.storage.data[si];
+  hlStorage(si);
+  const terms = idx.map((v, d) => `<span style="color:${dimColor(d)}">${v}</span>×${t.stride[d]}`);
+  $('#hover').innerHTML = `<b>x[${idx.map((v, d) => `<span style="color:${dimColor(d)}">${v}</span>`).join(', ')}] = ${fmt(el.v, t.dtype)}</b>`
+    + `　在存储里的位置：${t.offset}${terms.length ? ' + ' + terms.join(' + ') : ''} = <b>${si}</b>`;
+});
+$('#scenes').addEventListener('pointerleave', () => { clearHl(); });
+$('#storage').addEventListener('pointerover', e => {
+  const s = e.target.closest('.scell'); clearHl(); if (!s) return;
+  const si = +s.dataset.si; hlStorage(si);
+  const k = document.querySelectorAll(`.cube[data-si="${si}"]`).length;
+  $('#hover').innerHTML = `存储第 <b>${si}</b> 个元素` + (k ? `，张量里有 <b>${k}</b> 个位置指向它` : '，当前张量没有用到它');
+});
+$('#storage').addEventListener('pointerleave', clearHl);
+let rt; addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(() => { lastLayout += '|resize'; renderScene(); }, 150); });
+
+newTensor([2, 3, 4]);
+</script>
+</body>
+</html>

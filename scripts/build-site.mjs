@@ -70,6 +70,7 @@ const BOOKS = [
       'rope-angles': 'RoPE 旋转角度',
       'embed-dims': '主流模型的嵌入维度',
       'param-cubes': '参数量立方体',
+      'tensor-ops': '张量操作可视化',
     },
   },
   {
