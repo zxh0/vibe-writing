@@ -1,0 +1,147 @@
+<mxfile host="Electron">
+    <diagram id="ch06-sse" name="sse">
+        <mxGraphModel dx="800" dy="600" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="760" pageHeight="560" math="0" shadow="0">
+            <root>
+                <mxCell id="0"/>
+                <mxCell id="1" parent="0"/>
+                <mxCell id="lc" value="客户端" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#CCE5FF;fontSize=12;fontStyle=1;" parent="1" vertex="1">
+                    <mxGeometry x="60" y="30" width="120" height="40" as="geometry"/>
+                </mxCell>
+                <mxCell id="ls" value="服务器" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFCC99;fontSize=12;fontStyle=1;" parent="1" vertex="1">
+                    <mxGeometry x="560" y="30" width="120" height="40" as="geometry"/>
+                </mxCell>
+                <mxCell id="lifec" value="" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#F5F5F5;strokeColor=#DDDDDD;" parent="1" vertex="1">
+                    <mxGeometry x="115" y="70" width="10" height="450" as="geometry"/>
+                </mxCell>
+                <mxCell id="lifes" value="" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#F5F5F5;strokeColor=#DDDDDD;" parent="1" vertex="1">
+                    <mxGeometry x="615" y="70" width="10" height="450" as="geometry"/>
+                </mxCell>
+                <mxCell id="m1" value="POST /chat/completions  {&quot;stream&quot;: true}" style="html=1;rounded=0;endArrow=block;startArrow=none;fontSize=10;" parent="1" edge="1">
+                    <mxGeometry relative="1" as="geometry">
+                        <mxPoint x="120" y="100" as="sourcePoint"/>
+                        <mxPoint x="620" y="100" as="targetPoint"/>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="m2" value="200 OK，响应头（约0.2到0.4秒），连接不关闭" style="html=1;rounded=0;endArrow=block;startArrow=none;fontSize=10;" parent="1" edge="1">
+                    <mxGeometry relative="1" as="geometry">
+                        <mxPoint x="620" y="140" as="sourcePoint"/>
+                        <mxPoint x="120" y="140" as="targetPoint"/>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="m3" value="data: {&quot;delta&quot;:{&quot;role&quot;:&quot;assistant&quot;}}&#10;第一个chunk里没有正文" style="html=1;rounded=0;endArrow=block;startArrow=none;fontSize=10;" parent="1" edge="1">
+                    <mxGeometry relative="1" as="geometry">
+                        <mxPoint x="620" y="200" as="sourcePoint"/>
+                        <mxPoint x="120" y="200" as="targetPoint"/>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="gap" value="预填 + 思考：屏幕上什么都没有&#10;实测这里停 0.2 到 1.2 秒" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFF2CC;strokeColor=#E6C86E;fontSize=10;dashed=1;" parent="1" vertex="1">
+                    <mxGeometry x="230" y="230" width="290" height="54" as="geometry"/>
+                </mxCell>
+                <mxCell id="m4" value="data: {&quot;delta&quot;:{&quot;content&quot;:&quot;流&quot;}}&#10;一簇chunk挤在一起到达，每簇几十个" style="html=1;rounded=0;endArrow=block;startArrow=none;fontSize=10;" parent="1" edge="1">
+                    <mxGeometry relative="1" as="geometry">
+                        <mxPoint x="620" y="320" as="sourcePoint"/>
+                        <mxPoint x="120" y="320" as="targetPoint"/>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="m5" value="data: {&quot;delta&quot;:{&quot;content&quot;:&quot;式&quot;}} ..." style="html=1;rounded=0;endArrow=block;startArrow=none;fontSize=10;fontColor=#999999;" parent="1" edge="1">
+                    <mxGeometry relative="1" as="geometry">
+                        <mxPoint x="620" y="370" as="sourcePoint"/>
+                        <mxPoint x="120" y="370" as="targetPoint"/>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="m6" value="data: {&quot;finish_reason&quot;:&quot;stop&quot;, &quot;usage&quot;:{...}}&#10;结束原因和用量都在最后这一个chunk里" style="html=1;rounded=0;endArrow=block;startArrow=none;fontSize=10;" parent="1" edge="1">
+                    <mxGeometry relative="1" as="geometry">
+                        <mxPoint x="620" y="430" as="sourcePoint"/>
+                        <mxPoint x="120" y="430" as="targetPoint"/>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="m7" value="data: [DONE]，然后连接关闭" style="html=1;rounded=0;endArrow=block;startArrow=none;fontSize=10;" parent="1" edge="1">
+                    <mxGeometry relative="1" as="geometry">
+                        <mxPoint x="620" y="480" as="sourcePoint"/>
+                        <mxPoint x="120" y="480" as="targetPoint"/>
+                    </mxGeometry>
+                </mxCell>
+            </root>
+        </mxGraphModel>
+    </diagram>
+    <diagram id="ch06-assemble" name="assemble">
+        <mxGraphModel dx="800" dy="600" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="780" pageHeight="380" math="0" shadow="0">
+            <root>
+                <mxCell id="0"/>
+                <mxCell id="1" parent="0"/>
+                <mxCell id="h1" value="正文：content片段直接接起来" style="text;html=1;fontSize=12;fontStyle=1;align=left;" parent="1" vertex="1">
+                    <mxGeometry x="40" y="20" width="360" height="24" as="geometry"/>
+                </mxCell>
+                <mxCell id="p1" value="&quot;流&quot;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#D5E8D4;fontSize=11;" parent="1" vertex="1">
+                    <mxGeometry x="40" y="60" width="50" height="38" as="geometry"/>
+                </mxCell>
+                <mxCell id="p2" value="&quot;式&quot;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#D5E8D4;fontSize=11;" parent="1" vertex="1">
+                    <mxGeometry x="120" y="60" width="50" height="38" as="geometry"/>
+                </mxCell>
+                <mxCell id="p3" value="&quot;输&quot;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#D5E8D4;fontSize=11;" parent="1" vertex="1">
+                    <mxGeometry x="200" y="60" width="50" height="38" as="geometry"/>
+                </mxCell>
+                <mxCell id="p4" value="&quot;出&quot;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#D5E8D4;fontSize=11;" parent="1" vertex="1">
+                    <mxGeometry x="280" y="60" width="50" height="38" as="geometry"/>
+                </mxCell>
+                <mxCell id="r1" value="流式输出" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F5F5F5;fontSize=12;" parent="1" vertex="1">
+                    <mxGeometry x="430" y="60" width="150" height="38" as="geometry"/>
+                </mxCell>
+                <mxCell id="q1" value="" style="html=1;rounded=0;endArrow=block;startArrow=none;" parent="1" edge="1">
+                    <mxGeometry relative="1" as="geometry"><mxPoint x="90" y="79" as="sourcePoint"/><mxPoint x="120" y="79" as="targetPoint"/></mxGeometry>
+                </mxCell>
+                <mxCell id="q2" value="" style="html=1;rounded=0;endArrow=block;startArrow=none;" parent="1" edge="1">
+                    <mxGeometry relative="1" as="geometry"><mxPoint x="170" y="79" as="sourcePoint"/><mxPoint x="200" y="79" as="targetPoint"/></mxGeometry>
+                </mxCell>
+                <mxCell id="q3" value="" style="html=1;rounded=0;endArrow=block;startArrow=none;" parent="1" edge="1">
+                    <mxGeometry relative="1" as="geometry"><mxPoint x="250" y="79" as="sourcePoint"/><mxPoint x="280" y="79" as="targetPoint"/></mxGeometry>
+                </mxCell>
+                <mxCell id="q4" value="接起来" style="html=1;rounded=0;endArrow=block;startArrow=none;fontSize=10;fontColor=#666666;" parent="1" edge="1">
+                    <mxGeometry relative="1" as="geometry"><mxPoint x="330" y="79" as="sourcePoint"/><mxPoint x="430" y="79" as="targetPoint"/></mxGeometry>
+                </mxCell>
+                <mxCell id="h2" value="工具调用：按index分槽，参数拼完才能解析" style="text;html=1;fontSize=12;fontStyle=1;align=left;" parent="1" vertex="1">
+                    <mxGeometry x="40" y="140" width="480" height="24" as="geometry"/>
+                </mxCell>
+                <mxCell id="f0" value="第一片只带&#10;id、name、idx=0，&#10;args是空串" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFE6CC;fontSize=9;" parent="1" vertex="1">
+                    <mxGeometry x="40" y="180" width="90" height="60" as="geometry"/>
+                </mxCell>
+                <mxCell id="f1" value="{&#10;&#10;（args第1片）" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFE6CC;fontSize=10;fontFamily=Courier New;" parent="1" vertex="1">
+                    <mxGeometry x="150" y="180" width="90" height="60" as="geometry"/>
+                </mxCell>
+                <mxCell id="f2" value="&quot;command&quot;&#10;&#10;（第2片）" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFE6CC;fontSize=10;fontFamily=Courier New;" parent="1" vertex="1">
+                    <mxGeometry x="260" y="180" width="90" height="60" as="geometry"/>
+                </mxCell>
+                <mxCell id="f3" value=": &quot;ls&#10;&#10;（第3片）" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFE6CC;fontSize=10;fontFamily=Courier New;" parent="1" vertex="1">
+                    <mxGeometry x="370" y="180" width="90" height="60" as="geometry"/>
+                </mxCell>
+                <mxCell id="f4" value=" -la&quot;}&#10;&#10;（第4片）" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFE6CC;fontSize=10;fontFamily=Courier New;" parent="1" vertex="1">
+                    <mxGeometry x="480" y="180" width="90" height="60" as="geometry"/>
+                </mxCell>
+                <mxCell id="r2" value="bash(&quot;ls -la&quot;)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F5F5F5;fontSize=11;fontFamily=Courier New;" parent="1" vertex="1">
+                    <mxGeometry x="620" y="180" width="130" height="60" as="geometry"/>
+                </mxCell>
+                <mxCell id="s1" value="" style="html=1;rounded=0;endArrow=block;startArrow=none;" parent="1" edge="1">
+                    <mxGeometry relative="1" as="geometry"><mxPoint x="130" y="210" as="sourcePoint"/><mxPoint x="150" y="210" as="targetPoint"/></mxGeometry>
+                </mxCell>
+                <mxCell id="s2" value="" style="html=1;rounded=0;endArrow=block;startArrow=none;" parent="1" edge="1">
+                    <mxGeometry relative="1" as="geometry"><mxPoint x="240" y="210" as="sourcePoint"/><mxPoint x="260" y="210" as="targetPoint"/></mxGeometry>
+                </mxCell>
+                <mxCell id="s3" value="" style="html=1;rounded=0;endArrow=block;startArrow=none;" parent="1" edge="1">
+                    <mxGeometry relative="1" as="geometry"><mxPoint x="350" y="210" as="sourcePoint"/><mxPoint x="370" y="210" as="targetPoint"/></mxGeometry>
+                </mxCell>
+                <mxCell id="s4" value="" style="html=1;rounded=0;endArrow=block;startArrow=none;" parent="1" edge="1">
+                    <mxGeometry relative="1" as="geometry"><mxPoint x="460" y="210" as="sourcePoint"/><mxPoint x="480" y="210" as="targetPoint"/></mxGeometry>
+                </mxCell>
+                <mxCell id="s5" value="" style="html=1;rounded=0;endArrow=block;startArrow=none;" parent="1" edge="1">
+                    <mxGeometry relative="1" as="geometry"><mxPoint x="570" y="210" as="sourcePoint"/><mxPoint x="620" y="210" as="targetPoint"/></mxGeometry>
+                </mxCell>
+                <mxCell id="s6" value="拼完才 json.loads" style="text;html=1;fontSize=9;fontColor=#666666;align=center;" parent="1" vertex="1">
+                    <mxGeometry x="520" y="247" width="120" height="18" as="geometry"/>
+                </mxCell>
+                <mxCell id="note" value="第二个工具调用会带着idx=1另起一槽；没有index，两路的片段就会拼成一团乱码" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFF2CC;strokeColor=#E6C86E;fontSize=10;align=left;spacingLeft=8;" parent="1" vertex="1">
+                    <mxGeometry x="40" y="280" width="560" height="46" as="geometry"/>
+                </mxCell>
+            </root>
+        </mxGraphModel>
+    </diagram>
+</mxfile>
