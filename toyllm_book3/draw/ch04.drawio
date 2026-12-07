@@ -1,0 +1,81 @@
+<mxfile host="Electron">
+    <diagram id="ch04-tools" name="tools">
+        <mxGraphModel dx="800" dy="600" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="700" pageHeight="400" math="0" shadow="0">
+            <root>
+                <mxCell id="0"/>
+                <mxCell id="1" parent="0"/>
+                <mxCell id="model" value="模型" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFCC99;fontStyle=1;fontSize=14;" parent="1" vertex="1">
+                    <mxGeometry x="250" y="20" width="200" height="50" as="geometry"/>
+                </mxCell>
+                <mxCell id="layer" value="工具层" style="rounded=1;whiteSpace=wrap;html=1;fillColor=none;dashed=1;strokeColor=#999999;verticalAlign=top;fontStyle=1;fontSize=12;fontColor=#666666;" parent="1" vertex="1">
+                    <mxGeometry x="20" y="110" width="660" height="190" as="geometry"/>
+                </mxCell>
+                <mxCell id="glob" value="glob&#10;找文件名 → 路径列表" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#E6FFCC;fontSize=11;" parent="1" vertex="1">
+                    <mxGeometry x="40" y="140" width="190" height="60" as="geometry"/>
+                </mxCell>
+                <mxCell id="read" value="read_file&#10;读文件 → 行号 + 原文" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#E6FFCC;fontSize=11;" parent="1" vertex="1">
+                    <mxGeometry x="255" y="140" width="190" height="60" as="geometry"/>
+                </mxCell>
+                <mxCell id="grep" value="grep&#10;搜内容 → path:line:text" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#E6FFCC;fontSize=11;" parent="1" vertex="1">
+                    <mxGeometry x="470" y="140" width="190" height="60" as="geometry"/>
+                </mxCell>
+                <mxCell id="write" value="write_file&#10;整文件写 → 写入字节数" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFE6CC;fontSize=11;" parent="1" vertex="1">
+                    <mxGeometry x="40" y="220" width="190" height="60" as="geometry"/>
+                </mxCell>
+                <mxCell id="edit" value="edit&#10;局部改 → 替换了几处" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFE6CC;fontSize=11;" parent="1" vertex="1">
+                    <mxGeometry x="255" y="220" width="190" height="60" as="geometry"/>
+                </mxCell>
+                <mxCell id="bash" value="bash&#10;跑命令 → 退出码 + 输出" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFE6CC;fontSize=11;" parent="1" vertex="1">
+                    <mxGeometry x="470" y="220" width="190" height="60" as="geometry"/>
+                </mxCell>
+                <mxCell id="fs" value="文件系统 · shell · ripgrep" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#F5F5F5;fontSize=11;" parent="1" vertex="1">
+                    <mxGeometry x="180" y="340" width="340" height="44" as="geometry"/>
+                </mxCell>
+                <mxCell id="a1" value="工具调用" style="edgeStyle=orthogonalEdgeStyle;html=1;rounded=0;fontSize=10;fontColor=#666666;" parent="1" source="model" target="layer" edge="1">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="a2" value="读写 / 执行" style="edgeStyle=orthogonalEdgeStyle;html=1;rounded=0;fontSize=10;fontColor=#666666;" parent="1" source="layer" target="fs" edge="1">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+            </root>
+        </mxGraphModel>
+    </diagram>
+    <diagram id="ch04-editfail" name="editfail">
+        <mxGraphModel dx="800" dy="600" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="700" pageHeight="330" math="0" shadow="0">
+            <root>
+                <mxCell id="0"/>
+                <mxCell id="1" parent="0"/>
+                <mxCell id="c1t" value="old 出现 1 次" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#E6FFCC;fontStyle=1;fontSize=12;" parent="1" vertex="1">
+                    <mxGeometry x="25" y="30" width="200" height="46" as="geometry"/>
+                </mxCell>
+                <mxCell id="c1" value="定位到唯一一处&#10;替换它" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#A7D3B0;fontSize=11;" parent="1" vertex="1">
+                    <mxGeometry x="25" y="76" width="200" height="110" as="geometry"/>
+                </mxCell>
+                <mxCell id="c1r" value="edited: 替换 1 处" style="rounded=0;whiteSpace=wrap;html=1;fillColor=none;fontFamily=Courier New;fontSize=10;fontColor=#2E7D32;" parent="1" vertex="1">
+                    <mxGeometry x="25" y="196" width="200" height="40" as="geometry"/>
+                </mxCell>
+                <mxCell id="c2t" value="old 出现 2 次" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFCCCC;fontStyle=1;fontSize=12;" parent="1" vertex="1">
+                    <mxGeometry x="250" y="30" width="200" height="46" as="geometry"/>
+                </mxCell>
+                <mxCell id="c2" value="不知道改哪一处&#10;拒绝，文件不动" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#E58C8C;fontSize=11;" parent="1" vertex="1">
+                    <mxGeometry x="250" y="76" width="200" height="110" as="geometry"/>
+                </mxCell>
+                <mxCell id="c2r" value="error: appears 2 times" style="rounded=0;whiteSpace=wrap;html=1;fillColor=none;fontFamily=Courier New;fontSize=10;fontColor=#C62828;" parent="1" vertex="1">
+                    <mxGeometry x="250" y="196" width="200" height="40" as="geometry"/>
+                </mxCell>
+                <mxCell id="c3t" value="old 少了两个空格" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFE6CC;fontStyle=1;fontSize=12;" parent="1" vertex="1">
+                    <mxGeometry x="475" y="30" width="200" height="46" as="geometry"/>
+                </mxCell>
+                <mxCell id="c3" value="仍能找到（行内子串）&#10;替换后位置悄悄偏移" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#F2C58C;fontSize=11;" parent="1" vertex="1">
+                    <mxGeometry x="475" y="76" width="200" height="110" as="geometry"/>
+                </mxCell>
+                <mxCell id="c3r" value="edited: 替换 1 处" style="rounded=0;whiteSpace=wrap;html=1;fillColor=none;fontFamily=Courier New;fontSize=10;fontColor=#C62828;" parent="1" vertex="1">
+                    <mxGeometry x="475" y="196" width="200" height="40" as="geometry"/>
+                </mxCell>
+                <mxCell id="note" value="三种情况都由 text.count(old) 判断：0 次报错，多次报错，1 次才动文件。第三种没被拦住，是因为匹配不要求对齐行首。" style="text;html=1;whiteSpace=wrap;align=left;fontSize=10;fontColor=#666666;" parent="1" vertex="1">
+                    <mxGeometry x="25" y="256" width="650" height="50" as="geometry"/>
+                </mxCell>
+            </root>
+        </mxGraphModel>
+    </diagram>
+</mxfile>
