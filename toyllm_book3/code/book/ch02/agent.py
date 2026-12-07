@@ -3,7 +3,7 @@
 在第一章的基础上加了三样东西：
 1. TRACE=1时，把每一轮的请求和响应原样打印出来；
 2. 检查停止原因，回复被max_tokens截断时不当成任务完成；
-3. 每一轮打印token用量，最后算出一共花了多少钱。
+3. 每一轮打印词元用量，最后算出一共花了多少钱。
 
 用法：在要干活的目录里运行
     python3 agent.py "任务描述"
@@ -21,7 +21,7 @@ MODEL = os.environ.get("MODEL", "")
 MAX_TOKENS = int(os.environ.get("MAX_TOKENS", "4096"))
 TRACE = os.environ.get("TRACE") == "1"
 
-# 每百万token的价格，按所用模型的官方价格表填写
+# 每百万词元的价格，按所用模型的官方价格表填写
 PRICE_HIT = float(os.environ.get("PRICE_HIT", "0"))    # 输入，命中缓存
 PRICE_MISS = float(os.environ.get("PRICE_MISS", "0"))  # 输入，未命中缓存
 PRICE_OUT = float(os.environ.get("PRICE_OUT", "0"))    # 输出
@@ -62,7 +62,7 @@ def llm(messages):
 
 
 def cached_tokens(usage):
-    """输入里命中缓存的token数，各家的字段名不一样。"""
+    """输入里命中缓存的词元数，各家的字段名不一样。"""
     if "prompt_cache_hit_tokens" in usage:  # DeepSeek
         return usage["prompt_cache_hit_tokens"]
     details = usage.get("prompt_tokens_details") or {}  # OpenAI
@@ -70,7 +70,7 @@ def cached_tokens(usage):
 
 
 class Meter:
-    """累计每一轮的token用量，算出一共花了多少钱。"""
+    """累计每一轮的词元用量，算出一共花了多少钱。"""
 
     def __init__(self):
         self.turns = 0

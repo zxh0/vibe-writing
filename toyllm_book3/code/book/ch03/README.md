@@ -30,7 +30,7 @@ TRACE=1 python3 /path/to/agent.py "$TASK"
 cd code/book && set -a && . ./.env && set +a
 ```
 
-平峰的价格是`PRICE_HIT=0.003 PRICE_MISS=0.15 PRICE_OUT=0.6`，高峰翻倍。
+平常时段的价格是`PRICE_HIT=0.003 PRICE_MISS=0.15 PRICE_OUT=0.6`，高峰翻倍。
 
 `tool_tokens.py`要下载分词器，国内网络先设镜像：
 
