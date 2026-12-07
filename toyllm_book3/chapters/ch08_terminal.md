@@ -1,5 +1,7 @@
 # 终端是怎么工作的（The Terminal）
 
+![cover](../aigc/ch08.png)
+
 界面这件事，平时是库替我们做的。这一章把库拿走，从电传打字机讲起。
 
 ## 为什么Coding Agent都选了终端

@@ -1,5 +1,7 @@
 # 权限和沙箱（Permissions and Sandbox）
 
+![cover](../aigc/ch05.png)
+
 这个能执行任意命令的程序，到现在还没有任何约束。这一章给它加上关卡。
 
 ## Agent会rm -rf吗
