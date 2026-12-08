@@ -1,0 +1,290 @@
+[
+ {
+  "provider": "chat",
+  "tools": false,
+  "first": 0.945,
+  "total": 1.826,
+  "events": 163,
+  "usage": {
+   "input": 44,
+   "output": 162,
+   "cached": 0,
+   "thinking": 94
+  },
+  "thinking_chars": 262,
+  "text_chars": 119,
+  "finish": "end"
+ },
+ {
+  "provider": "chat",
+  "tools": false,
+  "first": 0.218,
+  "total": 1.028,
+  "events": 131,
+  "usage": {
+   "input": 44,
+   "output": 130,
+   "cached": 0,
+   "thinking": 46
+  },
+  "thinking_chars": 190,
+  "text_chars": 151,
+  "finish": "end"
+ },
+ {
+  "provider": "chat",
+  "tools": false,
+  "first": 0.286,
+  "total": 1.045,
+  "events": 119,
+  "usage": {
+   "input": 44,
+   "output": 118,
+   "cached": 0,
+   "thinking": 29
+  },
+  "thinking_chars": 140,
+  "text_chars": 164,
+  "finish": "end"
+ },
+ {
+  "provider": "chat",
+  "tools": true,
+  "first": 0.708,
+  "total": 1.742,
+  "events": 195,
+  "usage": {
+   "input": 306,
+   "output": 194,
+   "cached": 128,
+   "thinking": 124
+  },
+  "thinking_chars": 357,
+  "text_chars": 124,
+  "finish": "end"
+ },
+ {
+  "provider": "chat",
+  "tools": true,
+  "first": 0.739,
+  "total": 1.484,
+  "events": 118,
+  "usage": {
+   "input": 306,
+   "output": 117,
+   "cached": 128,
+   "thinking": 33
+  },
+  "thinking_chars": 156,
+  "text_chars": 149,
+  "finish": "end"
+ },
+ {
+  "provider": "chat",
+  "tools": true,
+  "first": 0.682,
+  "total": 1.554,
+  "events": 153,
+  "usage": {
+   "input": 306,
+   "output": 152,
+   "cached": 128,
+   "thinking": 40
+  },
+  "thinking_chars": 167,
+  "text_chars": 192,
+  "finish": "end"
+ },
+ {
+  "provider": "messages",
+  "tools": false,
+  "first": 0.467,
+  "total": 1.061,
+  "events": 113,
+  "usage": {
+   "input": 44,
+   "output": 105,
+   "cached": 0,
+   "thinking": 32
+  },
+  "thinking_chars": 131,
+  "text_chars": 132,
+  "finish": "end"
+ },
+ {
+  "provider": "messages",
+  "tools": false,
+  "first": 0.836,
+  "total": 1.568,
+  "events": 130,
+  "usage": {
+   "input": 44,
+   "output": 122,
+   "cached": 0,
+   "thinking": 36
+  },
+  "thinking_chars": 151,
+  "text_chars": 153,
+  "finish": "end"
+ },
+ {
+  "provider": "messages",
+  "tools": false,
+  "first": 0.467,
+  "total": 1.458,
+  "events": 144,
+  "usage": {
+   "input": 44,
+   "output": 136,
+   "cached": 0,
+   "thinking": 40
+  },
+  "thinking_chars": 168,
+  "text_chars": 166,
+  "finish": "end"
+ },
+ {
+  "provider": "messages",
+  "tools": true,
+  "first": 0.679,
+  "total": 1.458,
+  "events": 132,
+  "usage": {
+   "input": 306,
+   "output": 124,
+   "cached": 128,
+   "thinking": 38
+  },
+  "thinking_chars": 158,
+  "text_chars": 152,
+  "finish": "end"
+ },
+ {
+  "provider": "messages",
+  "tools": true,
+  "first": 0.718,
+  "total": 1.37,
+  "events": 121,
+  "usage": {
+   "input": 306,
+   "output": 113,
+   "cached": 128,
+   "thinking": 23
+  },
+  "thinking_chars": 108,
+  "text_chars": 150,
+  "finish": "end"
+ },
+ {
+  "provider": "messages",
+  "tools": true,
+  "first": 0.614,
+  "total": 1.245,
+  "events": 131,
+  "usage": {
+   "input": 306,
+   "output": 123,
+   "cached": 128,
+   "thinking": 35
+  },
+  "thinking_chars": 148,
+  "text_chars": 154,
+  "finish": "end"
+ },
+ {
+  "provider": "responses",
+  "tools": false,
+  "first": 0.252,
+  "total": 0.974,
+  "events": 126,
+  "usage": {
+   "input": 44,
+   "output": 114,
+   "cached": 0,
+   "thinking": 32
+  },
+  "thinking_chars": 130,
+  "text_chars": 148,
+  "finish": "end"
+ },
+ {
+  "provider": "responses",
+  "tools": false,
+  "first": 0.559,
+  "total": 1.314,
+  "events": 144,
+  "usage": {
+   "input": 44,
+   "output": 132,
+   "cached": 0,
+   "thinking": 41
+  },
+  "thinking_chars": 172,
+  "text_chars": 153,
+  "finish": "end"
+ },
+ {
+  "provider": "responses",
+  "tools": false,
+  "first": 0.563,
+  "total": 1.231,
+  "events": 133,
+  "usage": {
+   "input": 44,
+   "output": 121,
+   "cached": 0,
+   "thinking": 42
+  },
+  "thinking_chars": 169,
+  "text_chars": 141,
+  "finish": "end"
+ },
+ {
+  "provider": "responses",
+  "tools": true,
+  "first": 0.664,
+  "total": 1.307,
+  "events": 124,
+  "usage": {
+   "input": 306,
+   "output": 112,
+   "cached": 128,
+   "thinking": 27
+  },
+  "thinking_chars": 135,
+  "text_chars": 151,
+  "finish": "end"
+ },
+ {
+  "provider": "responses",
+  "tools": true,
+  "first": 0.542,
+  "total": 1.208,
+  "events": 112,
+  "usage": {
+   "input": 306,
+   "output": 100,
+   "cached": 128,
+   "thinking": 29
+  },
+  "thinking_chars": 138,
+  "text_chars": 131,
+  "finish": "end"
+ },
+ {
+  "provider": "responses",
+  "tools": true,
+  "first": 0.696,
+  "total": 1.374,
+  "events": 118,
+  "usage": {
+   "input": 306,
+   "output": 106,
+   "cached": 128,
+   "thinking": 27
+  },
+  "thinking_chars": 131,
+  "text_chars": 144,
+  "finish": "end"
+ }
+]
