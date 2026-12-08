@@ -211,7 +211,8 @@ function subsectionsOf(md) {
   for (const line of md.split('\n')) {
     if (/^\s*```/.test(line)) inFence = !inFence
     const h2 = !inFence && line.match(/^## (.+?)\s*$/)
-    if (h2) items.push(h2[1])
+    // 侧边栏的 text 是纯文本，标题里的行内代码（如「Agent会`rm -rf`吗」）要把反引号去掉
+    if (h2) items.push(h2[1].replace(/`/g, ''))
   }
   return items
 }
