@@ -1,0 +1,184 @@
+# 第八章实测记录
+# 2026-12-08 22:43，macOS 14.8.9，python 3.13.12
+
+$ python3 flow.py stty
+== 这个终端现在的设置 ==
+   speed 9600 baud; 0 rows; 0 columns;
+   lflags: icanon isig iexten echo echoe -echok echoke -echonl echoctl
+   -echoprt -altwerase -noflsh -tostop -flusho -pendin -nokerninfo
+   -extproc
+   iflags: -istrip icrnl -inlcr -igncr ixon -ixoff ixany imaxbel -iutf8
+   -ignbrk brkint -inpck -ignpar -parmrk
+   oflags: opost onlcr -oxtabs -onocr -onlret
+   cflags: cread cs8 -parenb -parodd hupcl -clocal -cstopb -crtscts -dsrflow
+   -dtrflow -mdmbuf
+   cchars: discard = ^O; dsusp = ^Y; eof = ^D; eol = <undef>;
+   eol2 = <undef>; erase = ^?; intr = ^C; kill = ^U; lnext = ^V;
+   min = 1; quit = ^\; reprint = ^R; start = ^Q; status = ^T;
+   stop = ^S; susp = ^Z; time = 0; werase = ^W;
+
+$ python3 flow.py echo
+== 打字、退格、回车 ==
+[按下] abc 退格      b'abc\x08 \x08'
+[按下] 回车          b'\r\nPROG 61 62 0a\r\n'
+
+$ python3 flow.py kill
+== Ctrl+W 删一个词，Ctrl+U 删一整行 ==
+[按下] foo bar     b'foo bar'
+[按下] Ctrl+W      b'\x08 \x08\x08 \x08\x08 \x08'
+[按下] 回车          b'\r\nPROG 66 6f 6f 20 0a\r\n'
+[按下] baz qux     b'baz qux'
+[按下] Ctrl+U      b'\x08 \x08\x08 \x08\x08 \x08\x08 \x08\x08 \x08\x08 \x08\x08 \x08'
+[按下] 回车          b'\r\nPROG 0a\r\n'
+
+$ python3 flow.py eof
+== Ctrl+D：空行上是“没有更多了”，有字时是“先交出去” ==
+[按下] ab          b'ab'
+[按下] Ctrl+D      b'^D\x08\x08PROG 61 62\r\n'
+[按下] Ctrl+D      b'^D\x08\x08'
+[子进程]            正常退出（read 返回 0，没有信号），状态 0
+
+$ python3 flow.py intr
+== Ctrl+C ==
+[按下] ab          b'ab'
+[按下] Ctrl+C      b'^C'
+[子进程]            被 SIGINT 结束，退出码 130
+
+$ python3 flow.py raw
+== raw 模式：同一串字节 ==
+[按下] abc 退格 回车   b'PROG 61 62 63 7f 0a\n'
+
+$ python3 flow.py rawintr
+== raw 模式下 Ctrl+C 只是一个字节 ==
+[按下] Ctrl+C      b'PROG 03\n'
+[子进程]            还活着，没收到信号
+
+$ python3 keys.py
+== raw 模式：一次按键的字节原样到达 ==
+↑          发出 1b 5b 41           程序收到 1b 5b 41 
+↓          发出 1b 5b 42           程序收到 1b 5b 42 
+→          发出 1b 5b 43           程序收到 1b 5b 43 
+←          发出 1b 5b 44           程序收到 1b 5b 44 
+Home       发出 1b 5b 48           程序收到 1b 5b 48 
+End        发出 1b 5b 46           程序收到 1b 5b 46 
+Delete     发出 1b 5b 33 7e        程序收到 1b 5b 33 7e 
+Page Up    发出 1b 5b 35 7e        程序收到 1b 5b 35 7e 
+F1         发出 1b 4f 50           程序收到 1b 4f 50 
+Alt+b      发出 1b 62              程序收到 1b 62 
+Ctrl+←     发出 1b 5b 31 3b 35 44  程序收到 1b 5b 31 3b 35 44 
+Tab        发出 09                 程序收到 09 
+回车         发出 0d                 程序收到 0d 
+Backspace  发出 7f                 程序收到 7f 
+Esc        发出 1b                 程序收到 1b 
+
+$ python3 keys.py --cooked
+== 行缓冲模式：按十下方向键，程序一个字节也收不到 ==
+[按下] 十次 ←      终端回显 b'^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D^[[D'
+[程序]             收到 （什么都没有）
+[按下] 回车         终端回显 b'\r\n'
+[程序]             一次收到 1b 5b 44 1b 5b 44 1b 5b 44 1b 5b 44 1b 5b 44 1b 5b 44 1b 5b 44 1b 5b 44 1b 5b 44 1b 5b 44 0a 
+
+$ python3 size.py
+<启动> 窗口 80x24
+[主端] 改成 120x40  <收到 SIGWINCH> 窗口 120x40
+[主端] 改成 30x8  <收到 SIGWINCH> 窗口 30x8
+[主端] 驱动里记的尺寸 30x8
+
+$ python3 modes.py
+== 写一行字 ==
+   字节    'hello'
+   屏幕    |hello
+   屏幕    |
+   屏幕    |
+
+== 回车回到行首，覆盖着写 ==
+   字节    '\rXY'
+   屏幕    |XY
+   屏幕    |
+   屏幕    |
+
+== 覆盖着写，新内容更短 ==
+   字节    '\r下载中 7%'
+   屏幕    |下载中 7%0%    ← 末尾那个 0 是上一帧剩的
+   字节    '\r下载中 7%\x1b[K'
+   屏幕    |下载中 7%
+
+== 光标左移三格再写 ==
+   字节    '\x1b[3DXY'
+   屏幕    |abcXYf
+   屏幕    |
+   屏幕    |
+
+== 三种擦除（光标在第 6 格） ==
+   字节    '\x1b[K'
+   屏幕    |abcde
+   屏幕    |
+   屏幕    |
+
+== 三种擦除：擦到行首 ==
+   字节    '\x1b[1K'
+   屏幕    |      ghij
+   屏幕    |
+   屏幕    |
+
+== 三种擦除：整行 ==
+   字节    '\x1b[2K'
+   屏幕    |
+   屏幕    |
+   屏幕    |
+
+== 清屏并把光标搬到左上角 ==
+   字节    '\x1b[2J\x1b[H'
+   屏幕    |
+   屏幕    |
+   屏幕    |
+
+== 主屏幕与备用屏幕 ==
+   进之前  ['命令行里刚才的输出', '$']
+   备用屏  ['全屏界面画在这里']
+   退出后  ['命令行里刚才的输出', '$']    ← 主屏幕原样回来
+
+== 只改状态、不改画面的几个模式 ==
+   打开的私有模式  [2004, 2026]，光标可见 False
+
+$ python3 capture.py spin
+== spin.py：五帧原地重画，屏幕上始终只有一行 ==
+[0.10s]          || 正在读文件 1
+[0.23s]          |/ 正在读文件 2
+[0.35s]          |- 正在读文件 3
+[0.48s]          |\ 正在读文件 4
+[0.61s]          || 正在读文件 5
+[0.73s]          |
+                 |^
+[结束]             最后一行也擦掉了，屏幕上没留东西
+
+$ python3 capture.py wrong
+== spin.py --wrong：每帧换一行，五帧就是五行 ==
+                 || 正在读文件 1
+                 |/ 正在读文件 2
+                 |- 正在读文件 3
+                 |\ 正在读文件 4
+                 || 正在读文件 5
+
+$ python3 capture.py input
+== input.py：按键一格格来，看光标怎么动 ==
+[启动]             |>
+                 |  ^
+[打字 hello]       |> hello
+                 |       ^
+[← ←]            |> hello
+                 |     ^
+[插入 XY]          |> helXYlo
+                 |       ^
+[Home]           |> helXYlo
+                 |  ^
+[再插 >>]          |> >> helXYlo
+                 |     ^
+[End]            |> >> helXYlo
+                 |            ^
+[退格两下]           |> >> helXY
+                 |          ^
+[← 再 Delete]     |> >> helX
+                 |         ^
+[回车]             [0D
+提交：>> helX

@@ -1,0 +1,97 @@
+<mxfile host="Electron">
+    <diagram id="ch08-flow" name="flow">
+        <mxGraphModel dx="800" dy="600" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="900" pageHeight="330" math="0" shadow="0">
+            <root>
+                <mxCell id="0"/>
+                <mxCell id="1" parent="0"/>
+                <mxCell id="kb" value="键盘" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#F5F5F5;fontSize=12;" parent="1" vertex="1">
+                    <mxGeometry x="40" y="120" width="90" height="60" as="geometry"/>
+                </mxCell>
+                <mxCell id="emu" value="终端模拟器&#10;iTerm2、Terminal.app&#10;画屏幕、记窗口大小" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#CCE5FF;fontSize=11;" parent="1" vertex="1">
+                    <mxGeometry x="170" y="110" width="180" height="80" as="geometry"/>
+                </mxCell>
+                <mxCell id="master" value="主端&#10;（没有名字）" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;fontSize=11;" parent="1" vertex="1">
+                    <mxGeometry x="390" y="120" width="110" height="60" as="geometry"/>
+                </mxCell>
+                <mxCell id="pty" value="" style="rounded=0;whiteSpace=wrap;html=1;dashed=1;fillColor=none;strokeColor=#999999;" parent="1" vertex="1">
+                    <mxGeometry x="520" y="80" width="240" height="150" as="geometry"/>
+                </mxCell>
+                <mxCell id="ptylabel" value="伪终端（内核里的一对）" style="text;html=1;fontSize=10;fontColor=#666666;align=left;" parent="1" vertex="1">
+                    <mxGeometry x="528" y="84" width="180" height="20" as="geometry"/>
+                </mxCell>
+                <mxCell id="ld" value="行规程&#10;回显、擦除、Ctrl 键变信号&#10;回车换行互相换算" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFE6CC;fontSize=11;" parent="1" vertex="1">
+                    <mxGeometry x="540" y="110" width="200" height="80" as="geometry"/>
+                </mxCell>
+                <mxCell id="slave" value="从端 /dev/ttys003&#10;（程序的 0/1/2 指着这里）" style="text;html=1;fontSize=10;fontColor=#666666;" parent="1" vertex="1">
+                    <mxGeometry x="530" y="196" width="220" height="28" as="geometry"/>
+                </mxCell>
+                <mxCell id="prog" value="程序&#10;read() / write()" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#E8F4EA;fontSize=11;" parent="1" vertex="1">
+                    <mxGeometry x="790" y="110" width="90" height="80" as="geometry"/>
+                </mxCell>
+
+                <mxCell id="a1" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=block;strokeColor=#333333;" parent="1" edge="1" source="kb" target="emu">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="a2" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=block;strokeColor=#333333;" parent="1" edge="1" source="emu" target="master">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="a3" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=block;strokeColor=#333333;" parent="1" edge="1" source="master" target="ld">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="a4" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=block;strokeColor=#333333;" parent="1" edge="1" source="ld" target="prog">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="in1" value="按下的字节" style="text;html=1;fontSize=10;fontColor=#666666;" parent="1" vertex="1">
+                    <mxGeometry x="70" y="92" width="90" height="20" as="geometry"/>
+                </mxCell>
+
+                <mxCell id="back" value="write() 出去的字节，同一条路倒着走回模拟器，由它画到屏幕上" style="text;html=1;fontSize=10;fontColor=#666666;align=center;" parent="1" vertex="1">
+                    <mxGeometry x="300" y="280" width="440" height="20" as="geometry"/>
+                </mxCell>
+                <mxCell id="b2" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=block;strokeColor=#888888;dashed=1;" parent="1" edge="1" source="prog" target="emu">
+                    <mxGeometry relative="1" as="geometry">
+                        <Array as="points">
+                            <mxPoint x="835" y="250"/>
+                            <mxPoint x="260" y="250"/>
+                        </Array>
+                    </mxGeometry>
+                </mxCell>
+            </root>
+        </mxGraphModel>
+    </diagram>
+    <diagram id="ch08-screens" name="screens">
+        <mxGraphModel dx="800" dy="600" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="720" pageHeight="360" math="0" shadow="0">
+            <root>
+                <mxCell id="0"/>
+                <mxCell id="1" parent="0"/>
+                <mxCell id="t" value="主屏幕和备用屏幕是两张画布，终端只显示其中一张" style="text;html=1;fontSize=12;fontStyle=1;align=left;" parent="1" vertex="1">
+                    <mxGeometry x="40" y="20" width="520" height="24" as="geometry"/>
+                </mxCell>
+                <mxCell id="main" value="主屏幕&#10;shell 的历史、刚才的输出都在这里&#10;光标位置终端另有记录" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#F5F5F5;fontSize=11;" parent="1" vertex="1">
+                    <mxGeometry x="40" y="60" width="240" height="110" as="geometry"/>
+                </mxCell>
+                <mxCell id="alt" value="备用屏幕&#10;全屏界面画在这里&#10;进去时清空，走的时候丢掉也不可惜" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#CCE5FF;fontSize=11;" parent="1" vertex="1">
+                    <mxGeometry x="420" y="60" width="240" height="110" as="geometry"/>
+                </mxCell>
+                <mxCell id="e1" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=block;strokeColor=#333333;exitX=1;exitY=0.25;entryX=0;entryY=0.25;" parent="1" edge="1" source="main" target="alt">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="e2" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=block;strokeColor=#333333;exitX=0;exitY=0.75;entryX=1;entryY=0.75;" parent="1" edge="1" source="alt" target="main">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="l1" value="ESC[?1049h 进" style="text;html=1;fontSize=10;fontColor=#333333;" parent="1" vertex="1">
+                    <mxGeometry x="285" y="84" width="130" height="18" as="geometry"/>
+                </mxCell>
+                <mxCell id="l2" value="ESC[?1049l 出" style="text;html=1;fontSize=10;fontColor=#333333;" parent="1" vertex="1">
+                    <mxGeometry x="285" y="140" width="130" height="18" as="geometry"/>
+                </mxCell>
+                <mxCell id="note" value="进去的时候终端把主屏幕的光标位置存下来，出来的时候原样放回去；&#10;主屏幕上的内容一个字都没动，所以退出全屏界面之后，命令行看起来像没被打断过。" style="text;html=1;fontSize=10;fontColor=#666666;align=left;verticalAlign=top;" parent="1" vertex="1">
+                    <mxGeometry x="40" y="210" width="620" height="50" as="geometry"/>
+                </mxCell>
+                <mxCell id="who" value="谁在用：vim、less、top、tmux，以及下一章要写的那个全屏 TUI" style="text;html=1;fontSize=10;fontColor=#666666;align=left;" parent="1" vertex="1">
+                    <mxGeometry x="40" y="290" width="520" height="20" as="geometry"/>
+                </mxCell>
+            </root>
+        </mxGraphModel>
+    </diagram>
+</mxfile>
