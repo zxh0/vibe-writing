@@ -106,7 +106,12 @@ const BOOKS = [
     status: '连载中',
     blurb: '从零写一个玩具版的 Coding Agent：一个循环，加上工具调用、权限、上下文、检索、MCP、Skills……每加一样都能跑，每章结尾对照真实的 Agent。',
     cover: 'aigc/front.png',
-    published: ['ch01_loop.md', 'ch02_api_request.md', 'ch03_tool_call.md'],
+    published: [
+      'ch01_loop.md',
+      'ch02_api_request.md',
+      'ch03_tool_call.md',
+      'ch04_coding_tools.md',
+    ],
   },
   {
     dir: 'toyllm_book4',
