@@ -111,6 +111,8 @@ const BOOKS = [
       'ch02_api_request.md',
       'ch03_tool_call.md',
       'ch04_coding_tools.md',
+      'ch05_permission.md',
+      'ch06_stream.md',
     ],
   },
   {
