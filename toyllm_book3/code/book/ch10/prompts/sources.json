@@ -1,0 +1,33 @@
+{
+  "抓取日期": "2026-12-09",
+  "说明": "这些是各家公开在仓库里的系统提示词原文，抓下来数词元用。第三方整理的一律标明来源，不当官方原文用。",
+  "文件": {
+    "codex-gpt-5.2.md": {
+      "来源": "openai/codex",
+      "路径": "codex-rs/core/gpt_5_2_prompt.md",
+      "sha": "8aa188f5",
+      "性质": "官方公开",
+      "备注": "GPT-5.2 的通用提示词，Codex CLI 在非 codex 专用模型上也用它"
+    },
+    "codex-gpt-5.2-codex.md": {
+      "来源": "openai/codex",
+      "路径": "codex-rs/core/gpt-5.2-codex_prompt.md",
+      "sha": "8e3f08fb",
+      "性质": "官方公开",
+      "备注": "给 gpt-5.2-codex 这个专用模型的那份，比通用版短一大截"
+    },
+    "codex-gpt-5-codex.md": {
+      "来源": "openai/codex",
+      "路径": "codex-rs/core/gpt_5_codex_prompt.md",
+      "sha": "88a569fa",
+      "性质": "官方公开",
+      "备注": "上一代，通篇是条目式的规矩"
+    },
+    "mini-swe-agent.yaml": {
+      "来源": "SWE-agent/mini-swe-agent",
+      "路径": "src/minisweagent/config/mini.yaml",
+      "性质": "官方公开",
+      "备注": "system_template 只有一句话，规矩全在 instance_template 里"
+    }
+  }
+}

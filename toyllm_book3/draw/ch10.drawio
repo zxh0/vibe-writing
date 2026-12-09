@@ -1,0 +1,58 @@
+<mxfile host="Electron">
+    <diagram id="ch10-layers" name="layers">
+        <mxGraphModel dx="800" dy="600" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="900" pageHeight="384" math="0" shadow="0">
+            <root>
+                <mxCell id="0"/>
+                <mxCell id="1" parent="0"/>
+                <mxCell id="t1" value="一份系统提示词的四层" style="text;html=1;fontSize=12;fontColor=#333333;align=left;fontStyle=1;" parent="1" vertex="1">
+                    <mxGeometry x="40" y="20" width="260" height="20" as="geometry"/>
+                </mxCell>
+                <mxCell id="id1" value="身份：一句话说清自己是谁、在哪干活" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#F5F5F5;fontSize=11;align=left;spacingLeft=8;" parent="1" vertex="1">
+                    <mxGeometry x="40" y="48" width="270" height="42" as="geometry"/>
+                </mxCell>
+                <mxCell id="id2" value="环境：工作目录、系统、git 状态&#10;（每次启动现算，每轮都重发）" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#F5F5F5;fontSize=11;align=left;spacingLeft=8;" parent="1" vertex="1">
+                    <mxGeometry x="40" y="98" width="270" height="52" as="geometry"/>
+                </mxCell>
+                <mxCell id="id3" value="工具规矩：读用 read_file、改用 str_replace、&#10;改完跑测试、只读任务别动手、何时交卷" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#CCE5FF;fontSize=11;align=left;spacingLeft=8;" parent="1" vertex="1">
+                    <mxGeometry x="40" y="158" width="270" height="72" as="geometry"/>
+                </mxCell>
+                <mxCell id="id4" value="输出风格：短句、不铺垫、报运行结果" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#F5F5F5;fontSize=11;align=left;spacingLeft=8;" parent="1" vertex="1">
+                    <mxGeometry x="40" y="238" width="270" height="42" as="geometry"/>
+                </mxCell>
+                <mxCell id="sum1" value="本书正式版：338 词元" style="text;html=1;fontSize=10;fontColor=#666666;align=left;" parent="1" vertex="1">
+                    <mxGeometry x="40" y="288" width="270" height="18" as="geometry"/>
+                </mxCell>
+                <mxCell id="m1" value="mini-swe-agent" style="text;html=1;fontSize=12;fontColor=#333333;align=left;fontStyle=1;" parent="1" vertex="1">
+                    <mxGeometry x="350" y="20" width="220" height="20" as="geometry"/>
+                </mxCell>
+                <mxCell id="ms" value="system：You are a helpful assistant&#10;that can interact with a computer.（43 词元）" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#E8F4EA;fontSize=10;align=left;spacingLeft=6;spacingTop=4;" parent="1" vertex="1">
+                    <mxGeometry x="350" y="48" width="220" height="46" as="geometry"/>
+                </mxCell>
+                <mxCell id="mi" value="第一条用户消息：六步工作流&#10;（读代码→复现→改→再跑→测边界→交卷），&#10;外加一堆全大写的 CRITICAL&#10;（1,331 词元）" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFF2CC;fontSize=10;align=left;spacingLeft=6;spacingTop=4;" parent="1" vertex="1">
+                    <mxGeometry x="350" y="114" width="220" height="86" as="geometry"/>
+                </mxCell>
+                <mxCell id="mnote" value="同样四层，但规矩没写在 system 里，&#10;写在第一条用户消息里：&#10;system 43 词元，规矩 1,331 词元。" style="text;html=1;fontSize=10;fontColor=#333333;align=left;verticalAlign=top;" parent="1" vertex="1">
+                    <mxGeometry x="350" y="206" width="220" height="60" as="geometry"/>
+                </mxCell>
+                <mxCell id="me" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=classic;strokeColor=#999999;" parent="1" edge="1" source="ms" target="mi">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="c1" value="Codex（GPT-5.2 通用）" style="text;html=1;fontSize=12;fontColor=#333333;align=left;fontStyle=1;" parent="1" vertex="1">
+                    <mxGeometry x="620" y="20" width="240" height="20" as="geometry"/>
+                </mxCell>
+                <mxCell id="cs" value="身份 + 性格 + 自主性&#10;环境（沙箱、审批、工作目录）&#10;工具规矩（apply_patch、rg、计划工具）&#10;AGENTS.md 规格、文件引用格式、啰嗦程度&#10;输出风格" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#F5F5F5;fontSize=10;align=left;spacingLeft=6;spacingTop=4;" parent="1" vertex="1">
+                    <mxGeometry x="620" y="48" width="240" height="120" as="geometry"/>
+                </mxCell>
+                <mxCell id="csum" value="4,690 词元" style="text;html=1;fontSize=10;fontColor=#666666;align=left;" parent="1" vertex="1">
+                    <mxGeometry x="620" y="176" width="240" height="18" as="geometry"/>
+                </mxCell>
+                <mxCell id="cnote" value="多出来的不是“怎么修 bug”，&#10;而是边界情况：多深的 AGENTS.md 说了算、&#10;哪些命令要审批、什么时候该停下来问人。" style="text;html=1;fontSize=10;fontColor=#333333;align=left;verticalAlign=top;" parent="1" vertex="1">
+                    <mxGeometry x="620" y="206" width="240" height="70" as="geometry"/>
+                </mxCell>
+                <mxCell id="foot" value="分层的顺序三家一样：先身份，再环境，再规矩，最后风格。不一样的是每条分界线画在哪：&#10;规矩放 system 还是第一条用户消息，环境写多细，边界情况写不写。提示词的长短差的是最后这一项。" style="text;html=1;fontSize=10;fontColor=#555555;align=left;verticalAlign=top;" parent="1" vertex="1">
+                    <mxGeometry x="40" y="318" width="820" height="50" as="geometry"/>
+                </mxCell>
+            </root>
+        </mxGraphModel>
+    </diagram>
+</mxfile>

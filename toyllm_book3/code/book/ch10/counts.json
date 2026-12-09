@@ -1,0 +1,135 @@
+{
+ "codex-gpt-5.2.md": {
+  "tokens": 4690,
+  "chars": 21524,
+  "words": 3321,
+  "rules": {
+   "MUST": 2,
+   "never": 6,
+   "always": 6,
+   "CRITICAL/IMPORTANT": 0
+  }
+ },
+ "codex-gpt-5.2-codex.md": {
+  "tokens": 1686,
+  "chars": 7563,
+  "words": 1140,
+  "rules": {
+   "MUST": 0,
+   "never": 3,
+   "always": 0,
+   "CRITICAL/IMPORTANT": 0
+  }
+ },
+ "codex-gpt-5-codex.md": {
+  "tokens": 1494,
+  "chars": 6621,
+  "words": 1018,
+  "rules": {
+   "MUST": 0,
+   "never": 3,
+   "always": 1,
+   "CRITICAL/IMPORTANT": 0
+  }
+ },
+ "mini-swe-agent 系统提示词": {
+  "tokens": 43,
+  "chars": 66,
+  "words": 9,
+  "rules": {
+   "MUST": 0,
+   "never": 0,
+   "always": 0,
+   "CRITICAL/IMPORTANT": 0
+  }
+ },
+ "mini-swe-agent 第一条用户消息": {
+  "tokens": 1331,
+  "chars": 5110,
+  "words": 662,
+  "rules": {
+   "MUST": 1,
+   "never": 0,
+   "always": 0,
+   "CRITICAL/IMPORTANT": 1
+  }
+ },
+ "本书 一句话": {
+  "tokens": 46,
+  "chars": 66,
+  "words": 12,
+  "rules": {
+   "MUST": 0,
+   "never": 0,
+   "always": 0,
+   "CRITICAL/IMPORTANT": 0
+  }
+ },
+ "本书 正式版": {
+  "tokens": 338,
+  "chars": 1188,
+  "words": 212,
+  "rules": {
+   "MUST": 0,
+   "never": 0,
+   "always": 0,
+   "CRITICAL/IMPORTANT": 0
+  }
+ },
+ "本书 正式版（改过一句）": {
+  "tokens": 340,
+  "chars": 1185,
+  "words": 211,
+  "rules": {
+   "MUST": 0,
+   "never": 0,
+   "always": 0,
+   "CRITICAL/IMPORTANT": 0
+  }
+ },
+ "本书 四个工具的定义": {
+  "tokens": 434,
+  "chars": 1530,
+  "words": 187,
+  "rules": {
+   "MUST": 0,
+   "never": 0,
+   "always": 0,
+   "CRITICAL/IMPORTANT": 0
+  }
+ },
+ "codex-gpt-5.2 分段": [
+  [
+   "- Fix the problem at the root cause rather than applying sur",
+   335
+  ],
+  [
+   "## AGENTS.md spec",
+   312
+  ],
+  [
+   "**File References**",
+   206
+  ],
+  [
+   "- When running in the non-interactive approval mode **never*",
+   199
+  ],
+  [
+   "**Verbosity**",
+   192
+  ],
+  [
+   "- When searching for text or files, prefer using `rg` or `rg",
+   151
+  ],
+  [
+   "Before running a command, consider whether or not you have c",
+   142
+  ],
+  [
+   "Generally, ensure your final answers adapt their shape and d",
+   141
+  ]
+ ]
+}
