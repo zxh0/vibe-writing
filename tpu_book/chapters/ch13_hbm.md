@@ -28,7 +28,7 @@
 - HBM：存权重、激活、优化器状态
 - 片上向量内存（VMEM）：软件管理，给矩阵单元和向量单元供数
 - 寄存器
-- 对比 GPU：HBM、L2、shared memory、寄存器（与 gpu_book 呼应）
+- 对比 GPU：HBM、L2、shared memory、寄存器（与 xpu_book1 呼应）
 
 ### 13.4 roofline 的移动
 

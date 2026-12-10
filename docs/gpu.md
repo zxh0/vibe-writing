@@ -4,8 +4,8 @@
 
 ::: warning 构思和初稿
 边学 GPU 边整理成一本书，前几章有了初稿，其余还是大纲，目前没有发布的章节。草稿在仓库的
-[gpu_book/chapters/](https://github.com/zxh0/vibe-writing/tree/main/gpu_book/chapters) 下，大纲见
-[outline.md](https://github.com/zxh0/vibe-writing/blob/main/gpu_book/outline.md)。
+[xpu_book1/chapters/](https://github.com/zxh0/vibe-writing/tree/main/xpu_book1/chapters) 下，大纲见
+[outline.md](https://github.com/zxh0/vibe-writing/blob/main/xpu_book1/outline.md)。
 :::
 
 ![GPU学习笔记](/gpu/cover.png)

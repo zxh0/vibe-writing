@@ -125,7 +125,7 @@ const BOOKS = [
     published: [],
   },
   {
-    dir: 'gpu_book',
+    dir: 'xpu_book1',
     route: 'gpu',
     title: 'GPU学习笔记',
     subtitle: 'How to Make a Huge Matmul Fast',

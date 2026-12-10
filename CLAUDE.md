@@ -14,8 +14,8 @@ A Chinese-language vibe-writing workspace: several books in progress, side by si
 | `toyllm_book3/` | 《自己动手写智能体》 — third toyllm book: build a toy coding agent from scratch | plan, chapters are frames | ✓ |
 | `toyllm_book4/` | 《自己动手写深度学习框架》 — fourth toyllm book: write a toy PyTorch (PyToych) on NumPy, checked against real torch, ending with a model book 1's engine can run | plan, chapters are frames | ✓ |
 | `ann_book/` | 《人人能懂的人工神经网络》 — neural networks for general readers, told as history from the 1940s neuron to Transformers | drafting | ✓ |
-| `gpu_book/` | GPU 学习笔记 — one question: how to make a huge matmul fast | drafting, ch01–ch08 | ✓ |
-| `tpu_book/` | 从零设计 TPU — the pair of `gpu_book`: design a chip for matmul from first principles | plan, chapters are outlines | ✓ |
+| `xpu_book1/` | GPU 学习笔记 — one question: how to make a huge matmul fast | drafting, ch01–ch08 | ✓ |
+| `tpu_book/` | 从零设计 TPU — the pair of `xpu_book1`: design a chip for matmul from first principles | plan, chapters are outlines | ✓ |
 
 **Every book has its own CLAUDE.md; read it before working on that book.** It holds only what differs from this file (layout, status, book-specific conventions) and points to the book's `README.md`/`outline.md`/`idea.md` for the plan rather than repeating it. This file holds what is true across the whole workspace. A new book gets a CLAUDE.md in the same shape.
 
@@ -45,7 +45,7 @@ npm run dev              # prepare:site + vitepress dev
 npm run build            # prepare:site + vitepress build -> docs/.vitepress/dist
 ```
 
-`scripts/build-site.mjs` is the only content pipeline; its `NOTES` and `BOOKS` tables are the single place that maps a repo directory to a route (`ann_book` → `/ann`, `toyllm_book1` → `/llm-engine`, `toyllm_book2` → `/llm-train`, `toyllm_book3` → `/agent`, `toyllm_book4` → `/framework`, `gpu_book` → `/gpu`, `tpu_book` → `/tpu`), with each book's title, status, blurb, cover and `published` list. A book's English subtitle is read from the `> …` line under the title in its `chapters/_front.md` (the homepage card and the landing page's `<BookSubtitle />` both show it), so a title change is made there only; `subtitle` is set in `BOOKS` only for books whose title page has no English title (gpu, tpu, ann). Hand-written site files are `docs/index.md` (homepage), one landing page per area (`docs/notes.md`, `docs/ann.md`, `docs/llm-engine.md`, …) and `docs/.vitepress/` (config, theme, the `AreaCards`/`BookToc`/`NoteList`/`ToolCards` components). Everything else under `docs/` (`docs/<repo dir>/`, `docs/public/`, `sidebar.json`) is regenerated on every run and gitignored.
+`scripts/build-site.mjs` is the only content pipeline; its `NOTES` and `BOOKS` tables are the single place that maps a repo directory to a route (`ann_book` → `/ann`, `toyllm_book1` → `/llm-engine`, `toyllm_book2` → `/llm-train`, `toyllm_book3` → `/agent`, `toyllm_book4` → `/framework`, `xpu_book1` → `/gpu`, `tpu_book` → `/tpu`), with each book's title, status, blurb, cover and `published` list. A book's English subtitle is read from the `> …` line under the title in its `chapters/_front.md` (the homepage card and the landing page's `<BookSubtitle />` both show it), so a title change is made there only; `subtitle` is set in `BOOKS` only for books whose title page has no English title (gpu, tpu, ann). Hand-written site files are `docs/index.md` (homepage), one landing page per area (`docs/notes.md`, `docs/ann.md`, `docs/llm-engine.md`, …) and `docs/.vitepress/` (config, theme, the `AreaCards`/`BookToc`/`NoteList`/`ToolCards` components). Everything else under `docs/` (`docs/<repo dir>/`, `docs/public/`, `sidebar.json`) is regenerated on every run and gitignored.
 
 - **Notes publish automatically**: every `llm_notes/YYYY-MM-DD-Slug.md` gets a page; the sidebar runs oldest-first, the list page newest-first.
 - **Book chapters go up one at a time**: `published` in a book's `BOOKS` entry lists the chapter files that get a page; the rest only show as grey titles on the book's landing page. Publishing a chapter means adding its filename there. Chapter files are `_preface.md` (sorted first, URL `/<route>/preface`), `chNN_*.md`, `afterword.md`, `appendix.md` and `x_?_*.md` (`_front.md` and `todo.md` never publish); every book uses the same names.
@@ -70,13 +70,13 @@ The default, used by `ann_book` and every book that does not say otherwise:
 
 Bold is reserved for vectors, so bold uppercase (`\mathbf{W}`) and arrow vectors (`\vec{x}`) are both wrong. Enforced by the `check-prose` rule 符号记法统一.
 
-Exceptions: `toyllm_book1`, `toyllm_book2`, `toyllm_book4` and `gpu_book` follow Goodfellow (bold lowercase = vector, **bold uppercase = matrix**, plain = scalar), and `llm_notes` follows each paper's own notation. Both are scopes in `.claude/lint-scope.json`, see below.
+Exceptions: `toyllm_book1`, `toyllm_book2`, `toyllm_book4` and `xpu_book1` follow Goodfellow (bold lowercase = vector, **bold uppercase = matrix**, plain = scalar), and `llm_notes` follows each paper's own notation. Both are scopes in `.claude/lint-scope.json`, see below.
 
 ## Content Language
 
 Prose is **Simplified Chinese**; code, identifiers, filenames, and diagram names are English. No space between CJK and Latin/digits (`ReLU函数`, not `ReLU 函数`); full-width Chinese quotes `“”`, never `""`. The author dislikes em-dashes (`——`) — use a comma, a colon, or split the sentence.
 
-The author's standing preferences for book prose, given while revising toyllm and gpu_book chapters, apply to every book (not to the hand-written `llm_notes/`):
+The author's standing preferences for book prose, given while revising toyllm and xpu_book1 chapters, apply to every book (not to the hand-written `llm_notes/`):
 
 - **Never open a paragraph with non-Chinese text**: no code span, English word, acronym (GPU, T4) or digit first. Lead with a Chinese word: 在`engine.py`里…, 所谓occupancy，…, 在GPU上，…, 每个block申请16KiB时…. Terms that read as Chinese (KV缓存…) are fine. Before finishing an edit, list the openers outside code blocks, e.g. ``awk '/^```/{c=!c;next} !c && /^[A-Za-z0-9`(]/' chapters/chNN_*.md``, and reword them (ignore `$$` lines, tables, images and headings).
 - **No very short paragraphs**, especially a lone line like “下面是输出：”. Merge it into a neighbour, fold two adjacent display formulas into one `aligned` block so the bridge sentence disappears, or give the lead-in real content (what the script does, what to look for).
@@ -116,7 +116,7 @@ Where a book's style really differs, the difference is a scope in `.claude/lint-
 |-------|----------|-----|
 | `llm_notes/**` | 符号记法, 图片宽度, 论文引用 | hand-written: each paper's own notation, images still use `zoom`, citation style is a book convention |
 | `ann_book/**` | 图片宽度 | images still use `zoom`; drop once migrated |
-| `toyllm_book1/**`, `toyllm_book2/**`, `toyllm_book4/**`, `gpu_book/**` | 符号记法/粗体大写 | Goodfellow notation, matrices are bold uppercase |
+| `toyllm_book1/**`, `toyllm_book2/**`, `toyllm_book4/**`, `xpu_book1/**` | 符号记法/粗体大写 | Goodfellow notation, matrices are bold uppercase |
 
 `exclude` (`CLAUDE.md`, `**/todo.md`, …) lists files not checked at all; a file inherits the union of every matching scope's `disable` list. Exempted counts are always reported (“另有 N 处被 .claude/lint-scope.json 豁免”), never silently dropped. `--all-rules` puts the scope exemptions back for one run; `exclude` still applies.
 

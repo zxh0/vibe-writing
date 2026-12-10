@@ -16,7 +16,7 @@
 
 ## 从这里往下走
 
-至于GPU上的kernel，交给gpu_book。
+至于GPU上的kernel，交给xpu_book1。
 
 ## 对照
 

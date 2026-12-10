@@ -232,7 +232,7 @@
 * 22.2 惰性求值：先记下要算什么，再一起算（tinygrad的思路）
 * 22.3 算子融合：把几个逐元素运算合成一个kernel
 * 22.4 `torch.compile`做了什么：TorchDynamo抓图，TorchInductor生成代码
-* 22.5 从这里往下走：GPU上的kernel交给gpu_book
+* 22.5 从这里往下走：GPU上的kernel交给xpu_book1
 * 对照：PyTorch 2的论文；tinygrad和JAX
 * 配图：动态图逐个执行和编译后融合执行的对比
 

@@ -42,13 +42,13 @@ Build a Toy PyTorch (from Scratch)
 下面几项还没定，先记下倾向：
 
 * **语言和环境：** Python，uv管理，和前三本一致。作者的机器是2019款Intel MacBook Pro，所以torch钉在2.2.2、`numpy<2`，原因和第一本相同（见`toyllm_book1/code/CLAUDE.md`）。
-* **后端：** 倾向于用NumPy做存储和计算内核，自动求导、模块、优化器、数据加载全部自己写。考虑过的另外两条路：纯Python的列表太慢，连MNIST都训练不动；自己写C内核会和gpu_book重复，范围失控。stride和视图那一章例外：先用纯Python实现一个迷你的Storage加stride讲清原理，再回到NumPy（NumPy的数组本身就是storage加stride，正好对照）。
+* **后端：** 倾向于用NumPy做存储和计算内核，自动求导、模块、优化器、数据加载全部自己写。考虑过的另外两条路：纯Python的列表太慢，连MNIST都训练不动；自己写C内核会和xpu_book1重复，范围失控。stride和视图那一章例外：先用纯Python实现一个迷你的Storage加stride讲清原理，再回到NumPy（NumPy的数组本身就是storage加stride，正好对照）。
 * **精度：** 默认float32，和torch一致；梯度检查和逐位比对用float64。
 * **终点模型：** 结构和第一本的SmolLM2一样（Llama风格：RMSNorm、RoPE、SwiGLU、GQA、权重共享），尺寸要小到NumPy在作者的Mac上几十分钟能训完，大概在百万参数的量级。数据和分词器倾向于直接复用第二本的（同一个数据子集、同一个词表），这样两本书训出来的模型可以对比。具体尺寸要等PoC测完速度再定。
 * **导出格式：** 和第二本交给第一本的格式一样：一个模型目录，里面是`config.json`、`model.safetensors`和分词器文件。`safetensors`有NumPy接口，不需要torch。
 * **记号（已定）：** 和toyllm第一、二本一致，用Goodfellow那一套：粗体小写表示向量，粗体大写表示矩阵。`.claude/lint-scope.json`里已经为本书关掉`符号记法/粗体大写`。
 * **代码组织：** 沿用第一本的做法，`code/book/chNN/`每章一个自包含的目录，每章在上一章的基础上改。pytoych是其中的一个包，测试和对答案的脚本放在旁边。
-* **不做的：** GPU和CUDA（指向gpu_book）、卷积和循环网络（终点是语言模型，用不上；ann_book讲过概念）、分布式训练、高阶导数（只在正文里提一句）、静态图和编译（最后一章只讲思路，不实现）。
+* **不做的：** GPU和CUDA（指向xpu_book1）、卷积和循环网络（终点是语言模型，用不上；ann_book讲过概念）、分布式训练、高阶导数（只在正文里提一句）、静态图和编译（最后一章只讲思路，不实现）。
 
 ## 要先用PoC回答的问题
 
