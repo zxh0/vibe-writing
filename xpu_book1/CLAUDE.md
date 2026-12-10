@@ -6,7 +6,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 GPU 学习笔记 (title provisional) — a book the author writes while learning GPUs, built around one question: **how do you make a very large matrix multiplication fast?** It starts on the CPU, writes a first CUDA kernel, then optimizes FP32 matmul step by step towards cuBLAS, adds Tensor Cores and low precision, and ends with general operators and multi-GPU.
 
-Read `README.md` first: its 写作原则 are this book's standing rules (one benchmark through the whole book, hardware introduced only when a measurement asks for it, how terms are bolded and when to keep them in English, avoid “不是X，而是Y”). `outline.md` is the detailed plan (five parts, 17 chapters), `research.md` the survey of similar material, `ref.md` links. `tpu_book` is this book's pair and shares its language (matmul, arithmetic intensity, roofline).
+Read `README.md` first: its 写作原则 are this book's standing rules (one benchmark through the whole book, hardware introduced only when a measurement asks for it, how terms are bolded and when to keep them in English, avoid “不是X，而是Y”). `outline.md` is the detailed plan (five parts, 17 chapters), `research.md` the survey of similar material, `ref.md` links. `xpu_book2` is this book's pair and shares its language (matmul, arithmetic intensity, roofline).
 
 See also the workspace `../CLAUDE.md`: prose rules, notation, and the shared lint skills apply here.
 

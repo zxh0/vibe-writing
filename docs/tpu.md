@@ -4,7 +4,7 @@
 
 ::: warning 写作计划
 目前还是写作计划，各章只有大纲，没有发布的章节。大纲在仓库的
-[tpu_book/](https://github.com/zxh0/vibe-writing/tree/main/tpu_book) 下。
+[xpu_book2/](https://github.com/zxh0/vibe-writing/tree/main/xpu_book2) 下。
 :::
 
 ![从零设计TPU](/tpu/cover.png)

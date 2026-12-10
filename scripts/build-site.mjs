@@ -142,7 +142,7 @@ const BOOKS = [
     },
   },
   {
-    dir: 'tpu_book',
+    dir: 'xpu_book2',
     route: 'tpu',
     title: '从零设计TPU',
     subtitle: 'Design a TPU from First Principles',

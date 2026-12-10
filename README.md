@@ -9,6 +9,6 @@
 * [自己动手写智能体](toyllm_book3/)（写作计划，[在线版](https://zxh0.github.io/vibe-writing/agent)）
 * [自己动手写深度学习框架](toyllm_book4/)（写作计划，[在线版](https://zxh0.github.io/vibe-writing/framework)）
 * [GPU学习笔记](xpu_book1/)（WIP，构思和初稿，[在线版](https://zxh0.github.io/vibe-writing/gpu)）
-* [从零设计TPU](tpu_book/)（写作计划，[在线版](https://zxh0.github.io/vibe-writing/tpu)）
+* [从零设计TPU](xpu_book2/)（写作计划，[在线版](https://zxh0.github.io/vibe-writing/tpu)）
 
 站点由 `scripts/build-site.mjs` 从各目录生成，`npm run build` 一键构建，推送到 `main` 后自动部署。

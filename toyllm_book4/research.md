@@ -71,7 +71,7 @@
 和toyllm系列第二、三本的想法一样，“又一个从零写autograd的教程”本身没有太大必要，micrograd、DeZero、MiniTorch、TinyTorch已经够用了。本书要占的是下面几个位置：
 
 1. **处处对答案。** 这是toyllm系列第一本的做法：每章都和`transformers`逐位比对。框架同样能做到：pytoych的API刻意照抄PyTorch，同一份脚本把`import torch`换成`import pytoych as torch`就能跑；每个算子的前向和梯度都和真的torch比，误差标准说清楚。DeZero参照的是Chainer，MiniTorch和TinyTorch用单元测试，都没有把“和PyTorch逐个比对”当成全书的主线。
-2. **每章对照PyTorch的真实设计。** 写完一个部件，就去看PyTorch在同一个问题上是怎么做的：`grad_fn`和`derivatives.yaml`、stride和视图、版本计数器、`no_grad`、AMP、`torch.compile`。读者读完不只是“会写一个玩具”，而是看真PyTorch的源码和文档时能对上号。这和tpu_book“对照Google的选择”、toyllm第三本“对照Claude Code”是同一个做法。
+2. **每章对照PyTorch的真实设计。** 写完一个部件，就去看PyTorch在同一个问题上是怎么做的：`grad_fn`和`derivatives.yaml`、stride和视图、版本计数器、`no_grad`、AMP、`torch.compile`。读者读完不只是“会写一个玩具”，而是看真PyTorch的源码和文档时能对上号。这和xpu_book2“对照Google的选择”、toyllm第三本“对照Claude Code”是同一个做法。
 3. **接上toyllm系列。** 第一本讲推理，用的是PyTorch的前向；第二本讲训练，用的是PyTorch的反向和优化器；这一本把那个黑盒拆开。终点是用pytoych训练一个和第一本同样结构的小模型（RMSNorm、RoPE、SwiGLU、GQA），导出成第一本引擎认识的模型目录，让它在第一本的引擎里生成文字。别的教程停在MNIST或者一个独立的GPT，接不到任何地方。
 4. **讲到语言模型的每一层。** micrograd、DeZero停在MLP和简单的CNN、RNN。本书要把第一本出现过的每一层的反向都亲手写一遍：嵌入、RMSNorm、RoPE、注意力（含因果掩码和GQA）、SwiGLU、交叉熵。
 5. **中文，一章一个概念。** 读者是读过《人人能懂的人工神经网络》或者toyllm系列第一、二本、想知道`loss.backward()`里到底发生了什么的人。
