@@ -1,0 +1,197 @@
+{
+ "chars": 321838,
+ "records": [
+  {
+   "id": "q1",
+   "q": "`--cancel-after` 让客户端收到第几个chunk后断开，打印的提示是什么？",
+   "target": "ch06/stream.py",
+   "answer": "在 `ch06/stream.py`：\n\n```python\nif cancel_after and chunks >= cancel_after:\n    print(f\"\\n[client] 收到第{chunks}个chunk后主动断开\")\n    break\n```\n\n位置约在 **第 95–97 行**，打印提示是：\n\n```text\n[client] 收到第N个chunk后主动断开\n```\n\n其中 `N` 是收到并计数的 chunk 数，达到 `--cancel-after` 指定的数量后断开。",
+   "usage": {
+    "input": 98628,
+    "hit": 98432,
+    "miss": 196,
+    "output": 1270
+   },
+   "account": {
+    "input": 98628,
+    "hit": 98432,
+    "miss": 196,
+    "output": 1270,
+    "cost": 0.001087
+   },
+   "finish": "stop",
+   "file_ok": true,
+   "key_ok": true,
+   "hit": true,
+   "seconds": 4.89
+  },
+  {
+   "id": "q2",
+   "q": "`MessagesProvider` 的哪个方法把多个 tool_result 合并成一条用户消息？",
+   "target": "ch07/adapters.py",
+   "answer": "`MessagesProvider.tool_results`，在 `ch07/adapters.py`。\n\n关键行在第 310–313 行：\n\n```python\ndef tool_results(self, pairs):\n    self.messages.append({\"role\": \"user\", \"content\": [\n        {\"type\": \"tool_result\", \"tool_use_id\": call[\"id\"], \"content\": output}\n        for call, output in pairs]})\n    return self._round()\n```\n\n它把多个 `tool_result` 放进同一条 `role=\"user\"` 消息的 `content` 列表里，从而合并成一条用户消息。",
+   "usage": {
+    "input": 98626,
+    "hit": 98432,
+    "miss": 194,
+    "output": 4280
+   },
+   "account": {
+    "input": 98626,
+    "hit": 98432,
+    "miss": 194,
+    "output": 4280,
+    "cost": 0.002892
+   },
+   "finish": "stop",
+   "file_ok": true,
+   "key_ok": true,
+   "hit": true,
+   "seconds": 10.67
+  },
+  {
+   "id": "q3",
+   "q": "压缩对话时，`cut_point()` 如果落在 tool 消息上，往哪个方向退？",
+   "target": "ch12/context.py",
+   "answer": "在 `ch12/context.py` 的 `cut_point()` 里，如果切点落在 `tool` 消息上，会**往前退**（索引减小），也就是向它对应的 `assistant` 消息方向退：\n\n```python\nwhile i > 2 and messages[i][\"role\"] == \"tool\":\n    i -= 1\n```\n\n关键行是 `i -= 1`，在第 **23** 行。这样避免把 `assistant` 的 `tool_calls` 和后续 `tool` 结果切开。",
+   "usage": {
+    "input": 98628,
+    "hit": 98432,
+    "miss": 196,
+    "output": 753
+   },
+   "account": {
+    "input": 98628,
+    "hit": 98432,
+    "miss": 196,
+    "output": 753,
+    "cost": 0.000776
+   },
+   "finish": "stop",
+   "file_ok": true,
+   "key_ok": true,
+   "hit": true,
+   "seconds": 3.97
+  },
+  {
+   "id": "q4",
+   "q": "`App.emit()` 里怎么决定哪几行要重写？",
+   "target": "ch09/tui.py",
+   "answer": "在 `ch09/tui.py` 的 `App.emit()` 里，判断依据是**当前帧和上一帧逐行比较，整行字符串不同就重写这一行**。\n\n关键行在 `ch09/tui.py:128`：\n\n```python\nchanged = [i for i in range(self.rows) if rows[i] != self.prev[i]]\n```\n\n流程是：\n\n- `rows = self.render()` 先算出当前帧的每一行（包括记录区、状态栏、输入框）。\n- `self.prev` 是上一帧的 `rows`。\n- 只有 `rows[i] != self.prev[i]` 的行才进入 `changed`。\n- 如果第一帧 `self.prev is None`，就整屏写出，见 `ch09/tui.py:124-126`。\n- 如果没有任何行变化，只检查光标列：光标也没动就返回空字节；光标动了就只发 `ESC[<col>G`，见 `ch09/tui.py:129-134`。\n- 有变化时，从底部往上定位，跳过没变的行，只对 `changed` 里的行执行整行重写和擦尾，见 `ch09/tui.py:139`：\n\n```python\nout += \"\\r\" + rows[i] + \"\\x1b[K\"   # 变了就整行重写，擦掉尾巴\n```\n\n所以它不是按字符或按单元格做 diff，而是**按整行做 diff，整行重写**。",
+   "usage": {
+    "input": 98623,
+    "hit": 98432,
+    "miss": 191,
+    "output": 2574
+   },
+   "account": {
+    "input": 98623,
+    "hit": 98432,
+    "miss": 191,
+    "output": 2574,
+    "cost": 0.001868
+   },
+   "finish": "stop",
+   "file_ok": true,
+   "key_ok": true,
+   "hit": true,
+   "seconds": 11.88
+  },
+  {
+   "id": "q5",
+   "q": "`inside()` 用哪两个 Path 方法判断路径越界？",
+   "target": "ch05/agent.py",
+   "answer": "在 `ch05/agent.py` 的 `inside()` 里，用的是这两个 `Path` 方法：\n\n1. `Path.resolve()` —— 把 `WORKSPACE / path` 解析成绝对路径，戳穿 `..` 和符号链接：  \n   `target = (WORKSPACE / path).resolve()`（第 255 行）\n\n2. `Path.relative_to()` —— 判断解析后的 `target` 是否在 `WORKSPACE` 里面：  \n   `target.relative_to(WORKSPACE)`（第 257 行）\n\n如果 `relative_to()` 抛 `ValueError`，就说明路径越界。",
+   "usage": {
+    "input": 98622,
+    "hit": 98432,
+    "miss": 190,
+    "output": 2824
+   },
+   "account": {
+    "input": 98622,
+    "hit": 98432,
+    "miss": 190,
+    "output": 2824,
+    "cost": 0.002018
+   },
+   "finish": "stop",
+   "file_ok": true,
+   "key_ok": true,
+   "hit": true,
+   "seconds": 9.01
+  },
+  {
+   "id": "q6",
+   "q": "读文件工具单行最多给多少字符？",
+   "target": "ch04/agent.py",
+   "answer": "2000 个字符。\n\n关键行：`ch04/agent.py:30`\n\n```python\nMAX_LINE_CHARS = 2000        # 单行最多给多少字符\n```\n\n读文件时用 `clip(line, MAX_LINE_CHARS)` 截断单行。`ch05/agent.py:34` 也沿用了同样的上限。",
+   "usage": {
+    "input": 98617,
+    "hit": 98432,
+    "miss": 185,
+    "output": 1518
+   },
+   "account": {
+    "input": 98617,
+    "hit": 98432,
+    "miss": 185,
+    "output": 1518,
+    "cost": 0.001234
+   },
+   "finish": "stop",
+   "file_ok": true,
+   "key_ok": true,
+   "hit": true,
+   "seconds": 5.94
+  },
+  {
+   "id": "q7",
+   "q": "等待动画每多少秒换一帧，四个帧分别是什么？",
+   "target": "ch08/spin.py",
+   "answer": "在 `ch08/spin.py`：\n\n- 每帧间隔：`TICK = 0.12`（第 13 行），即约 **0.12 秒 / 120 毫秒**换一帧；实际睡眠在 `time.sleep(TICK)`（第 23 行）。\n- 四个帧：`FRAMES = \"|/-\\\\\"`（第 11 行），依次是 **`|`、`/`、`-`、`\\`**，通过 `FRAMES[i % len(FRAMES)]` 循环取用。",
+   "usage": {
+    "input": 98621,
+    "hit": 98432,
+    "miss": 189,
+    "output": 839
+   },
+   "account": {
+    "input": 98621,
+    "hit": 98432,
+    "miss": 189,
+    "output": 839,
+    "cost": 0.000827
+   },
+   "finish": "stop",
+   "file_ok": true,
+   "key_ok": true,
+   "hit": true,
+   "seconds": 3.37
+  },
+  {
+   "id": "q8",
+   "q": "裁剪旧的工具结果时，哪些结果不会被裁？",
+   "target": "ch12/context.py",
+   "answer": "在 `ch12/context.py` 的 `crop()` 里，只有**同时满足**这些条件的工具结果才会被裁：\n\n```python\nshrinkable = (i < limit and m[\"role\"] == \"tool\" and len(content) > min_chars\n              and not content.startswith(\"error\"))\n```\n\n关键行在 **ch12/context.py:81-82**。\n\n所以不会被裁的是：\n\n- **最近的消息**：`i >= limit`，默认 `keep_recent=10`，即最后 10 条消息里的工具结果不动；见 `limit = max(0, len(messages) - keep_recent)`，**ch12/context.py:76**。\n- **不是工具结果的消息**：`m[\"role\"] != \"tool\"`，比如 user / assistant / system 消息。\n- **太短的工具结果**：`len(content) <= min_chars`，默认 `min_chars=400` 字符。\n- **错误结果**：内容以 `\"error\"` 开头的工具结果，`not content.startswith(\"error\")` 不成立。\n\n一句话：**只裁“旧的、较长的、非 error 的工具结果”；最近 10 条、短结果、error 结果和非 tool 消息都不裁。**",
+   "usage": {
+    "input": 98618,
+    "hit": 98432,
+    "miss": 186,
+    "output": 2134
+   },
+   "account": {
+    "input": 98618,
+    "hit": 98432,
+    "miss": 186,
+    "output": 2134,
+    "cost": 0.001604
+   },
+   "finish": "stop",
+   "file_ok": true,
+   "key_ok": true,
+   "hit": true,
+   "seconds": 7.68
+  }
+ ]
+}

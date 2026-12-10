@@ -1,0 +1,16 @@
+语料：86 个文件，378 个块；索引 0.28s；repo map 11580 字符，建 0.15s
+
+办法         命中    文件对     关键字    轮数      输入     输出      花费$      秒
+rag      6/8    6/8    7/8    1.0    1680    219   0.0002    1.9
+search   8/8    8/8    8/8    4.1   10162    794   0.0010    6.8
+map      8/8    8/8    8/8    2.8   19163    573   0.0009    5.1
+
+逐题：
+  q1  ch06/stream.py  rag=✓  search=✓  map=✓
+  q2  ch07/adapters.py  rag=✗  search=✓  map=✓
+  q3  ch12/context.py  rag=✓  search=✓  map=✓
+  q4  ch09/tui.py  rag=✗  search=✓  map=✓
+  q5  ch05/agent.py  rag=✓  search=✓  map=✓
+  q6  ch04/agent.py  rag=✓  search=✓  map=✓
+  q7  ch08/spin.py  rag=✓  search=✓  map=✓
+  q8  ch12/context.py  rag=✓  search=✓  map=✓

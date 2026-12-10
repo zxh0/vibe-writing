@@ -1,0 +1,197 @@
+{
+ "chars": 321838,
+ "records": [
+  {
+   "id": "q1",
+   "q": "`--cancel-after` 让客户端收到第几个chunk后断开，打印的提示是什么？",
+   "target": "ch06/stream.py",
+   "answer": "在 `ch06/stream.py` 的 `run()` 里，`--cancel-after` 走的是这一段（第 95–97 行）：\n\n```python\nif cancel_after and chunks >= cancel_after:\n    print(f\"\\n[client] 收到第{chunks}个chunk后主动断开\")\n    break\n```\n\n关键行即第 96 行：\n\n```python\nprint(f\"\\n[client] 收到第{chunks}个chunk后主动断开\")\n```\n\n所以打印的提示是 **`[client] 收到第N个chunk后主动断开`**（前面带一个换行），N 就是 `--cancel-after` 给的那个数；随后 `break` 出流循环，剩下的流不再读。\n\n两点补充：\n\n1. 断流后 `usage` 拿不到，于是 `report()` 里会打印 `\"[usage] 这个流里没有usage\"`（第 137 行左右）。\n2. 别和 `ch06/agent.py` 的 `--cut` 混了，那个是另一个提示：\n\n```python\nprint(f\"\\n[cut] 收到{chunks}个chunk后断开，\"\n      f\"已收到的正文有{len(''.join(text))}个字\")\n```",
+   "usage": {
+    "input": 98628,
+    "hit": 0,
+    "miss": 98628,
+    "output": 1551
+   },
+   "account": {
+    "input": 98628,
+    "hit": 0,
+    "miss": 98628,
+    "output": 1551,
+    "cost": 0.015725
+   },
+   "finish": "stop",
+   "file_ok": true,
+   "key_ok": true,
+   "hit": true,
+   "seconds": 4.85
+  },
+  {
+   "id": "q2",
+   "q": "`MessagesProvider` 的哪个方法把多个 tool_result 合并成一条用户消息？",
+   "target": "ch07/adapters.py",
+   "answer": "",
+   "usage": {
+    "input": 98626,
+    "hit": 98432,
+    "miss": 194,
+    "output": 3000
+   },
+   "account": {
+    "input": 98626,
+    "hit": 98432,
+    "miss": 194,
+    "output": 3000,
+    "cost": 0.002124
+   },
+   "finish": "length",
+   "file_ok": false,
+   "key_ok": false,
+   "hit": false,
+   "seconds": 6.96
+  },
+  {
+   "id": "q3",
+   "q": "压缩对话时，`cut_point()` 如果落在 tool 消息上，往哪个方向退？",
+   "target": "ch12/context.py",
+   "answer": "在 `ch12/context.py` 的 `cut_point()` 里，如果切点落在 `tool` 消息上，会**往前退（索引减小）**，一直退到不是 `tool` 消息的位置，也就是退到对应的 `assistant` 消息之前的那条可切分消息。\n\n关键代码在第 22–23 行：\n\n```python\nwhile i > 2 and messages[i][\"role\"] == \"tool\":\n    i -= 1\n```\n\n也就是说，方向是 `i -= 1`，向消息列表开头方向回退。",
+   "usage": {
+    "input": 98628,
+    "hit": 98432,
+    "miss": 196,
+    "output": 740
+   },
+   "account": {
+    "input": 98628,
+    "hit": 98432,
+    "miss": 196,
+    "output": 740,
+    "cost": 0.000769
+   },
+   "finish": "stop",
+   "file_ok": true,
+   "key_ok": true,
+   "hit": true,
+   "seconds": 3.11
+  },
+  {
+   "id": "q4",
+   "q": "`App.emit()` 里怎么决定哪几行要重写？",
+   "target": "ch09/tui.py",
+   "answer": "",
+   "usage": {
+    "input": 98623,
+    "hit": 98432,
+    "miss": 191,
+    "output": 3000
+   },
+   "account": {
+    "input": 98623,
+    "hit": 98432,
+    "miss": 191,
+    "output": 3000,
+    "cost": 0.002124
+   },
+   "finish": "length",
+   "file_ok": false,
+   "key_ok": false,
+   "hit": false,
+   "seconds": 130.14
+  },
+  {
+   "id": "q5",
+   "q": "`inside()` 用哪两个 Path 方法判断路径越界？",
+   "target": "ch05/agent.py",
+   "answer": "",
+   "usage": {
+    "input": 98622,
+    "hit": 98432,
+    "miss": 190,
+    "output": 3000
+   },
+   "account": {
+    "input": 98622,
+    "hit": 98432,
+    "miss": 190,
+    "output": 3000,
+    "cost": 0.002124
+   },
+   "finish": "length",
+   "file_ok": false,
+   "key_ok": false,
+   "hit": false,
+   "seconds": 8.3
+  },
+  {
+   "id": "q6",
+   "q": "读文件工具单行最多给多少字符？",
+   "target": "ch04/agent.py",
+   "answer": "单行最多 **2000 字符**。\n\n关键行在 `ch04/agent.py` 第 30 行：\n\n```python\nMAX_LINE_CHARS = 2000        # 单行最多给多少字符\n```\n\n`read_file` 里用 `clip(line, MAX_LINE_CHARS)` 截断超长行。`ch05/agent.py` 第 33 行也有同样设置：\n\n```python\nMAX_LINE_CHARS = 2000\n```",
+   "usage": {
+    "input": 98617,
+    "hit": 98432,
+    "miss": 185,
+    "output": 1445
+   },
+   "account": {
+    "input": 98617,
+    "hit": 98432,
+    "miss": 185,
+    "output": 1445,
+    "cost": 0.00119
+   },
+   "finish": "stop",
+   "file_ok": true,
+   "key_ok": true,
+   "hit": true,
+   "seconds": 6.34
+  },
+  {
+   "id": "q7",
+   "q": "等待动画每多少秒换一帧，四个帧分别是什么？",
+   "target": "ch08/spin.py",
+   "answer": "在 `ch08/spin.py`：\n\n- 每帧间隔 **0.12 秒**：`TICK = 0.12`（第 13 行），在 `time.sleep(TICK)` 中等待（第 23 行）。\n- 四个动画帧来自 `FRAMES = \"|/-\\\\\"`（第 11 行），依次是：**`|`、`/`、`-`、`\\`**。\n- 取帧逻辑：`frame = FRAMES[i % len(FRAMES)]`（第 19 行）。",
+   "usage": {
+    "input": 98621,
+    "hit": 98432,
+    "miss": 189,
+    "output": 522
+   },
+   "account": {
+    "input": 98621,
+    "hit": 98432,
+    "miss": 189,
+    "output": 522,
+    "cost": 0.000637
+   },
+   "finish": "stop",
+   "file_ok": true,
+   "key_ok": true,
+   "hit": true,
+   "seconds": 3.99
+  },
+  {
+   "id": "q8",
+   "q": "裁剪旧的工具结果时，哪些结果不会被裁？",
+   "target": "ch12/context.py",
+   "answer": "在 `ch12/context.py` 的 `crop()` 里，默认参数是 `keep_recent=10, min_chars=400`（第 69 行）。\n\n不会被裁的是：\n\n1. 非 `tool` 消息；\n2. 最近 `keep_recent` 条消息（默认最近 10 条，`i < limit` 才裁）；\n3. 内容长度不超过 `min_chars`（默认 400 字符）的工具结果；\n4. 以 `\"error\"` 开头的工具结果。\n\n关键判断在第 81–82 行：\n\n```python\nshrinkable = (i < limit and m[\"role\"] == \"tool\" and len(content) > min_chars\n              and not content.startswith(\"error\"))\n```\n\n文件：`ch12/context.py`。",
+   "usage": {
+    "input": 98618,
+    "hit": 98432,
+    "miss": 186,
+    "output": 1961
+   },
+   "account": {
+    "input": 98618,
+    "hit": 98432,
+    "miss": 186,
+    "output": 1961,
+    "cost": 0.0015
+   },
+   "finish": "stop",
+   "file_ok": true,
+   "key_ok": true,
+   "hit": true,
+   "seconds": 7.27
+  }
+ ]
+}

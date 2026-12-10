@@ -1,0 +1,173 @@
+<mxfile host="Electron">
+    <diagram id="ch13-rag" name="rag">
+        <mxGraphModel dx="800" dy="600" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="860" pageHeight="330" math="0" shadow="0">
+            <root>
+                <mxCell id="0"/>
+                <mxCell id="1" parent="0"/>
+                <mxCell id="title" value="RAG：先在库里找，再把找到的一小撮交给模型" style="text;html=1;fontSize=12;fontColor=#333333;align=left;fontStyle=1;" parent="1" vertex="1">
+                    <mxGeometry x="30" y="14" width="520" height="20" as="geometry"/>
+                </mxCell>
+                <mxCell id="lane1" value="离线，建一次" style="text;html=1;fontSize=10;fontColor=#666666;align=left;" parent="1" vertex="1">
+                    <mxGeometry x="30" y="52" width="90" height="18" as="geometry"/>
+                </mxCell>
+                <mxCell id="f1" value="仓库里&lt;br&gt;的代码" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#F0F0F0;fontSize=10;align=center;" parent="1" vertex="1">
+                    <mxGeometry x="120" y="40" width="90" height="48" as="geometry"/>
+                </mxCell>
+                <mxCell id="f2" value="切成块&lt;br&gt;（按定义）" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#DCE9D8;fontSize=10;align=center;fontColor=#4a6b45;" parent="1" vertex="1">
+                    <mxGeometry x="250" y="40" width="90" height="48" as="geometry"/>
+                </mxCell>
+                <mxCell id="f3" value="每块算一个&lt;br&gt;向量" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#DCE9D8;fontSize=10;align=center;fontColor=#4a6b45;" parent="1" vertex="1">
+                    <mxGeometry x="380" y="40" width="90" height="48" as="geometry"/>
+                </mxCell>
+                <mxCell id="f4" value="向量库" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#DCE9D8;fontSize=10;align=center;fontColor=#4a6b45;" parent="1" vertex="1">
+                    <mxGeometry x="510" y="40" width="90" height="48" as="geometry"/>
+                </mxCell>
+                <mxCell id="e1" value="" style="endArrow=block;html=1;rounded=0;strokeColor=#888888;" parent="1" edge="1" source="f1" target="f2">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="e2" value="" style="endArrow=block;html=1;rounded=0;strokeColor=#888888;" parent="1" edge="1" source="f2" target="f3">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="e3" value="" style="endArrow=block;html=1;rounded=0;strokeColor=#888888;" parent="1" edge="1" source="f3" target="f4">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="lane2" value="每次提问" style="text;html=1;fontSize=10;fontColor=#666666;align=left;" parent="1" vertex="1">
+                    <mxGeometry x="30" y="160" width="90" height="18" as="geometry"/>
+                </mxCell>
+                <mxCell id="q" value="用户&lt;br&gt;问题" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#F0F0F0;fontSize=10;align=center;" parent="1" vertex="1">
+                    <mxGeometry x="120" y="148" width="90" height="48" as="geometry"/>
+                </mxCell>
+                <mxCell id="ret" value="相似度排序&lt;br&gt;取前k块" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FBE3CB;fontSize=10;align=center;fontColor=#8a5a2b;" parent="1" vertex="1">
+                    <mxGeometry x="250" y="148" width="90" height="48" as="geometry"/>
+                </mxCell>
+                <mxCell id="llm" value="模型&lt;br&gt;一次答完" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#DCE3EE;fontSize=10;align=center;fontColor=#3f5673;" parent="1" vertex="1">
+                    <mxGeometry x="380" y="148" width="90" height="48" as="geometry"/>
+                </mxCell>
+                <mxCell id="ans" value="答案" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#F0F0F0;fontSize=10;align=center;" parent="1" vertex="1">
+                    <mxGeometry x="510" y="148" width="90" height="48" as="geometry"/>
+                </mxCell>
+                <mxCell id="e4" value="" style="endArrow=block;html=1;rounded=0;strokeColor=#888888;" parent="1" edge="1" source="q" target="ret">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="e5" value="" style="endArrow=block;html=1;rounded=0;strokeColor=#888888;" parent="1" edge="1" source="ret" target="llm">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="e6" value="" style="endArrow=block;html=1;rounded=0;strokeColor=#888888;" parent="1" edge="1" source="llm" target="ans">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="e7" value="来查" style="endArrow=block;html=1;rounded=0;dashed=1;strokeColor=#B08A5A;fontSize=9;fontColor=#8a5a2b;" parent="1" edge="1" source="f4" target="ret">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="note" value="模型只看到这k块，别处有什么它不知道；取错了也没有第二次机会。" style="text;html=1;fontSize=10;fontColor=#666666;align=left;" parent="1" vertex="1">
+                    <mxGeometry x="120" y="228" width="480" height="18" as="geometry"/>
+                </mxCell>
+            </root>
+        </mxGraphModel>
+    </diagram>
+    <diagram id="ch13-search" name="search">
+        <mxGraphModel dx="800" dy="600" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="860" pageHeight="330" math="0" shadow="0">
+            <root>
+                <mxCell id="0"/>
+                <mxCell id="1" parent="0"/>
+                <mxCell id="title" value="agentic search：模型自己一轮一轮找" style="text;html=1;fontSize=12;fontColor=#333333;align=left;fontStyle=1;" parent="1" vertex="1">
+                    <mxGeometry x="30" y="14" width="420" height="20" as="geometry"/>
+                </mxCell>
+                <mxCell id="q" value="用户&lt;br&gt;问题" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#F0F0F0;fontSize=10;align=center;" parent="1" vertex="1">
+                    <mxGeometry x="50" y="100" width="90" height="50" as="geometry"/>
+                </mxCell>
+                <mxCell id="llm" value="模型" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#DCE3EE;fontSize=10;align=center;fontColor=#3f5673;" parent="1" vertex="1">
+                    <mxGeometry x="180" y="100" width="100" height="50" as="geometry"/>
+                </mxCell>
+                <mxCell id="ans" value="答案" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#F0F0F0;fontSize=10;align=center;" parent="1" vertex="1">
+                    <mxGeometry x="180" y="230" width="100" height="46" as="geometry"/>
+                </mxCell>
+                <mxCell id="tools" value="" style="rounded=0;whiteSpace=wrap;html=1;fillColor=none;dashed=1;strokeColor=#B0B0B0;" parent="1" vertex="1">
+                    <mxGeometry x="340" y="55" width="210" height="180" as="geometry"/>
+                </mxCell>
+                <mxCell id="tools-label" value="工具" style="text;html=1;fontSize=10;fontColor=#666666;align=left;" parent="1" vertex="1">
+                    <mxGeometry x="340" y="33" width="60" height="18" as="geometry"/>
+                </mxCell>
+                <mxCell id="grep" value="grep 正则&lt;br&gt;给命中行" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FBE3CB;fontSize=10;align=center;fontColor=#8a5a2b;" parent="1" vertex="1">
+                    <mxGeometry x="355" y="70" width="180" height="40" as="geometry"/>
+                </mxCell>
+                <mxCell id="glob" value="glob 路径&lt;br&gt;给文件列表" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FBE3CB;fontSize=10;align=center;fontColor=#8a5a2b;" parent="1" vertex="1">
+                    <mxGeometry x="355" y="120" width="180" height="40" as="geometry"/>
+                </mxCell>
+                <mxCell id="read" value="read_file&lt;br&gt;给带行号的片段" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FBE3CB;fontSize=10;align=center;fontColor=#8a5a2b;" parent="1" vertex="1">
+                    <mxGeometry x="355" y="170" width="180" height="40" as="geometry"/>
+                </mxCell>
+                <mxCell id="e1" value="" style="endArrow=block;html=1;rounded=0;strokeColor=#888888;" parent="1" edge="1" source="q" target="llm">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="e2" value="调用" style="endArrow=block;startArrow=block;html=1;rounded=0;strokeColor=#888888;fontSize=9;" parent="1" edge="1" source="llm" target="tools">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="e3" value="" style="endArrow=block;html=1;rounded=0;strokeColor=#888888;" parent="1" edge="1" source="llm" target="ans">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="note" value="没有索引：每次查的都是磁盘上的现在。结果回到模型，可以改下一次查询；代价是每轮都要付一次请求。" style="text;html=1;fontSize=10;fontColor=#666666;align=left;" parent="1" vertex="1">
+                    <mxGeometry x="50" y="295" width="620" height="18" as="geometry"/>
+                </mxCell>
+            </root>
+        </mxGraphModel>
+    </diagram>
+    <diagram id="ch13-map" name="map">
+        <mxGraphModel dx="800" dy="600" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="860" pageHeight="440" math="0" shadow="0">
+            <root>
+                <mxCell id="0"/>
+                <mxCell id="1" parent="0"/>
+                <mxCell id="title" value="repo map：先给一张全仓库的名字表" style="text;html=1;fontSize=12;fontColor=#333333;align=left;fontStyle=1;" parent="1" vertex="1">
+                    <mxGeometry x="30" y="14" width="420" height="20" as="geometry"/>
+                </mxCell>
+                <mxCell id="src" value="源码" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#F0F0F0;fontSize=10;align=center;" parent="1" vertex="1">
+                    <mxGeometry x="40" y="60" width="80" height="46" as="geometry"/>
+                </mxCell>
+                <mxCell id="ast" value="ast 扫一遍&lt;br&gt;抽顶层名字" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#DCE9D8;fontSize=10;align=center;fontColor=#4a6b45;" parent="1" vertex="1">
+                    <mxGeometry x="160" y="60" width="100" height="46" as="geometry"/>
+                </mxCell>
+                <mxCell id="map" value="repo map&lt;br&gt;一个文件一行" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#DCE9D8;fontSize=10;align=center;fontColor=#4a6b45;" parent="1" vertex="1">
+                    <mxGeometry x="300" y="60" width="100" height="46" as="geometry"/>
+                </mxCell>
+                <mxCell id="sys" value="放进系统&lt;br&gt;提示词" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FBE3CB;fontSize=10;align=center;fontColor=#8a5a2b;" parent="1" vertex="1">
+                    <mxGeometry x="440" y="60" width="90" height="46" as="geometry"/>
+                </mxCell>
+                <mxCell id="llm" value="模型" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#DCE3EE;fontSize=10;align=center;fontColor=#3f5673;" parent="1" vertex="1">
+                    <mxGeometry x="570" y="60" width="80" height="46" as="geometry"/>
+                </mxCell>
+                <mxCell id="ans" value="答案" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#F0F0F0;fontSize=10;align=center;" parent="1" vertex="1">
+                    <mxGeometry x="700" y="60" width="80" height="46" as="geometry"/>
+                </mxCell>
+                <mxCell id="e1" value="" style="endArrow=block;html=1;rounded=0;strokeColor=#888888;" parent="1" edge="1" source="src" target="ast">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="e2" value="" style="endArrow=block;html=1;rounded=0;strokeColor=#888888;" parent="1" edge="1" source="ast" target="map">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="e3" value="" style="endArrow=block;html=1;rounded=0;strokeColor=#888888;" parent="1" edge="1" source="map" target="sys">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="e4" value="" style="endArrow=block;html=1;rounded=0;strokeColor=#888888;" parent="1" edge="1" source="sys" target="llm">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="e5" value="" style="endArrow=block;html=1;rounded=0;strokeColor=#888888;" parent="1" edge="1" source="llm" target="ans">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="read" value="read_file&lt;br&gt;读选中的文件" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FBE3CB;fontSize=10;align=center;fontColor=#8a5a2b;" parent="1" vertex="1">
+                    <mxGeometry x="560" y="160" width="100" height="46" as="geometry"/>
+                </mxCell>
+                <mxCell id="e6" value="" style="endArrow=block;html=1;rounded=0;strokeColor=#888888;" parent="1" edge="1" source="llm" target="read">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="e7" value="地图只指路，正文还要读" style="endArrow=block;html=1;rounded=1;strokeColor=#8a5a2b;fontSize=9;fontColor=#8a5a2b;curved=1;" parent="1" edge="1" source="read" target="llm">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="sample" value="ch04/agent.py (0) — 第四章：把单个bash换成一整套编程工具。&lt;br&gt;  MAX_READ_LINES=2000, MAX_LINE_CHARS=2000, clip(text, limit), read_file(path, offset, limit)&lt;br&gt;ch09/tui.py (2) — 第九章：自己算帧、自己写字节的一个小 TUI。&lt;br&gt;  class App(__init__, render, input_col, emit), read_key(fd), wrap(text, width)&lt;br&gt;ch12/context.py (2) — 第十二章：上下文的两种整理办法，裁剪与压缩。&lt;br&gt;  cut_point(messages, keep_recent), compact(messages, summarize, keep_recent)" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FAFAFA;fontSize=9;align=left;fontFamily=Courier New;fontColor=#444444;spacingLeft=8;verticalAlign=middle;" parent="1" vertex="1">
+                    <mxGeometry x="40" y="240" width="740" height="130" as="geometry"/>
+                </mxCell>
+                <mxCell id="note" value="整张图每次请求都在，只花一次读的开销；项目再大就该按引用次数排序，只带最相关的一段。" style="text;html=1;fontSize=10;fontColor=#666666;align=left;" parent="1" vertex="1">
+                    <mxGeometry x="40" y="392" width="620" height="18" as="geometry"/>
+                </mxCell>
+            </root>
+        </mxGraphModel>
+    </diagram>
+</mxfile>

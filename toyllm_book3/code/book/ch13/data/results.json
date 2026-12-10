@@ -1,0 +1,2353 @@
+{
+ "index_seconds": 0.32,
+ "map_chars": 11580,
+ "map_seconds": 0.18,
+ "records": [
+  {
+   "run": 1,
+   "id": "q1",
+   "mode": "rag1",
+   "q": "`--cancel-after` 让客户端收到第几个chunk后断开，打印的提示是什么？",
+   "target": "ch06/stream.py",
+   "usage": {
+    "input": 679,
+    "hit": 512,
+    "miss": 167,
+    "output": 170
+   },
+   "rounds": 1,
+   "search_ms": 1.4,
+   "finish": "stop",
+   "answer": "文件：`ch06/stream.py`\n\n关键行：\n\n```python\nprint(f\"\\n[client] 收到第{chunks}个chunk后主动断开\")\n```\n\n即打印 `[client] 收到第{N}个chunk后主动断开`（前面带一个换行），其中 N 是已收到的 chunk 数（`chunks`），对应 `if cancel_after and chunks >= cancel_after:` 触发时。",
+   "seconds": 1.84,
+   "account": {
+    "input": 679,
+    "hit": 512,
+    "miss": 167,
+    "output": 170,
+    "cost": 0.000129
+   },
+   "retrieved": [
+    "ch06/stream.py"
+   ],
+   "excerpt_chars": 2232,
+   "scores": [
+    0.137
+   ],
+   "process": {
+    "counts": {},
+    "files": 0
+   },
+   "file_ok": true,
+   "key_ok": true,
+   "hit": true,
+   "recall": true
+  },
+  {
+   "run": 1,
+   "id": "q1",
+   "mode": "rag3",
+   "q": "`--cancel-after` 让客户端收到第几个chunk后断开，打印的提示是什么？",
+   "target": "ch06/stream.py",
+   "usage": {
+    "input": 1808,
+    "hit": 1536,
+    "miss": 272,
+    "output": 214
+   },
+   "rounds": 1,
+   "search_ms": 2.7,
+   "finish": "stop",
+   "answer": "文件：`ch06/stream.py`\n\n关键行：\n\n```python\nprint(f\"\\n[client] 收到第{chunks}个chunk后主动断开\")\n```\n\n触发条件是：\n\n```python\nif cancel_after and chunks >= cancel_after:\n```\n\n也就是收到第 `cancel_after` 个 chunk 后主动断开。",
+   "seconds": 1.8,
+   "account": {
+    "input": 1808,
+    "hit": 1536,
+    "miss": 272,
+    "output": 214,
+    "cost": 0.000174
+   },
+   "retrieved": [
+    "ch06/stream.py",
+    "ch06/agent.py",
+    "ch06/stream.py"
+   ],
+   "excerpt_chars": 6088,
+   "scores": [
+    0.137,
+    0.107,
+    0.1
+   ],
+   "process": {
+    "counts": {},
+    "files": 0
+   },
+   "file_ok": true,
+   "key_ok": true,
+   "hit": true,
+   "recall": true
+  },
+  {
+   "run": 1,
+   "id": "q1",
+   "mode": "rag",
+   "q": "`--cancel-after` 让客户端收到第几个chunk后断开，打印的提示是什么？",
+   "target": "ch06/stream.py",
+   "usage": {
+    "input": 2751,
+    "hit": 2560,
+    "miss": 191,
+    "output": 232
+   },
+   "rounds": 1,
+   "search_ms": 1.5,
+   "finish": "stop",
+   "answer": "文件：`ch06/stream.py:52`（`run` 函数内）\n\n关键行：\n\n```python\nif cancel_after and chunks >= cancel_after:\n    print(f\"\\n[client] 收到第{chunks}个chunk后主动断开\")\n```\n\n即收到第 `cancel_after` 个 chunk（`chunks >= cancel_after`）后主动断开，打印的提示为：`[client] 收到第{chunks}个chunk后主动断开`。",
+   "seconds": 1.69,
+   "account": {
+    "input": 2751,
+    "hit": 2560,
+    "miss": 191,
+    "output": 232,
+    "cost": 0.000176
+   },
+   "retrieved": [
+    "ch06/stream.py",
+    "ch06/agent.py",
+    "ch06/stream.py",
+    "ch07/gateway.py",
+    "ch07/retry.py"
+   ],
+   "excerpt_chars": 9356,
+   "scores": [
+    0.137,
+    0.107,
+    0.1,
+    0.088,
+    0.081
+   ],
+   "process": {
+    "counts": {},
+    "files": 0
+   },
+   "file_ok": true,
+   "key_ok": true,
+   "hit": true,
+   "recall": true
+  },
+  {
+   "run": 1,
+   "id": "q1",
+   "mode": "rag10",
+   "q": "`--cancel-after` 让客户端收到第几个chunk后断开，打印的提示是什么？",
+   "target": "ch06/stream.py",
+   "usage": {
+    "input": 4036,
+    "hit": 2688,
+    "miss": 1348,
+    "output": 203
+   },
+   "rounds": 1,
+   "search_ms": 1.6,
+   "finish": "stop",
+   "answer": "**文件**：`ch06/stream.py`\n\n**关键行**（在 `run()` 中）：\n\n```python\nprint(f\"\\n[client] 收到第{chunks}个chunk后主动断开\")\n```\n\n即打印 `[client] 收到第N个chunk后主动断开`（N 为 `--cancel-after` 指定的 chunk 数）。\n\n（注：`ch06/agent.py` 里另有一处类似断流，提示是 `[cut] 收到{chunks}个chunk后断开，已收到的正文有…个字`，但那是 `stream_turn(cut_after=...)`，不是 `--cancel-after`。）",
+   "seconds": 1.82,
+   "account": {
+    "input": 4036,
+    "hit": 2688,
+    "miss": 1348,
+    "output": 203,
+    "cost": 0.000332
+   },
+   "retrieved": [
+    "ch06/stream.py",
+    "ch06/agent.py",
+    "ch06/stream.py",
+    "ch07/gateway.py",
+    "ch07/retry.py",
+    "ch07/events.py",
+    "ch07/retry.py",
+    "ch06/measure.py",
+    "ch03/tool_tokens.py",
+    "ch08/keys.py"
+   ],
+   "excerpt_chars": 12767,
+   "scores": [
+    0.137,
+    0.107,
+    0.1,
+    0.088,
+    0.081,
+    0.069,
+    0.06,
+    0.059,
+    0.057,
+    0.053
+   ],
+   "process": {
+    "counts": {},
+    "files": 0
+   },
+   "file_ok": true,
+   "key_ok": true,
+   "hit": true,
+   "recall": true
+  },
+  {
+   "run": 1,
+   "id": "q1",
+   "mode": "search",
+   "q": "`--cancel-after` 让客户端收到第几个chunk后断开，打印的提示是什么？",
+   "target": "ch06/stream.py",
+   "usage": {
+    "input": 4776,
+    "hit": 2432,
+    "miss": 2344,
+    "output": 383
+   },
+   "rounds": 3,
+   "tools": [
+    {
+     "name": "grep",
+     "args": "{\"pattern\": \"cancel.after\"}",
+     "result": "./ch06/stream.py:52:def run(messages, tools=None, max_tokens=MAX_TOKENS, raw=0, cancel_after=0):"
+    },
+    {
+     "name": "glob",
+     "args": "{\"pattern\": \"**/*.py\"}",
+     "result": "ch12/plots.py"
+    },
+    {
+     "name": "read_file",
+     "args": "{\"path\": \"ch06/stream.py\", \"offset\": 40, \"limit\": 120}",
+     "result": "40\t        \"stream_options\": {\"include_usage\": True},"
+    }
+   ],
+   "finish": "stop",
+   "answer": "`--cancel-after N` 的断开逻辑在 `run()` 里：每解析完一个 SSE chunk 就把 `chunks` 加一，达到 N 时打印提示并 `break`，跳出读取循环（HTTP 连接随 `with` 块关闭，等效于客户端主动挂断）。\n\n打印的提示是：\n\n```\n[client] 收到第{chunks}个chunk后主动断开\n```\n\n即形如 `[client] 收到第3个chunk后主动断开`（前面还有个换行 `\\n`，因为它接在流式正文后面）。之后 `report()` 仍会照常输出 `[stats]` 行，所以你能看到 `finish=None`、`usage` 缺失等“半截流”的现象。\n\n位置：ch06/stream.py 第 96 行，关键代码 `print(f\"\\n[client] 收到第{chunks}个chunk后主动断开\")`（判断条件在第 95 行 `if cancel_after and chunks >= cancel_after:`）。",
+   "seconds": 4.7,
+   "account": {
+    "input": 4776,
+    "hit": 2432,
+    "miss": 2344,
+    "output": 383,
+    "cost": 0.000589
+   },
+   "process": {
+    "counts": {
+     "grep": 1,
+     "glob": 1,
+     "read_file": 1
+    },
+    "files": 1
+   },
+   "file_ok": true,
+   "key_ok": true,
+   "hit": true
+  },
+  {
+   "run": 1,
+   "id": "q1",
+   "mode": "map",
+   "q": "`--cancel-after` 让客户端收到第几个chunk后断开，打印的提示是什么？",
+   "target": "ch06/stream.py",
+   "usage": {
+    "input": 14113,
+    "hit": 9728,
+    "miss": 4385,
+    "output": 442
+   },
+   "rounds": 2,
+   "tools": [
+    {
+     "name": "read_file",
+     "args": "{\"path\": \"ch06/stream.py\"}",
+     "result": "1\t\"\"\"第六章：直接读SSE事件流，看清一个回复是怎么一点点长出来的。"
+    },
+    {
+     "name": "read_file",
+     "args": "{\"path\": \"ch06/agent.py\"}",
+     "result": "1\t\"\"\"第六章：把第二章的聊天程序改成流式，边收边显示。"
+    }
+   ],
+   "finish": "stop",
+   "answer": "`--cancel-after` 在 `ch06/stream.py` 里：命令行解析在 137–140 行，真正断流发生在读流的循环末尾。\n\n触发时打印的是（`ch06/stream.py` 第 96 行）：\n\n```python\n                print(f\"\\n[client] 收到第{chunks}个chunk后主动断开\")\n```\n\n也就是先换行，再打印 `[client] 收到第N个chunk后主动断开`（N 是当前已经收到的 chunk 计数），然后 `break` 出循环，把已收到的正文、usage、finish 一起交回 `report()`；因为提前断开，通常 `usage` 会是空的、`finish` 也拿不到。\n\n顺带一句：同章 `ch06/agent.py` 里对应的是 `--cut`，提示文字不同（第 109–110 行）：`[cut] 收到{chunks}个chunk后断开，已收到的正文有{N}个字`。",
+   "seconds": 2.66,
+   "account": {
+    "input": 14113,
+    "hit": 9728,
+    "miss": 4385,
+    "output": 442,
+    "cost": 0.000952
+   },
+   "map_chars": 11580,
+   "process": {
+    "counts": {
+     "read_file": 2
+    },
+    "files": 2
+   },
+   "file_ok": true,
+   "key_ok": true,
+   "hit": true
+  },
+  {
+   "run": 1,
+   "id": "q2",
+   "mode": "rag1",
+   "q": "`MessagesProvider` 的哪个方法把多个 tool_result 合并成一条用户消息？",
+   "target": "ch07/adapters.py",
+   "usage": {
+    "input": 521,
+    "hit": 256,
+    "miss": 265,
+    "output": 186
+   },
+   "rounds": 1,
+   "search_ms": 2.5,
+   "finish": "stop",
+   "answer": "NOT FOUND\n\n（`MessagesProvider` 未出现在摘录中。摘录只显示 `ch07/gateway.py:28` 的模块级函数 `def to_messages(body):`，其内部通过嵌套函数 `push_user` 完成合并——关键行为所在的行是 `out[-1][\"content\"].extend(blocks)      # 连续的工具结果并进上一条`；但这并非 `MessagesProvider` 的方法。）",
+   "seconds": 1.27,
+   "account": {
+    "input": 521,
+    "hit": 256,
+    "miss": 265,
+    "output": 186,
+    "cost": 0.000152
+   },
+   "retrieved": [
+    "ch07/gateway.py"
+   ],
+   "excerpt_chars": 1592,
+   "scores": [
+    0.163
+   ],
+   "process": {
+    "counts": {},
+    "files": 0
+   },
+   "file_ok": false,
+   "key_ok": false,
+   "hit": false,
+   "recall": false
+  },
+  {
+   "run": 1,
+   "id": "q2",
+   "mode": "rag3",
+   "q": "`MessagesProvider` 的哪个方法把多个 tool_result 合并成一条用户消息？",
+   "target": "ch07/adapters.py",
+   "usage": {
+    "input": 1668,
+    "hit": 1408,
+    "miss": 260,
+    "output": 449
+   },
+   "rounds": 1,
+   "search_ms": 2.2,
+   "finish": "stop",
+   "answer": "**NOT FOUND** —— 摘录中没有出现 `MessagesProvider` 这个类，因此无法给出它的方法名。\n\n不过，把多个工具结果合并成一条 user 消息的逻辑确实出现在摘录里，位于 `ch07/gateway.py` 的 `to_messages()` 中，关键行见下面这一条：\n\n```python\nout[-1][\"content\"].extend(blocks)      # 连续的工具结果并进上一条\n```\n\n它位于 `to_messages` 内部嵌套的 `push_user` 函数里（该函数由 `role == \"tool\"` 这一分支调用）。",
+   "seconds": 2.38,
+   "account": {
+    "input": 1668,
+    "hit": 1408,
+    "miss": 260,
+    "output": 449,
+    "cost": 0.000313
+   },
+   "retrieved": [
+    "ch07/gateway.py",
+    "ch10/plots.py",
+    "ch07/wire.py"
+   ],
+   "excerpt_chars": 4816,
+   "scores": [
+    0.163,
+    0.147,
+    0.109
+   ],
+   "process": {
+    "counts": {},
+    "files": 0
+   },
+   "file_ok": false,
+   "key_ok": false,
+   "hit": false,
+   "recall": false
+  },
+  {
+   "run": 1,
+   "id": "q2",
+   "mode": "rag",
+   "q": "`MessagesProvider` 的哪个方法把多个 tool_result 合并成一条用户消息？",
+   "target": "ch07/adapters.py",
+   "usage": {
+    "input": 2764,
+    "hit": 2560,
+    "miss": 204,
+    "output": 540
+   },
+   "rounds": 1,
+   "search_ms": 1.9,
+   "finish": "stop",
+   "answer": "**NOT FOUND** — 摘录里没有 `MessagesProvider` 的任何合并方法。唯一做这件事的是 `ch07/gateway.py` 里的模块级函数 `to_messages`，关键行：\n\n```python\nout[-1][\"content\"].extend(blocks)      # 连续的工具结果并进上一条\n```\n\n（位于 `push_user` 内；`MessagesProvider` 在摘录中只出现了类名引用，未展示其方法定义。）",
+   "seconds": 2.74,
+   "account": {
+    "input": 2764,
+    "hit": 2560,
+    "miss": 204,
+    "output": 540,
+    "cost": 0.000362
+   },
+   "retrieved": [
+    "ch07/gateway.py",
+    "ch10/plots.py",
+    "ch07/wire.py",
+    "ch10/count.py",
+    "ch07/adapters.py"
+   ],
+   "excerpt_chars": 8356,
+   "scores": [
+    0.163,
+    0.147,
+    0.109,
+    0.106,
+    0.086
+   ],
+   "process": {
+    "counts": {},
+    "files": 0
+   },
+   "file_ok": false,
+   "key_ok": false,
+   "hit": false,
+   "recall": true
+  },
+  {
+   "run": 1,
+   "id": "q2",
+   "mode": "rag10",
+   "q": "`MessagesProvider` 的哪个方法把多个 tool_result 合并成一条用户消息？",
+   "target": "ch07/adapters.py",
+   "usage": {
+    "input": 4755,
+    "hit": 2688,
+    "miss": 2067,
+    "output": 685
+   },
+   "rounds": 1,
+   "search_ms": 2.8,
+   "finish": "stop",
+   "answer": "NOT FOUND。给出的片段里没有 `MessagesProvider` 中负责合并 `tool_result` 的方法。\n\n唯一出现该合并逻辑的是 `ch07/gateway.py:28` 的模块级函数 `to_messages`，关键行：\n\n```python\nout[-1][\"content\"].extend(blocks)      # 连续的工具结果并进上一条\n```",
+   "seconds": 3.56,
+   "account": {
+    "input": 4755,
+    "hit": 2688,
+    "miss": 2067,
+    "output": 685,
+    "cost": 0.000729
+   },
+   "retrieved": [
+    "ch07/gateway.py",
+    "ch10/plots.py",
+    "ch07/wire.py",
+    "ch10/count.py",
+    "ch07/adapters.py",
+    "ch07/tests.py",
+    "ch03/plots.py",
+    "ch07/tests.py",
+    "ch07/agent.py",
+    "ch11/agent.py"
+   ],
+   "excerpt_chars": 14633,
+   "scores": [
+    0.163,
+    0.147,
+    0.109,
+    0.106,
+    0.086,
+    0.077,
+    0.074,
+    0.072,
+    0.06,
+    0.06
+   ],
+   "process": {
+    "counts": {},
+    "files": 0
+   },
+   "file_ok": false,
+   "key_ok": true,
+   "hit": false,
+   "recall": true
+  },
+  {
+   "run": 1,
+   "id": "q2",
+   "mode": "search",
+   "q": "`MessagesProvider` 的哪个方法把多个 tool_result 合并成一条用户消息？",
+   "target": "ch07/adapters.py",
+   "usage": {
+    "input": 5049,
+    "hit": 2048,
+    "miss": 3001,
+    "output": 652
+   },
+   "rounds": 3,
+   "tools": [
+    {
+     "name": "grep",
+     "args": "{\"pattern\": \"class MessagesProvider\"}",
+     "result": "./ch07/adapters.py:223:class MessagesProvider(Provider):"
+    },
+    {
+     "name": "grep",
+     "args": "{\"pattern\": \"tool_result\"}",
+     "result": "./ch07/adapters.py:16:    turn = p.tool_results([(call, output) for call in turn.calls])"
+    },
+    {
+     "name": "read_file",
+     "args": "{\"path\": \"ch07/adapters.py\", \"offset\": 200, \"limit\": 130}",
+     "result": "200\t        \"\"\"按Chat的形状存这一轮：参数到这里才解析，之前只是字符串。\"\"\""
+    },
+    {
+     "name": "read_file",
+     "args": "{\"path\": \"ch07/gateway.py\", \"offset\": 20, \"limit\": 60}",
+     "result": "20\tfrom http.server import BaseHTTPRequestHandler, ThreadingHTTPServer"
+    }
+   ],
+   "finish": "stop",
+   "answer": "**答案：`MessagesProvider.tool_results(pairs)`**，位于 `ch07/adapters.py:310`。\n\n它把 `pairs`（`(call, output)` 二元组列表）一次性推导成**块数组**，整体作为**单条** `role=\"user\"` 消息追加，而不是每条结果各发一条消息：\n\n```python\ndef tool_results(self, pairs):\n    self.messages.append({\"role\": \"user\", \"content\": [\n        {\"type\": \"tool_result\", \"tool_use_id\": call[\"id\"], \"content\": output}\n        for call, output in pairs]})\n    return self._round()\n```\n\n对比同文件里其他适配器的同名字方法：Chat 风格（`ch07/adapters.py:216`）是每个结果一条 `role=\"tool\"` 消息，因为 Chat 协议本来就允许这样；只有 `MessagesProvider` 受 Anthropic「user/assistant 角色交替」约束，所以必须合并——这点在 `ch07/gateway.py:31-33` 的注释里也明确写了「几条结果必须合成一条 user 消息……不合并，第二轮的请求就是 400」，反向代理路径下对应的是 `to_messages` 里的 `push_user`（`ch07/gateway.py:37-41`）用 `out[-1][\"content\"].extend(blocks)` 把连续工具结果并进上一条。\n\n`tool_results` 是本轮唯一的合并点：`ch07/adapters.py:310`，关键行 `self.messages.append({\"role\": \"user\", \"content\": [`。",
+   "seconds": 3.37,
+   "account": {
+    "input": 5049,
+    "hit": 2048,
+    "miss": 3001,
+    "output": 652,
+    "cost": 0.000847
+   },
+   "process": {
+    "counts": {
+     "grep": 2,
+     "read_file": 2
+    },
+    "files": 2
+   },
+   "file_ok": true,
+   "key_ok": true,
+   "hit": true
+  },
+  {
+   "run": 1,
+   "id": "q2",
+   "mode": "map",
+   "q": "`MessagesProvider` 的哪个方法把多个 tool_result 合并成一条用户消息？",
+   "target": "ch07/adapters.py",
+   "usage": {
+    "input": 23346,
+    "hit": 18304,
+    "miss": 5042,
+    "output": 374
+   },
+   "rounds": 3,
+   "tools": [
+    {
+     "name": "read_file",
+     "args": "{\"path\": \"ch07/adapters.py\"}",
+     "result": "1\t\"\"\"第七章：一层很薄的适配层，把三套协议压成同一套东西。"
+    },
+    {
+     "name": "read_file",
+     "args": "{\"path\": \"ch07/adapters.py\", \"offset\": 297, \"limit\": 110}",
+     "result": "297\t    def _commit(self, turn):"
+    }
+   ],
+   "finish": "stop",
+   "answer": "`MessagesProvider.tool_results` 会把多个工具结果合并成一条用户消息：在 `ch07/adapters.py` 第 310–314 行，方法通过一个列表推导，把所有 `{\"type\": \"tool_result\", ...}` 块放进同一个 `{\"role\": \"user\", \"content\": [...]}` 消息：\n\n```python\nself.messages.append({\"role\": \"user\", \"content\": [\n    {\"type\": \"tool_result\", \"tool_use_id\": call[\"id\"], \"content\": output}\n    for call, output in pairs]})\n```\n\n与之对照，`ChatProvider.tool_results` 会为每个结果各追加一条 `role: \"tool\"` 消息。",
+   "seconds": 2.35,
+   "account": {
+    "input": 23346,
+    "hit": 18304,
+    "miss": 5042,
+    "output": 374,
+    "cost": 0.001036
+   },
+   "map_chars": 11580,
+   "process": {
+    "counts": {
+     "read_file": 2
+    },
+    "files": 1
+   },
+   "file_ok": true,
+   "key_ok": true,
+   "hit": true
+  },
+  {
+   "run": 1,
+   "id": "q3",
+   "mode": "rag1",
+   "q": "压缩对话时，`cut_point()` 如果落在 tool 消息上，往哪个方向退？",
+   "target": "ch12/context.py",
+   "usage": {
+    "input": 253,
+    "hit": 0,
+    "miss": 253,
+    "output": 130
+   },
+   "rounds": 1,
+   "search_ms": 2.0,
+   "finish": "stop",
+   "answer": "文件：`ch12/context.py`\n\n关键行：\n\n```python\nwhile i > 2 and messages[i][\"role\"] == \"tool\":\n    i -= 1\n```\n\n也就是**往前退**（`i -= 1`），退到对应的 assistant，避免 tool 消息和它的 `tool_calls` 分家。",
+   "seconds": 0.82,
+   "account": {
+    "input": 253,
+    "hit": 0,
+    "miss": 253,
+    "output": 130,
+    "cost": 0.000116
+   },
+   "retrieved": [
+    "ch12/context.py"
+   ],
+   "excerpt_chars": 366,
+   "scores": [
+    0.258
+   ],
+   "process": {
+    "counts": {},
+    "files": 0
+   },
+   "file_ok": true,
+   "key_ok": true,
+   "hit": true,
+   "recall": true
+  },
+  {
+   "run": 1,
+   "id": "q3",
+   "mode": "rag3",
+   "q": "压缩对话时，`cut_point()` 如果落在 tool 消息上，往哪个方向退？",
+   "target": "ch12/context.py",
+   "usage": {
+    "input": 658,
+    "hit": 384,
+    "miss": 274,
+    "output": 175
+   },
+   "rounds": 1,
+   "search_ms": 2.1,
+   "finish": "stop",
+   "answer": "在 `ch12/context.py` 的 `cut_point()` 里：\n\n```python\nwhile i > 2 and messages[i][\"role\"] == \"tool\":\n    i -= 1\n```\n\n即**往前（向更小的下标）退**，一直退到它对应的 assistant 消息上——宁可多摘要一轮，也不让 tool 消息和它的 tool_calls 分家（excerpt 中注释也说明「往前退到它对应的 assistant」）。",
+   "seconds": 1.17,
+   "account": {
+    "input": 658,
+    "hit": 384,
+    "miss": 274,
+    "output": 175,
+    "cost": 0.000147
+   },
+   "retrieved": [
+    "ch12/context.py",
+    "ch12/context.py",
+    "ch12/context.py"
+   ],
+   "excerpt_chars": 1284,
+   "scores": [
+    0.258,
+    0.18,
+    0.087
+   ],
+   "process": {
+    "counts": {},
+    "files": 0
+   },
+   "file_ok": true,
+   "key_ok": true,
+   "hit": true,
+   "recall": true
+  },
+  {
+   "run": 1,
+   "id": "q3",
+   "mode": "rag",
+   "q": "压缩对话时，`cut_point()` 如果落在 tool 消息上，往哪个方向退？",
+   "target": "ch12/context.py",
+   "usage": {
+    "input": 1370,
+    "hit": 1152,
+    "miss": 218,
+    "output": 158
+   },
+   "rounds": 1,
+   "search_ms": 1.2,
+   "finish": "stop",
+   "answer": "`ch12/context.py` 中，`cut_point()` 会**往前退**，也就是把索引 `i` 减小，退到这条 tool 消息对应的 assistant 消息上。\n\n关键行：\n\n```python\nwhile i > 2 and messages[i][\"role\"] == \"tool\":\n    i -= 1\n```\n\n原文注释也说明：“如果算出来的位置落在 tool 消息上，往前退到它对应的 assistant”。",
+   "seconds": 1.08,
+   "account": {
+    "input": 1370,
+    "hit": 1152,
+    "miss": 218,
+    "output": 158,
+    "cost": 0.000131
+   },
+   "retrieved": [
+    "ch12/context.py",
+    "ch12/context.py",
+    "ch12/context.py",
+    "ch06/agent.py",
+    "ch05/agent.py"
+   ],
+   "excerpt_chars": 3753,
+   "scores": [
+    0.258,
+    0.18,
+    0.087,
+    0.062,
+    0.047
+   ],
+   "process": {
+    "counts": {},
+    "files": 0
+   },
+   "file_ok": true,
+   "key_ok": true,
+   "hit": true,
+   "recall": true
+  },
+  {
+   "run": 1,
+   "id": "q3",
+   "mode": "rag10",
+   "q": "压缩对话时，`cut_point()` 如果落在 tool 消息上，往哪个方向退？",
+   "target": "ch12/context.py",
+   "usage": {
+    "input": 3020,
+    "hit": 1280,
+    "miss": 1740,
+    "output": 289
+   },
+   "rounds": 1,
+   "search_ms": 2.8,
+   "finish": "stop",
+   "answer": "**文件：`ch12/context.py`**（`cut_point()`）\n\n往**前**退（向更早的消息方向，索引 `i` 递减），一直退到 `messages[i]` 不再是 `tool` 消息为止——也就是退到它对应的那条 `assistant` 消息上。关键行：\n\n```python\nwhile i > 2 and messages[i][\"role\"] == \"tool\":\n    i -= 1\n```\n\n文档字符串也写明了这一点：「如果算出来的位置落在 tool 消息上，往前退到它对应的 assistant，宁肯多摘要一轮，也不让 tool 消息和它的 tool_calls 分家。」",
+   "seconds": 1.56,
+   "account": {
+    "input": 3020,
+    "hit": 1280,
+    "miss": 1740,
+    "output": 289,
+    "cost": 0.000438
+   },
+   "retrieved": [
+    "ch12/context.py",
+    "ch12/context.py",
+    "ch12/context.py",
+    "ch06/agent.py",
+    "ch05/agent.py",
+    "ch08/keys.py",
+    "ch12/context.py",
+    "ch03/errors.py",
+    "ch12/agent.py",
+    "ch06/agent.py"
+   ],
+   "excerpt_chars": 8848,
+   "scores": [
+    0.258,
+    0.18,
+    0.087,
+    0.062,
+    0.047,
+    0.044,
+    0.043,
+    0.043,
+    0.042,
+    0.042
+   ],
+   "process": {
+    "counts": {},
+    "files": 0
+   },
+   "file_ok": true,
+   "key_ok": true,
+   "hit": true,
+   "recall": true
+  },
+  {
+   "run": 1,
+   "id": "q3",
+   "mode": "search",
+   "q": "压缩对话时，`cut_point()` 如果落在 tool 消息上，往哪个方向退？",
+   "target": "ch12/context.py",
+   "usage": {
+    "input": 4256,
+    "hit": 2304,
+    "miss": 1952,
+    "output": 531
+   },
+   "rounds": 3,
+   "tools": [
+    {
+     "name": "grep",
+     "args": "{\"pattern\": \"cut_point\"}",
+     "result": "./ch12/context.py:14:def cut_point(messages, keep_recent):"
+    },
+    {
+     "name": "glob",
+     "args": "{\"pattern\": \"**/*.py\"}",
+     "result": "ch12/plots.py"
+    },
+    {
+     "name": "read_file",
+     "args": "{\"path\": \"ch12/context.py\", \"limit\": 80}",
+     "result": "1\t\"\"\"第十二章：上下文的两种整理办法，裁剪与压缩。"
+    }
+   ],
+   "finish": "stop",
+   "answer": "**往前退（向更早的方向回溯），退到对应的 assistant 消息上。**\n\n具体逻辑在 `cut_point()` 里：\n\n- 先算出一个初始位置 `i = max(2, len(messages) - keep_recent)`，也就是「最近 keep_recent 条不动」的分界。\n- 然后 `while i > 2 and messages[i][\"role\"] == \"tool\": i -= 1` —— 如果这个位置正好是 `tool` 消息，就不断往回走（索引递减，向历史更早的方向），直到落在一条 `assistant`（或 `user`）消息上。下界是 2，用 `i > 2` 保证不会退到 system 消息或越界。\n- 这样做的原因是：`assistant` 的 `tool_calls` 和随后那条 `tool` 消息是一对，如果切在两者中间，保留下来的那段就会以一条属于所对应 `tool_calls`、却没有前置 `assistant` 消息的 `tool` 消息开头，请求会被 API 当场拒绝。宁可多摘要一轮（`head` 更长），也不让两者分家。\n\n方向是**往回（向更早）退**，不是往后；往后推会让 `head` 里留下没有对应 `tool` 结果的 `tool_calls`，同样是不合法的消息序列。文件开头的 docstring 也写明了这条规则：「所以切点只能落在 assistant 上，或者落在 user 上」。\n\n一句话总结：`ch12/context.py` 第 22 行，`while i > 2 and messages[i][\"role\"] == \"tool\": i -= 1` —— 落在 tool 消息上时**往前退**，退到该 tool 消息所属的 assistant 那一轮。",
+   "seconds": 3.19,
+   "account": {
+    "input": 4256,
+    "hit": 2304,
+    "miss": 1952,
+    "output": 531,
+    "cost": 0.000618
+   },
+   "process": {
+    "counts": {
+     "grep": 1,
+     "glob": 1,
+     "read_file": 1
+    },
+    "files": 1
+   },
+   "file_ok": true,
+   "key_ok": true,
+   "hit": true
+  },
+  {
+   "run": 1,
+   "id": "q3",
+   "mode": "map",
+   "q": "压缩对话时，`cut_point()` 如果落在 tool 消息上，往哪个方向退？",
+   "target": "ch12/context.py",
+   "usage": {
+    "input": 11226,
+    "hit": 9728,
+    "miss": 1498,
+    "output": 405
+   },
+   "rounds": 2,
+   "tools": [
+    {
+     "name": "read_file",
+     "args": "{\"path\": \"ch12/context.py\"}",
+     "result": "1\t\"\"\"第十二章：上下文的两种整理办法，裁剪与压缩。"
+    }
+   ],
+   "finish": "stop",
+   "answer": "**方向：往前退（向更早的方向，`i -= 1`），一直退到发出那批 `tool_calls` 的 assistant 消息上。**\n\n`ch12/context.py` 的 `cut_point()` 先按 `keep_recent` 算一个切点 `i = max(2, len(messages) - keep_recent)`，然后用循环把落在 `tool` 上的切点往回挪：\n\n```python\nwhile i > 2 and messages[i][\"role\"] == \"tool\":\n    i -= 1\n```\n\n代价是 `compact()` 里 `messages[1:cut]` 要多包含几轮（\"宁肯多摘要一轮\"），但换来的是保留段不会以一条没有对应 `tool_calls` 的 `tool` 消息开头——文件开头的注释正是这个意思：切点只能落在 assistant 或 user 上，切在 assistant 的 `tool_calls` 和它的 `tool` 结果中间，请求会当场被拒。循环下界是 `i > 2`，所以最坏也只是退到位置 2，不会把系统提示词卷进去。\n\n—— `ch12/context.py`，第 22–23 行，关键行：`while i > 2 and messages[i][\"role\"] == \"tool\": i -= 1`。",
+   "seconds": 2.2,
+   "account": {
+    "input": 11226,
+    "hit": 9728,
+    "miss": 1498,
+    "output": 405,
+    "cost": 0.000497
+   },
+   "map_chars": 11580,
+   "process": {
+    "counts": {
+     "read_file": 1
+    },
+    "files": 1
+   },
+   "file_ok": true,
+   "key_ok": true,
+   "hit": true
+  },
+  {
+   "run": 1,
+   "id": "q4",
+   "mode": "rag1",
+   "q": "`App.emit()` 里怎么决定哪几行要重写？",
+   "target": "ch09/tui.py",
+   "usage": {
+    "input": 651,
+    "hit": 384,
+    "miss": 267,
+    "output": 197
+   },
+   "rounds": 1,
+   "search_ms": 1.7,
+   "finish": "stop",
+   "answer": "NOT FOUND\n\n`ch09/bench.py` 的摘录只包含 `main()`（从 `def main():` 到 `json.dump(...)`，第 76 行起），里面只有调用 `app.emit()` 和测量字节数，没有 `App.emit()` 的定义或它对“哪几行要重写”的判断逻辑；唯一相关的一行只是把结果记下来：\n\n```python\nnar[name] = len(app.emit())\n```\n\n以及 `ch09/bench.py:76` 的 `def main():`。`App.emit()` 内部如何决定重写哪些行，摘录中没有给出。",
+   "seconds": 1.12,
+   "account": {
+    "input": 651,
+    "hit": 384,
+    "miss": 267,
+    "output": 197,
+    "cost": 0.000159
+   },
+   "retrieved": [
+    "ch09/bench.py"
+   ],
+   "excerpt_chars": 1451,
+   "scores": [
+    0.143
+   ],
+   "process": {
+    "counts": {},
+    "files": 0
+   },
+   "file_ok": false,
+   "key_ok": false,
+   "hit": false,
+   "recall": false
+  },
+  {
+   "run": 1,
+   "id": "q4",
+   "mode": "rag3",
+   "q": "`App.emit()` 里怎么决定哪几行要重写？",
+   "target": "ch09/tui.py",
+   "usage": {
+    "input": 1111,
+    "hit": 896,
+    "miss": 215,
+    "output": 233
+   },
+   "rounds": 1,
+   "search_ms": 1.3,
+   "finish": "stop",
+   "answer": "NOT FOUND\n\n所给摘录中没有任何 `App.emit()` 的实现代码（`ch09/bench.py` 只调用 `app.emit()` 并测量字节数，`ch09/tui.py:236` 只是 `main()` 循环里调用 `frame = app.emit()`），因此无法从摘录中确定它如何决定重写哪几行。唯一相关的一句旁证在 `ch09/bench.py` 中：\n\n```python\n    # 窗口变窄：差分失效，整块都要重写\n```\n\n但它并未展示 `emit()` 内部的选择逻辑。",
+   "seconds": 1.41,
+   "account": {
+    "input": 1111,
+    "hit": 896,
+    "miss": 215,
+    "output": 233,
+    "cost": 0.000175
+   },
+   "retrieved": [
+    "ch09/bench.py",
+    "ch09/bench.py",
+    "ch09/tui.py"
+   ],
+   "excerpt_chars": 2854,
+   "scores": [
+    0.143,
+    0.133,
+    0.117
+   ],
+   "process": {
+    "counts": {},
+    "files": 0
+   },
+   "file_ok": true,
+   "key_ok": false,
+   "hit": false,
+   "recall": true
+  },
+  {
+   "run": 1,
+   "id": "q4",
+   "mode": "rag",
+   "q": "`App.emit()` 里怎么决定哪几行要重写？",
+   "target": "ch09/tui.py",
+   "usage": {
+    "input": 1828,
+    "hit": 1664,
+    "miss": 164,
+    "output": 147
+   },
+   "rounds": 1,
+   "search_ms": 1.0,
+   "finish": "stop",
+   "answer": "NOT FOUND\n\n（这些摘录里没有 `App.emit()` 的实现，只有 `bench.py` 在测试时把 `app.prev = None` 来模拟\"差分失效、整块重写\"，但没有展示 `emit()` 内部如何决定重写哪几行。）",
+   "seconds": 0.94,
+   "account": {
+    "input": 1828,
+    "hit": 1664,
+    "miss": 164,
+    "output": 147,
+    "cost": 0.000118
+   },
+   "retrieved": [
+    "ch09/bench.py",
+    "ch09/bench.py",
+    "ch09/tui.py",
+    "ch09/record.py",
+    "ch09/bench.py"
+   ],
+   "excerpt_chars": 5238,
+   "scores": [
+    0.143,
+    0.133,
+    0.117,
+    0.102,
+    0.093
+   ],
+   "process": {
+    "counts": {},
+    "files": 0
+   },
+   "file_ok": false,
+   "key_ok": true,
+   "hit": false,
+   "recall": true
+  },
+  {
+   "run": 1,
+   "id": "q4",
+   "mode": "rag10",
+   "q": "`App.emit()` 里怎么决定哪几行要重写？",
+   "target": "ch09/tui.py",
+   "usage": {
+    "input": 3803,
+    "hit": 1792,
+    "miss": 2011,
+    "output": 332
+   },
+   "rounds": 1,
+   "search_ms": 1.5,
+   "finish": "stop",
+   "answer": "`ch09/tui.py`：\n\n```python\nchanged = [i for i in range(self.rows) if rows[i] != self.prev[i]]\n```\n\n也就是把当前帧的每一行 `rows[i]` 与上一帧 `self.prev[i]` 比较，只把不相等的行放进 `changed`，随后只重写这些行。",
+   "seconds": 1.63,
+   "account": {
+    "input": 3803,
+    "hit": 1792,
+    "miss": 2011,
+    "output": 332,
+    "cost": 0.000506
+   },
+   "retrieved": [
+    "ch09/bench.py",
+    "ch09/bench.py",
+    "ch09/tui.py",
+    "ch09/record.py",
+    "ch09/bench.py",
+    "ch09/tui.py",
+    "ch09/tui.py",
+    "ch09/tui.py",
+    "ch09/tui.py",
+    "ch09/record.py"
+   ],
+   "excerpt_chars": 10818,
+   "scores": [
+    0.143,
+    0.133,
+    0.117,
+    0.102,
+    0.093,
+    0.085,
+    0.082,
+    0.058,
+    0.055,
+    0.053
+   ],
+   "process": {
+    "counts": {},
+    "files": 0
+   },
+   "file_ok": true,
+   "key_ok": true,
+   "hit": true,
+   "recall": true
+  },
+  {
+   "run": 1,
+   "id": "q4",
+   "mode": "search",
+   "q": "`App.emit()` 里怎么决定哪几行要重写？",
+   "target": "ch09/tui.py",
+   "usage": {
+    "input": 6162,
+    "hit": 2304,
+    "miss": 3858,
+    "output": 817
+   },
+   "rounds": 3,
+   "tools": [
+    {
+     "name": "grep",
+     "args": "{\"pattern\": \"def emit\", \"glob\": \"**/*.py\"}",
+     "result": "./ch09/tui.py:121:    def emit(self):"
+    },
+    {
+     "name": "glob",
+     "args": "{\"pattern\": \"**/*.py\"}",
+     "result": "ch12/plots.py"
+    },
+    {
+     "name": "read_file",
+     "args": "{\"path\": \"ch09/tui.py\"}",
+     "result": "1\t\"\"\"第九章：自己算帧、自己写字节的一个小 TUI。"
+    }
+   ],
+   "finish": "stop",
+   "answer": "`App.emit()` 自己并不\"算\"要重写哪几行——它把整帧交给 `render()` 算成 `rows` 条字符串，然后和上一帧逐行比对，只对不等的下标动手。\n\n具体流程（`ch09/tui.py:121`）：\n\n1. **算整帧**：`rows = self.render()`（第 122 行）。`render()` 把 `self.log` 和 `self.live` 按显示宽度 `wrap` 折行，取最后 `rows-2` 行作为记录区（不够就顶部补空行），再加一行状态、一行输入框，每行都经 `paint()` 上色。所以 `rows` 里已经是带 ANSI 的成品字符串。\n2. **逐行比对**：第 128 行 `changed = [i for i in range(self.rows) if rows[i] != self.prev[i]]`——`self.prev` 是上一帧的 `rows`，字符串不相等就算变了。这就是\"决定哪几行要重写\"的全部逻辑，是按行粒度、整行重写的。\n3. **没有变行时**：如果 `changed` 为空，只在光标列变了时发一个 `ESC[<n>G` 挪光标，否则返回 `b\"\"`（一个字节都不写）。\n4. **只有变化行才写**：第 135 行起，先把光标上移到屏幕顶部 `\\x1b[{rows-1}A`，然后按 `changed` 的下标递增走：遇到没变的行只发下移 `ESC[{i-cur}B`（第 138 行注释\"跳过的行不写，只移动光标\"），遇到变了的行才 `\"\\r\" + rows[i] + \"\\x1b[K\"` 整行重写并用 `ESC[K` 擦掉行尾残留（第 139 行），最后把光标停到输入框的列 `ESC[{col}G`。\n5. 如果开了 `--sync`，整帧再包一层 `ESC[?2026h` / `ESC[?2026l` 同步输出。\n\n对比 `FullApp.emit()`（第 153 行）就一目了然：它每帧 `\\x1b[H\\x1b[2J` 清屏重画全部，完全不比对。\n\n关键在 `ch09/tui.py:128`：`changed = [i for i in range(self.rows) if rows[i] != self.prev[i]]`。",
+   "seconds": 5.01,
+   "account": {
+    "input": 6162,
+    "hit": 2304,
+    "miss": 3858,
+    "output": 817,
+    "cost": 0.001076
+   },
+   "process": {
+    "counts": {
+     "grep": 1,
+     "glob": 1,
+     "read_file": 1
+    },
+    "files": 1
+   },
+   "file_ok": true,
+   "key_ok": true,
+   "hit": true
+  },
+  {
+   "run": 1,
+   "id": "q4",
+   "mode": "map",
+   "q": "`App.emit()` 里怎么决定哪几行要重写？",
+   "target": "ch09/tui.py",
+   "usage": {
+    "input": 12827,
+    "hit": 9728,
+    "miss": 3099,
+    "output": 767
+   },
+   "rounds": 2,
+   "tools": [
+    {
+     "name": "read_file",
+     "args": "{\"path\": \"ch09/tui.py\"}",
+     "result": "1\t\"\"\"第九章：自己算帧、自己写字节的一个小 TUI。"
+    }
+   ],
+   "finish": "stop",
+   "answer": "在 `ch09/tui.py` 里，`App.emit()` 用的是**整帧逐行对比**：它先把当前状态渲染成 `self.rows` 行字符串（每行已带好 ANSI 样式），再和第 `self.prev` 保存的上一帧同一行比较，凡是字符串不相等的行号都收进 `changed`：\n\n- 第 128 行：`changed = [i for i in range(self.rows) if rows[i] != self.prev[i]]` —— 这就是“哪几行要重写”的全部判据，比较的是渲染后的整行文本（含颜色码），所以只要这一行里有一个字变了，整行就算变了。\n- 如果 `changed` 为空，说明画面没动，只处理光标：若列号也和上一帧相同就返回空字节 `b\"\"`，否则只发一个 `ESC[<n>G` 移动光标（第 129–134 行）。\n- 否则先上移 `rows-1` 行回到屏幕顶部（第 135 行 `f\"\\x1b[{self.rows - 1}A\"`），然后按 `changed` 里的行号走：未被改动的行不写内容，只用 `ESC[<n>B` 把光标往下挪（第 138 行），对改动行则用 `\"\\r\" + rows[i] + \"\\x1b[K\"` 整行重写并擦掉行尾残留（第 139 行），最后把光标送回输入框位置 `ESC[<col>G`。\n- 第一帧例外：`self.prev is None` 时不做比较，直接把所有行用 `\\r\\n` 连起来整屏输出（第 125–126 行）。可选地用 `ESC[?2026h/l` 把一帧包成一个同步块（第 145–146 行）。\n\n所以决定“哪几行重写”的就是这一句 `changed = [i for i in range(self.rows) if rows[i] != self.prev[i]]`（ch09/tui.py:128），而“重写”的代价固定为整行——对照组 `FullApp.emit()`（第 153–158 行）则每帧 `\\x1b[H\\x1b[2J` 清屏全画。",
+   "seconds": 3.58,
+   "account": {
+    "input": 12827,
+    "hit": 9728,
+    "miss": 3099,
+    "output": 767,
+    "cost": 0.000954
+   },
+   "map_chars": 11580,
+   "process": {
+    "counts": {
+     "read_file": 1
+    },
+    "files": 1
+   },
+   "file_ok": true,
+   "key_ok": true,
+   "hit": true
+  },
+  {
+   "run": 1,
+   "id": "q5",
+   "mode": "rag1",
+   "q": "`inside()` 用哪两个 Path 方法判断路径越界？",
+   "target": "ch05/agent.py",
+   "usage": {
+    "input": 244,
+    "hit": 0,
+    "miss": 244,
+    "output": 134
+   },
+   "rounds": 1,
+   "search_ms": 2.7,
+   "finish": "stop",
+   "answer": "文件：`ch05/agent.py`（第 247 行起）\n\n两个方法：\n\n1. `resolve()` —— 把路径规范化（戳穿 `..` 与符号链接）：\n```python\ntarget = (WORKSPACE / path).resolve()\n```\n\n2. `relative_to()` —— 判断结果是否仍落在 `WORKSPACE` 内，越界则抛 `ValueError`：\n```python\ntarget.relative_to(WORKSPACE)\n```",
+   "seconds": 0.75,
+   "account": {
+    "input": 244,
+    "hit": 0,
+    "miss": 244,
+    "output": 134,
+    "cost": 0.000117
+   },
+   "retrieved": [
+    "ch05/agent.py"
+   ],
+   "excerpt_chars": 484,
+   "scores": [
+    0.125
+   ],
+   "process": {
+    "counts": {},
+    "files": 0
+   },
+   "file_ok": true,
+   "key_ok": true,
+   "hit": true,
+   "recall": true
+  },
+  {
+   "run": 1,
+   "id": "q5",
+   "mode": "rag3",
+   "q": "`inside()` 用哪两个 Path 方法判断路径越界？",
+   "target": "ch05/agent.py",
+   "usage": {
+    "input": 501,
+    "hit": 256,
+    "miss": 245,
+    "output": 199
+   },
+   "rounds": 1,
+   "search_ms": 1.2,
+   "finish": "stop",
+   "answer": "文件：`ch05/agent.py:247`\n\n`inside()` 用的是 `Path.resolve()` 和 `Path.relative_to()` 这两个方法：\n\n- `target = (WORKSPACE / path).resolve()` —— 先用 `resolve()` 把 `..` 和符号链接“戳穿”，得到真实绝对路径；\n- `target.relative_to(WORKSPACE)` —— 再判断解析后的路径是否落在 `WORKSPACE` 里面，如果抛出 `ValueError` 就说明越界了。",
+   "seconds": 1.06,
+   "account": {
+    "input": 501,
+    "hit": 256,
+    "miss": 245,
+    "output": 199,
+    "cost": 0.000157
+   },
+   "retrieved": [
+    "ch05/agent.py",
+    "ch05/agent.py",
+    "ch05/escape.py"
+   ],
+   "excerpt_chars": 1085,
+   "scores": [
+    0.125,
+    0.095,
+    0.093
+   ],
+   "process": {
+    "counts": {},
+    "files": 0
+   },
+   "file_ok": true,
+   "key_ok": true,
+   "hit": true,
+   "recall": true
+  },
+  {
+   "run": 1,
+   "id": "q5",
+   "mode": "rag",
+   "q": "`inside()` 用哪两个 Path 方法判断路径越界？",
+   "target": "ch05/agent.py",
+   "usage": {
+    "input": 833,
+    "hit": 640,
+    "miss": 193,
+    "output": 222
+   },
+   "rounds": 1,
+   "search_ms": 1.2,
+   "finish": "stop",
+   "answer": "**文件：`ch05/agent.py`（`inside()`，约在第 247 行起）**\n\n这两个方法是 **`resolve()`** 和 **`relative_to()`**：\n\n```python\ntarget = (WORKSPACE / path).resolve()\ntry:\n    target.relative_to(WORKSPACE)\n```\n\n`resolve()` 把 `..` 和符号链接展开成真实绝对路径，`relative_to(WORKSPACE)` 在目标不在工作目录内时抛 `ValueError`，据此判定越界。",
+   "seconds": 1.02,
+   "account": {
+    "input": 833,
+    "hit": 640,
+    "miss": 193,
+    "output": 222,
+    "cost": 0.000164
+   },
+   "retrieved": [
+    "ch05/agent.py",
+    "ch05/agent.py",
+    "ch05/escape.py",
+    "ch05/escape.py",
+    "ch05/agent.py"
+   ],
+   "excerpt_chars": 2096,
+   "scores": [
+    0.125,
+    0.095,
+    0.093,
+    0.065,
+    0.054
+   ],
+   "process": {
+    "counts": {},
+    "files": 0
+   },
+   "file_ok": true,
+   "key_ok": true,
+   "hit": true,
+   "recall": true
+  },
+  {
+   "run": 1,
+   "id": "q5",
+   "mode": "rag10",
+   "q": "`inside()` 用哪两个 Path 方法判断路径越界？",
+   "target": "ch05/agent.py",
+   "usage": {
+    "input": 2382,
+    "hit": 768,
+    "miss": 1614,
+    "output": 167
+   },
+   "rounds": 1,
+   "search_ms": 1.4,
+   "finish": "stop",
+   "answer": "文件：`ch05/agent.py`\n\n两个方法：`resolve()` 和 `relative_to()`\n\n关键行：\n\n```python\ntarget = (WORKSPACE / path).resolve()\n```\n\n```python\n    target.relative_to(WORKSPACE)\n```\n\n`resolve()` 把路径（含 `..` 和符号链接）规范化成绝对路径，`relative_to()` 检查结果是否仍在 `WORKSPACE` 内——不在就抛 `ValueError`，被捕获后返回越界错误。",
+   "seconds": 1.47,
+   "account": {
+    "input": 2382,
+    "hit": 768,
+    "miss": 1614,
+    "output": 167,
+    "cost": 0.000345
+   },
+   "retrieved": [
+    "ch05/agent.py",
+    "ch05/agent.py",
+    "ch05/escape.py",
+    "ch05/escape.py",
+    "ch05/agent.py",
+    "ch05/agent.py",
+    "ch12/memory.py",
+    "ch11/memory.py",
+    "ch05/escape.py",
+    "ch12/context.py"
+   ],
+   "excerpt_chars": 6936,
+   "scores": [
+    0.125,
+    0.095,
+    0.093,
+    0.065,
+    0.054,
+    0.047,
+    0.043,
+    0.043,
+    0.041,
+    0.04
+   ],
+   "process": {
+    "counts": {},
+    "files": 0
+   },
+   "file_ok": true,
+   "key_ok": true,
+   "hit": true,
+   "recall": true
+  },
+  {
+   "run": 1,
+   "id": "q5",
+   "mode": "search",
+   "q": "`inside()` 用哪两个 Path 方法判断路径越界？",
+   "target": "ch05/agent.py",
+   "usage": {
+    "input": 5562,
+    "hit": 4224,
+    "miss": 1338,
+    "output": 478
+   },
+   "rounds": 5,
+   "tools": [
+    {
+     "name": "grep",
+     "args": "{\"pattern\": \"def inside\"}",
+     "result": "./ch05/agent.py:247:def inside(path):"
+    },
+    {
+     "name": "grep",
+     "args": "{\"pattern\": \"inside\\\\(\"}",
+     "result": "./ch05/agent.py:247:def inside(path):"
+    },
+    {
+     "name": "read_file",
+     "args": "{\"path\": \"ch05/agent.py\", \"offset\": 235, \"limit\": 40}",
+     "result": "235\t    def cost(self):"
+    },
+    {
+     "name": "grep",
+     "args": "{\"pattern\": \"WORKSPACE =\", \"path\": \"ch05/agent.py\"}",
+     "result": "error: grep() got an unexpected keyword argument 'path'"
+    },
+    {
+     "name": "grep",
+     "args": "{\"pattern\": \"WORKSPACE\\\\s*=\"}",
+     "result": "./ch05/agent.py:40:WORKSPACE = Path.cwd().resolve()"
+    }
+   ],
+   "finish": "stop",
+   "answer": "`inside()` 用的是 `Path.resolve()` 和 `Path.relative_to()`：前者把 `WORKSPACE / path` 规范化成真正的绝对路径（顺带戳穿 `..` 和符号链接），后者再尝试把结果相对于 `WORKSPACE` 求值，抛 `ValueError` 就说明越界。另外还有一道前置检查 `os.path.isabs()`，不过那是 `os.path` 的函数，不是 Path 方法。\n\n见 ch05/agent.py 第 254–257 行：`target = (WORKSPACE / path).resolve()`，随后 `target.relative_to(WORKSPACE)`（其中 `WORKSPACE = Path.cwd().resolve()`，第 40 行）。",
+   "seconds": 3.68,
+   "account": {
+    "input": 5562,
+    "hit": 4224,
+    "miss": 1338,
+    "output": 478,
+    "cost": 0.0005
+   },
+   "process": {
+    "counts": {
+     "grep": 4,
+     "read_file": 1
+    },
+    "files": 1
+   },
+   "file_ok": true,
+   "key_ok": true,
+   "hit": true
+  },
+  {
+   "run": 1,
+   "id": "q5",
+   "mode": "map",
+   "q": "`inside()` 用哪两个 Path 方法判断路径越界？",
+   "target": "ch05/agent.py",
+   "usage": {
+    "input": 20779,
+    "hit": 17024,
+    "miss": 3755,
+    "output": 503
+   },
+   "rounds": 3,
+   "tools": [
+    {
+     "name": "read_file",
+     "args": "{\"path\": \"ch05/agent.py\", \"offset\": 1, \"limit\": 120}",
+     "result": "1\t\"\"\"第五章：给Agent加上权限、沙箱和审计。"
+    },
+    {
+     "name": "read_file",
+     "args": "{\"path\": \"ch05/escape.py\"}",
+     "result": "1\t\"\"\"第五章的本地探针：不用模型，直接试规则和沙箱挡不挡得住。"
+    },
+    {
+     "name": "read_file",
+     "args": "{\"path\": \"ch05/agent.py\", \"offset\": 180, \"limit\": 120}",
+     "result": "180\t                                \"description\": \"Regular expression to search for.\"},"
+    }
+   ],
+   "finish": "stop",
+   "answer": "`inside()` 在 `ch05/agent.py` 第 247–260 行，用到的两个 `Path` 方法是 **`.resolve()`** 和 **`.relative_to()`**：\n\n- 第 254 行把 `WORKSPACE / path` 解析成真实绝对路径，`..` 和符号链接在这一步被戳穿：\n  `target = (WORKSPACE / path).resolve()`\n- 第 256 行判断它是否仍落在工作目录里，越界时 `relative_to` 抛 `ValueError`：\n  `target.relative_to(WORKSPACE)`\n\n（同一个思路在探针文件 `ch05/escape.py` 的 `jailed_write()` 里也出现，第 32–34 行，同样是 `resolve()` 加 `relative_to()`。）\n\n`ch05/agent.py` 第 254、256 行，关键代码：`target = (WORKSPACE / path).resolve()`，随后 `target.relative_to(WORKSPACE)` 包在 `try/except ValueError` 里，抛异常即视为越界。",
+   "seconds": 2.55,
+   "account": {
+    "input": 20779,
+    "hit": 17024,
+    "miss": 3755,
+    "output": 503,
+    "cost": 0.000916
+   },
+   "map_chars": 11580,
+   "process": {
+    "counts": {
+     "read_file": 3
+    },
+    "files": 2
+   },
+   "file_ok": true,
+   "key_ok": true,
+   "hit": true
+  },
+  {
+   "run": 1,
+   "id": "q6",
+   "mode": "rag1",
+   "q": "读文件工具单行最多给多少字符？",
+   "target": "ch04/agent.py",
+   "usage": {
+    "input": 787,
+    "hit": 640,
+    "miss": 147,
+    "output": 104
+   },
+   "rounds": 1,
+   "search_ms": 1.6,
+   "finish": "stop",
+   "answer": "文件：`ch04/agent.py`\n\n关键行：\n\n```python\nMAX_LINE_CHARS = 2000        # 单行最多给多少字符\n```\n\n所以读文件工具单行最多给 **2000 个字符**。",
+   "seconds": 0.57,
+   "account": {
+    "input": 787,
+    "hit": 640,
+    "miss": 147,
+    "output": 104,
+    "cost": 8.6e-05
+   },
+   "retrieved": [
+    "ch04/agent.py"
+   ],
+   "excerpt_chars": 2210,
+   "scores": [
+    0.267
+   ],
+   "process": {
+    "counts": {},
+    "files": 0
+   },
+   "file_ok": true,
+   "key_ok": true,
+   "hit": true,
+   "recall": true
+  },
+  {
+   "run": 1,
+   "id": "q6",
+   "mode": "rag3",
+   "q": "读文件工具单行最多给多少字符？",
+   "target": "ch04/agent.py",
+   "usage": {
+    "input": 993,
+    "hit": 768,
+    "miss": 225,
+    "output": 96
+   },
+   "rounds": 1,
+   "search_ms": 1.7,
+   "finish": "stop",
+   "answer": "文件：`ch04/agent.py`\n\n关键行：\n\n```python\nMAX_LINE_CHARS = 2000        # 单行最多给多少字符\n```\n\n即读文件工具单行最多给 2000 个字符。",
+   "seconds": 0.54,
+   "account": {
+    "input": 993,
+    "hit": 768,
+    "miss": 225,
+    "output": 96,
+    "cost": 9.4e-05
+   },
+   "retrieved": [
+    "ch04/agent.py",
+    "ch12/readsize.py",
+    "ch12/context.py"
+   ],
+   "excerpt_chars": 2643,
+   "scores": [
+    0.267,
+    0.108,
+    0.098
+   ],
+   "process": {
+    "counts": {},
+    "files": 0
+   },
+   "file_ok": true,
+   "key_ok": true,
+   "hit": true,
+   "recall": true
+  },
+  {
+   "run": 1,
+   "id": "q6",
+   "mode": "rag",
+   "q": "读文件工具单行最多给多少字符？",
+   "target": "ch04/agent.py",
+   "usage": {
+    "input": 1339,
+    "hit": 1152,
+    "miss": 187,
+    "output": 145
+   },
+   "rounds": 1,
+   "search_ms": 1.1,
+   "finish": "stop",
+   "answer": "文件：`ch04/agent.py`\n\n关键行：\n\n```python\nMAX_LINE_CHARS = 2000        # 单行最多给多少字符\n```\n\n所以，读文件工具单行最多给 **2000 个字符**。",
+   "seconds": 0.7,
+   "account": {
+    "input": 1339,
+    "hit": 1152,
+    "miss": 187,
+    "output": 145,
+    "cost": 0.000119
+   },
+   "retrieved": [
+    "ch04/agent.py",
+    "ch12/readsize.py",
+    "ch12/context.py",
+    "ch10/agent.py",
+    "ch08/spin.py"
+   ],
+   "excerpt_chars": 3373,
+   "scores": [
+    0.267,
+    0.108,
+    0.098,
+    0.056,
+    0.052
+   ],
+   "process": {
+    "counts": {},
+    "files": 0
+   },
+   "file_ok": true,
+   "key_ok": true,
+   "hit": true,
+   "recall": true
+  },
+  {
+   "run": 1,
+   "id": "q6",
+   "mode": "rag10",
+   "q": "读文件工具单行最多给多少字符？",
+   "target": "ch04/agent.py",
+   "usage": {
+    "input": 2735,
+    "hit": 1280,
+    "miss": 1455,
+    "output": 86
+   },
+   "rounds": 1,
+   "search_ms": 1.8,
+   "finish": "stop",
+   "answer": "文件：`ch04/agent.py`（第1行处的常量定义区）\n\n关键行：\n\n```python\nMAX_LINE_CHARS = 2000        # 单行最多给多少字符\n```\n\n即单行最多给 2000 字符。",
+   "seconds": 0.66,
+   "account": {
+    "input": 2735,
+    "hit": 1280,
+    "miss": 1455,
+    "output": 86,
+    "cost": 0.000274
+   },
+   "retrieved": [
+    "ch04/agent.py",
+    "ch12/readsize.py",
+    "ch12/context.py",
+    "ch10/agent.py",
+    "ch08/spin.py",
+    "ch09/bench.py",
+    "ch04/agent.py",
+    "ch09/plots.py",
+    "ch11/remember.py",
+    "ch12/readsize.py"
+   ],
+   "excerpt_chars": 7060,
+   "scores": [
+    0.267,
+    0.108,
+    0.098,
+    0.056,
+    0.052,
+    0.05,
+    0.046,
+    0.04,
+    0.039,
+    0.037
+   ],
+   "process": {
+    "counts": {},
+    "files": 0
+   },
+   "file_ok": true,
+   "key_ok": true,
+   "hit": true,
+   "recall": true
+  },
+  {
+   "run": 1,
+   "id": "q6",
+   "mode": "search",
+   "q": "读文件工具单行最多给多少字符？",
+   "target": "ch04/agent.py",
+   "usage": {
+    "input": 13404,
+    "hit": 9344,
+    "miss": 4060,
+    "output": 932
+   },
+   "rounds": 4,
+   "tools": [
+    {
+     "name": "grep",
+     "args": "{\"pattern\": \"max_line|MAX_LINE|truncat|line_length|\\\\bchars?\\\\b\", \"glob\": \"*.py\"}",
+     "result": "./ch10/count.py:61:        out[name] = {\"tokens\": tokens(text), \"chars\": len(text),"
+    },
+    {
+     "name": "grep",
+     "args": "{\"pattern\": \"read_file|readfile|ReadFile\", \"glob\": \"*.py\"}",
+     "result": "./ch10/agent.py:50:            \"name\": \"read_file\","
+    },
+    {
+     "name": "read_file",
+     "args": "{\"path\": \"ch04/agent.py\", \"offset\": 25, \"limit\": 15}",
+     "result": "25\tPRICE_MISS = float(os.environ.get(\"PRICE_MISS\", \"0\"))  # 输入，未命中缓存"
+    },
+    {
+     "name": "read_file",
+     "args": "{\"path\": \"ch04/agent.py\", \"offset\": 222, \"limit\": 40}",
+     "result": "222\t"
+    },
+    {
+     "name": "read_file",
+     "args": "{\"limit\": 20, \"offset\": 88, \"path\": \"ch13/agent.py\"}",
+     "result": "error: ch13/agent.py is outside the corpus"
+    }
+   ],
+   "finish": "stop",
+   "answer": "**答案：单行最多 2000 个字符**（超出部分会被截断，并标注省略了多少字符）。\n\n在这个代码库里，`read_file` 工具通过一个常量统一限制单行长度：\n\n- `ch04/agent.py:30` 定义 `MAX_LINE_CHARS = 2000`，紧跟其后的注释就是你问的这句话：“# 单行最多给多少字符”。同章 `ch05/agent.py:34` 也有一份相同的常量。\n- 截断由 `clip()` 完成（`ch04/agent.py:223-227`）：`return text[:limit] + f\"... ({len(text) - limit} more chars)\"`。\n- `read_file` 在拼装每一行时调用它（`ch04/agent.py:250`）：`body = \"\\n\".join(f\"{i:>6}\\t{clip(line, MAX_LINE_CHARS)}\" ...)`。\n\n顺带一提，同一个函数里还有另外两个方向的上限：一次最多读 `MAX_READ_LINES = 2000` 行（`ch04/agent.py:230`，超出行数会提示用 `offset=` 继续读），而 `bash` 命令输出则是保留开头 8000、结尾 4000 字符（第 31-32 行）。\n\n以上引用均出自 **ch04/agent.py**，第 30 行：`MAX_LINE_CHARS = 2000        # 单行最多给多少字符`。",
+   "seconds": 4.24,
+   "account": {
+    "input": 13404,
+    "hit": 9344,
+    "miss": 4060,
+    "output": 932,
+    "cost": 0.001196
+   },
+   "process": {
+    "counts": {
+     "grep": 2,
+     "read_file": 3
+    },
+    "files": 2
+   },
+   "file_ok": true,
+   "key_ok": true,
+   "hit": true
+  },
+  {
+   "run": 1,
+   "id": "q6",
+   "mode": "map",
+   "q": "读文件工具单行最多给多少字符？",
+   "target": "ch04/agent.py",
+   "usage": {
+    "input": 27284,
+    "hit": 24192,
+    "miss": 3092,
+    "output": 618
+   },
+   "rounds": 4,
+   "tools": [
+    {
+     "name": "read_file",
+     "args": "{\"path\": \"ch04/agent.py\", \"offset\": 1, \"limit\": 80}",
+     "result": "1\t\"\"\"第四章：把单个bash换成一整套编程工具。"
+    },
+    {
+     "name": "read_file",
+     "args": "{\"path\": \"ch05/agent.py\", \"offset\": 1, \"limit\": 60}",
+     "result": "1\t\"\"\"第五章：给Agent加上权限、沙箱和审计。"
+    },
+    {
+     "name": "read_file",
+     "args": "{\"limit\": 40, \"offset\": 190, \"path\": \"ch04/agent.py\"}",
+     "result": "190\t    details = usage.get(\"prompt_tokens_details\") or {}  # OpenAI"
+    },
+    {
+     "name": "read_file",
+     "args": "{\"limit\": 45, \"offset\": 229, \"path\": \"ch04/agent.py\"}",
+     "result": "229\t"
+    }
+   ],
+   "finish": "stop",
+   "answer": "**2000 字符。**\n\n`read_file` 工具在拼返回值时，会逐行调用 `clip(line, MAX_LINE_CHARS)`；一旦某行超长，它就截断到 2000 个字符，并在末尾补上 `... (N more chars)`，避免单行占用过多词元。\n\n关键位置：\n- `ch04/agent.py:30` — `MAX_LINE_CHARS = 2000        # 单行最多给多少字符`\n- 使用处 `ch04/agent.py:250` — `body = \"\\n\".join(f\"{i:>6}\\t{clip(line, MAX_LINE_CHARS)}\"`\n- 截断实现 `ch04/agent.py:223-227` — `clip` 中 `return text[:limit] + f\"... ({len(text) - limit} more chars)\"`\n- 第五章沿用了同样的上限：`ch05/agent.py:34` — `MAX_LINE_CHARS = 2000`\n\n另外，同一套输出上限里还有：`MAX_READ_LINES = 2000`（一次读多少行）、bash 输出开头留 8000 字符、结尾留 4000 字符。",
+   "seconds": 2.92,
+   "account": {
+    "input": 27284,
+    "hit": 24192,
+    "miss": 3092,
+    "output": 618,
+    "cost": 0.000907
+   },
+   "map_chars": 11580,
+   "process": {
+    "counts": {
+     "read_file": 4
+    },
+    "files": 2
+   },
+   "file_ok": true,
+   "key_ok": true,
+   "hit": true
+  },
+  {
+   "run": 1,
+   "id": "q7",
+   "mode": "rag1",
+   "q": "等待动画每多少秒换一帧，四个帧分别是什么？",
+   "target": "ch08/spin.py",
+   "usage": {
+    "input": 220,
+    "hit": 0,
+    "miss": 220,
+    "output": 186
+   },
+   "rounds": 1,
+   "search_ms": 2.0,
+   "finish": "stop",
+   "answer": "文件：`ch08/spin.py`\n\n关键行：\n```python\nTICK = 0.12\nFRAMES = \"|/-\\\\\"\n```\n\n所以每 **0.12 秒**换一帧，四个帧分别是：`|`、`/`、`-`、`\\`。",
+   "seconds": 0.84,
+   "account": {
+    "input": 220,
+    "hit": 0,
+    "miss": 220,
+    "output": 186,
+    "cost": 0.000145
+   },
+   "retrieved": [
+    "ch08/spin.py"
+   ],
+   "excerpt_chars": 270,
+   "scores": [
+    0.21
+   ],
+   "process": {
+    "counts": {},
+    "files": 0
+   },
+   "file_ok": true,
+   "key_ok": true,
+   "hit": true,
+   "recall": true
+  },
+  {
+   "run": 1,
+   "id": "q7",
+   "mode": "rag3",
+   "q": "等待动画每多少秒换一帧，四个帧分别是什么？",
+   "target": "ch08/spin.py",
+   "usage": {
+    "input": 475,
+    "hit": 256,
+    "miss": 219,
+    "output": 251
+   },
+   "rounds": 1,
+   "search_ms": 1.2,
+   "finish": "stop",
+   "answer": "文件：`ch08/spin.py`\n\n关键行：\n\n```python\nFRAMES = \"|/-\\\\\"\nTICK = 0.12\n```\n\n所以每 **0.12 秒**换一帧，四个帧分别是：`|`、`/`、`-`、`\\`。",
+   "seconds": 1.34,
+   "account": {
+    "input": 475,
+    "hit": 256,
+    "miss": 219,
+    "output": 251,
+    "cost": 0.000184
+   },
+   "retrieved": [
+    "ch08/spin.py",
+    "ch06/measure.py",
+    "ch08/capture.py"
+   ],
+   "excerpt_chars": 794,
+   "scores": [
+    0.21,
+    0.069,
+    0.064
+   ],
+   "process": {
+    "counts": {},
+    "files": 0
+   },
+   "file_ok": true,
+   "key_ok": true,
+   "hit": true,
+   "recall": true
+  },
+  {
+   "run": 1,
+   "id": "q7",
+   "mode": "rag",
+   "q": "等待动画每多少秒换一帧，四个帧分别是什么？",
+   "target": "ch08/spin.py",
+   "usage": {
+    "input": 883,
+    "hit": 640,
+    "miss": 243,
+    "output": 202
+   },
+   "rounds": 1,
+   "search_ms": 1.3,
+   "finish": "stop",
+   "answer": "文件：`ch08/spin.py`\n\n关键行：\n\n```python\nFRAMES = \"|/-\\\\\"\n```\n\n```python\nTICK = 0.12\n```\n\n所以等待动画每 **0.12 秒**换一帧，四个帧分别是：**`|`、`/`、`-`、`\\`**。",
+   "seconds": 1.02,
+   "account": {
+    "input": 883,
+    "hit": 640,
+    "miss": 243,
+    "output": 202,
+    "cost": 0.00016
+   },
+   "retrieved": [
+    "ch08/spin.py",
+    "ch06/measure.py",
+    "ch08/capture.py",
+    "ch07/stateful.py",
+    "ch08/spin.py"
+   ],
+   "excerpt_chars": 1824,
+   "scores": [
+    0.21,
+    0.069,
+    0.064,
+    0.062,
+    0.061
+   ],
+   "process": {
+    "counts": {},
+    "files": 0
+   },
+   "file_ok": true,
+   "key_ok": true,
+   "hit": true,
+   "recall": true
+  },
+  {
+   "run": 1,
+   "id": "q7",
+   "mode": "rag10",
+   "q": "等待动画每多少秒换一帧，四个帧分别是什么？",
+   "target": "ch08/spin.py",
+   "usage": {
+    "input": 1913,
+    "hit": 768,
+    "miss": 1145,
+    "output": 255
+   },
+   "rounds": 1,
+   "search_ms": 1.6,
+   "finish": "stop",
+   "answer": "文件：`ch08/spin.py`  \n关键行：\n\n```python\nFRAMES = \"|/-\\\\\"\nTICK = 0.12\n```\n\n所以等待动画每 **0.12 秒**换一帧；四个帧依次是：**`|`、`/`、`-`、`\\`**。",
+   "seconds": 1.21,
+   "account": {
+    "input": 1913,
+    "hit": 768,
+    "miss": 1145,
+    "output": 255,
+    "cost": 0.000327
+   },
+   "retrieved": [
+    "ch08/spin.py",
+    "ch06/measure.py",
+    "ch08/capture.py",
+    "ch07/stateful.py",
+    "ch08/spin.py",
+    "ch09/bench.py",
+    "ch04/tool_cost.py",
+    "ch12/needle.py",
+    "ch08/capture.py",
+    "ch09/bench.py"
+   ],
+   "excerpt_chars": 4266,
+   "scores": [
+    0.21,
+    0.069,
+    0.064,
+    0.062,
+    0.061,
+    0.054,
+    0.053,
+    0.052,
+    0.051,
+    0.048
+   ],
+   "process": {
+    "counts": {},
+    "files": 0
+   },
+   "file_ok": true,
+   "key_ok": true,
+   "hit": true,
+   "recall": true
+  },
+  {
+   "run": 1,
+   "id": "q7",
+   "mode": "search",
+   "q": "等待动画每多少秒换一帧，四个帧分别是什么？",
+   "target": "ch08/spin.py",
+   "usage": {
+    "input": 6775,
+    "hit": 3840,
+    "miss": 2935,
+    "output": 444
+   },
+   "rounds": 3,
+   "tools": [
+    {
+     "name": "grep",
+     "args": "{\"pattern\": \"frame|frames|spin|anim\", \"glob\": \"**/*.py\"}",
+     "result": "./ch02/plots.py:93:    ax.legend(frameon=False, fontsize=9, loc=\"upper left\")"
+    },
+    {
+     "name": "glob",
+     "args": "{\"pattern\": \"**/*.py\"}",
+     "result": "ch12/plots.py"
+    },
+    {
+     "name": "read_file",
+     "args": "{\"path\": \"ch08/spin.py\"}",
+     "result": "1\t\"\"\"第八章：一个会转圈的等待动画，不用任何库。"
+    }
+   ],
+   "finish": "stop",
+   "answer": "在 `ch08/spin.py` 里：\n\n- **换帧间隔**：`TICK = 0.12`，也就是每 0.12 秒换一帧（第 13 行），每次循环末尾 `time.sleep(TICK)`（第 23 行）。\n- **四个帧**：`FRAMES = \"|/-\\\\\"`，即 `|`、`/`、`-`、`\\` 四个字符，按 `FRAMES[i % len(FRAMES)]` 轮转取用（第 19 行），画出的整行是 `f\"{frame} {PROMPT} {i + 1}\"`（`PROMPT = \"正在读文件\"`）。（`--wrong` 版本用同一个 `FRAMES` 和 `TICK`，只是把每帧换一行而不是原地重画。）\n\n出处：ch08/spin.py，第 11–13 行与第 19/23 行，关键行为 `FRAMES = \"|/-\\\\\"`、`TICK = 0.12`。",
+   "seconds": 2.34,
+   "account": {
+    "input": 6775,
+    "hit": 3840,
+    "miss": 2935,
+    "output": 444,
+    "cost": 0.000718
+   },
+   "process": {
+    "counts": {
+     "grep": 1,
+     "glob": 1,
+     "read_file": 1
+    },
+    "files": 1
+   },
+   "file_ok": true,
+   "key_ok": true,
+   "hit": true
+  },
+  {
+   "run": 1,
+   "id": "q7",
+   "mode": "map",
+   "q": "等待动画每多少秒换一帧，四个帧分别是什么？",
+   "target": "ch08/spin.py",
+   "usage": {
+    "input": 11262,
+    "hit": 9728,
+    "miss": 1534,
+    "output": 703
+   },
+   "rounds": 2,
+   "tools": [
+    {
+     "name": "read_file",
+     "args": "{\"path\": \"ch08/spin.py\"}",
+     "result": "1\t\"\"\"第八章：一个会转圈的等待动画，不用任何库。"
+    },
+    {
+     "name": "read_file",
+     "args": "{\"path\": \"ch09/stream.py\"}",
+     "result": "1\t\"\"\"第九章：假装模型在说话，按固定节奏一帧一帧地喂给界面。"
+    }
+   ],
+   "finish": "stop",
+   "answer": "**答案**\n\n`ch08/spin.py` 里那个“会转圈的等待动画”，节奏和帧都写死在文件顶部：\n\n- 每帧停留 **0.12 秒**（`TICK = 0.12`），`draw()` 里循环末尾就是 `time.sleep(TICK)`。\n- 四个帧依次是 **`|`、`/`、`-`、`\\`**（`FRAMES = \"|/-\\\\\"`，源码中写作转义的反斜杠），用 `frame = FRAMES[i % len(FRAMES)]` 取，所以第四帧是反斜杠，转完一圈回到竖线。\n- 每帧的行内容形如 `| 正在读文件 3`：帧符号 + `PROMPT` + 已画帧数；原地重画的做法是 `sys.stdout.write(\"\\r\" + line + \"\\x1b[K\")` —— 回车回行首、写这一帧、擦掉行尾残留。\n\n顺带一提，第九章的流式演示用的是同一个四帧字符串（`ch09/stream.py:26` 的 `SPIN = \"|/-\\\\\"`），但那里的“帧”是文字切片，节奏按 **50 毫秒**一帧折算（`status()` 里 `{i * 0.05:.2f}s`），是为了重跑能对上而不真等。\n\n**定位**：`ch08/spin.py` 第 13 行（帧表在第 11 行）。\n\n```python\nTICK = 0.12\n# 第 11 行：FRAMES = \"|/-\\\\\"    # 四帧：| / - \\\n```",
+   "seconds": 3.41,
+   "account": {
+    "input": 11262,
+    "hit": 9728,
+    "miss": 1534,
+    "output": 703,
+    "cost": 0.000681
+   },
+   "map_chars": 11580,
+   "process": {
+    "counts": {
+     "read_file": 2
+    },
+    "files": 2
+   },
+   "file_ok": true,
+   "key_ok": true,
+   "hit": true
+  },
+  {
+   "run": 1,
+   "id": "q8",
+   "mode": "rag1",
+   "q": "裁剪旧的工具结果时，哪些结果不会被裁？",
+   "target": "ch12/context.py",
+   "usage": {
+    "input": 383,
+    "hit": 128,
+    "miss": 255,
+    "output": 250
+   },
+   "rounds": 1,
+   "search_ms": 1.1,
+   "finish": "stop",
+   "answer": "文件：`ch12/context.py`\n\n关键行（`ch12/context.py:69` 附近的 `crop` 函数）：\n\n```python\nshrinkable = (i < limit and m[\"role\"] == \"tool\" and len(content) > min_chars\n              and not content.startswith(\"error\"))\n```\n\n因此，以下结果不会被裁剪：不会进入裁剪范围、不是 `tool` 角色、内容长度不超过 `min_chars`（默认 400），或者内容以 `\"error\"` 开头的结果。`limit = max(0, len(messages) - keep_recent)`，所以最近 `keep_recent`（默认 10）轮也不会改动：\n\n```python\nlimit = max(0, len(messages) - keep_recent)\n```\n\n文档字符串也说明了这一点：“最近几轮不动，短的也不动。”",
+   "seconds": 1.14,
+   "account": {
+    "input": 383,
+    "hit": 128,
+    "miss": 255,
+    "output": 250,
+    "cost": 0.000189
+   },
+   "retrieved": [
+    "ch12/context.py"
+   ],
+   "excerpt_chars": 861,
+   "scores": [
+    0.142
+   ],
+   "process": {
+    "counts": {},
+    "files": 0
+   },
+   "file_ok": true,
+   "key_ok": true,
+   "hit": true,
+   "recall": true
+  },
+  {
+   "run": 1,
+   "id": "q8",
+   "mode": "rag3",
+   "q": "裁剪旧的工具结果时，哪些结果不会被裁？",
+   "target": "ch12/context.py",
+   "usage": {
+    "input": 1016,
+    "hit": 768,
+    "miss": 248,
+    "output": 269
+   },
+   "rounds": 1,
+   "search_ms": 1.7,
+   "finish": "stop",
+   "answer": "`ch12/context.py:69` 的 `crop()` 函数，判断条件是：\n\n```python\nshrinkable = (i < limit and m[\"role\"] == \"tool\" and len(content) > min_chars\n              and not content.startswith(\"error\"))\n```\n\n所以不会被裁的有四类：\n\n- 最近几轮的消息（`i >= limit`，`limit = max(0, len(messages) - keep_recent)`）——文档里说「最近几轮不动」；\n- 不是 `tool` 角色的消息（用户说的话、assistant 的判断和报错都不动）；\n- 内容长度不超过 `min_chars`（默认 400）的短结果——「短的也不动」；\n- 以 `error` 开头的结果（`not content.startswith(\"error\")`），即报错不裁，注释里说「报过的错，重跑不回来」。",
+   "seconds": 1.27,
+   "account": {
+    "input": 1016,
+    "hit": 768,
+    "miss": 248,
+    "output": 269,
+    "cost": 0.000201
+   },
+   "retrieved": [
+    "ch12/context.py",
+    "ch12/agent.py",
+    "ch11/agent.py"
+   ],
+   "excerpt_chars": 2824,
+   "scores": [
+    0.142,
+    0.097,
+    0.095
+   ],
+   "process": {
+    "counts": {},
+    "files": 0
+   },
+   "file_ok": true,
+   "key_ok": true,
+   "hit": true,
+   "recall": true
+  },
+  {
+   "run": 1,
+   "id": "q8",
+   "mode": "rag",
+   "q": "裁剪旧的工具结果时，哪些结果不会被裁？",
+   "target": "ch12/context.py",
+   "usage": {
+    "input": 1669,
+    "hit": 1535,
+    "miss": 134,
+    "output": 253
+   },
+   "rounds": 1,
+   "search_ms": 1.4,
+   "finish": "stop",
+   "answer": "文件：`ch12/context.py`（第 69 行起的 `crop`）。关键判定行：\n\n```python\nshrinkable = (i < limit and m[\"role\"] == \"tool\" and len(content) > min_chars\n              and not content.startswith(\"error\"))\n```\n\n因此不会被裁的是：最近 `keep_recent` 条（默认 10）之内的消息（`i >= limit`，即“最近几轮不动”）、非 `tool` 角色的消息、内容长度不超过 `min_chars`（默认 400）的工具结果（“短的也不动”），以及以 `\"error\"` 开头的工具结果。",
+   "seconds": 0.94,
+   "account": {
+    "input": 1669,
+    "hit": 1535,
+    "miss": 134,
+    "output": 253,
+    "cost": 0.000177
+   },
+   "retrieved": [
+    "ch12/context.py",
+    "ch12/agent.py",
+    "ch11/agent.py",
+    "ch07/gateway.py",
+    "ch03/tool_tokens.py"
+   ],
+   "excerpt_chars": 5015,
+   "scores": [
+    0.142,
+    0.097,
+    0.095,
+    0.088,
+    0.076
+   ],
+   "process": {
+    "counts": {},
+    "files": 0
+   },
+   "file_ok": true,
+   "key_ok": true,
+   "hit": true,
+   "recall": true
+  },
+  {
+   "run": 1,
+   "id": "q8",
+   "mode": "rag10",
+   "q": "裁剪旧的工具结果时，哪些结果不会被裁？",
+   "target": "ch12/context.py",
+   "usage": {
+    "input": 4240,
+    "hit": 1408,
+    "miss": 2832,
+    "output": 387
+   },
+   "rounds": 1,
+   "search_ms": 1.0,
+   "finish": "stop",
+   "answer": "文件：`ch12/context.py`，第 69 行的 `crop()` 函数。\n\n关键行（在循环里）：\n\n```python\nshrinkable = (i < limit and m[\"role\"] == \"tool\" and len(content) > min_chars\n              and not content.startswith(\"error\"))\n```\n\n所以不会被裁（即 `shrinkable` 为假、原样放进 `out`）的是这几类：\n\n1. **最近几轮的消息**——`i >= limit`，其中 `limit = max(0, len(messages) - keep_recent)`，默认 `keep_recent=10`。函数注释也写了「最近几轮不动」。\n2. **不是 `role == \"tool\"` 的消息**——用户消息、assistant 消息、system 消息都不动（注释说只裁工具结果，因为它是历史里唯一「可以重跑一遍」的东西）。\n3. **内容太短的工具结果**——`len(content) <= min_chars`，默认 `min_chars=400`（「短的也不动」）。\n4. **以 `error` 开头的工具结果**——`content.startswith(\"error\")`，报过的错重跑不回来，所以保留。",
+   "seconds": 1.54,
+   "account": {
+    "input": 4240,
+    "hit": 1408,
+    "miss": 2832,
+    "output": 387,
+    "cost": 0.000661
+   },
+   "retrieved": [
+    "ch12/context.py",
+    "ch12/agent.py",
+    "ch11/agent.py",
+    "ch07/gateway.py",
+    "ch03/tool_tokens.py",
+    "ch07/stateful.py",
+    "ch03/errors.py",
+    "ch11/sessions.py",
+    "ch03/agent.py",
+    "ch12/context.py"
+   ],
+   "excerpt_chars": 13018,
+   "scores": [
+    0.142,
+    0.097,
+    0.095,
+    0.088,
+    0.076,
+    0.068,
+    0.062,
+    0.059,
+    0.055,
+    0.05
+   ],
+   "process": {
+    "counts": {},
+    "files": 0
+   },
+   "file_ok": true,
+   "key_ok": true,
+   "hit": true,
+   "recall": true
+  },
+  {
+   "run": 1,
+   "id": "q8",
+   "mode": "search",
+   "q": "裁剪旧的工具结果时，哪些结果不会被裁？",
+   "target": "ch12/context.py",
+   "usage": {
+    "input": 13274,
+    "hit": 9728,
+    "miss": 3546,
+    "output": 971
+   },
+   "rounds": 5,
+   "tools": [
+    {
+     "name": "grep",
+     "args": "{\"pattern\": \"trim|truncat|crop|裁剪\", \"glob\": \"**/*.py\"}",
+     "result": "./ch12/agent.py:8:    crop     旧的工具结果换成占位符"
+    },
+    {
+     "name": "glob",
+     "args": "{\"pattern\": \"**/*.py\"}",
+     "result": "ch12/plots.py"
+    },
+    {
+     "name": "read_file",
+     "args": "{\"path\": \"ch12/context.py\"}",
+     "result": "1\t\"\"\"第十二章：上下文的两种整理办法，裁剪与压缩。"
+    },
+    {
+     "name": "read_file",
+     "args": "{\"path\": \"ch13/queries.py\", \"offset\": 55, \"limit\": 30}",
+     "result": "error: ch13/queries.py is outside the corpus"
+    },
+    {
+     "name": "read_file",
+     "args": "{\"path\": \"ch12/agent.py\", \"offset\": 330, \"limit\": 30}",
+     "result": "330\t                {\"role\": \"user\", \"content\": task}]"
+    }
+   ],
+   "finish": "stop",
+   "answer": "## 结论\n\n裁剪逻辑在 `ch12/context.py` 的 `crop()` 里，只有同时满足四个条件的工具结果才会被换成占位符：\n\n```python\nshrinkable = (i < limit and m[\"role\"] == \"tool\" and len(content) > min_chars\n              and not content.startswith(\"error\"))\n```\n\n因此**不会被裁**的有四类：\n\n1. **最近的消息**：`i < limit`，其中 `limit = max(0, len(messages) - keep_recent)`，默认 `keep_recent=10`（`agent.crop` 调用时用默认值），所以最后 10 条一律不动。\n2. **不是工具结果的消息**：只有 `role == \"tool\"` 才可能被裁；`user`、`assistant`、`system` 全都不动。文件 docstring 解释了原因：工具结果是历史里唯一\"可以重跑一遍\"的东西，用户说过的话、自己下过的判断、报过的错重跑不回来。\n3. **短的**：`len(content) > min_chars`，默认 `min_chars=400`，所以 400 字符及以下的工具结果原样保留。\n4. **报错的**：`not content.startswith(\"error\")`，即以 `error` 开头的工具结果不裁——报错没法靠重读/重跑复现。\n\n被裁的工具结果会保留第一行前 120 字符，再加一句 `... [已裁剪：原来的 N 字符，需要时重新读一遍]`。\n\n答案定位在 **ch12/context.py 第 81–82 行**，关键一行是 `shrinkable = (i < limit and m[\"role\"] == \"tool\" and len(content) > min_chars and not content.startswith(\"error\"))`。",
+   "seconds": 5.45,
+   "account": {
+    "input": 13274,
+    "hit": 9728,
+    "miss": 3546,
+    "output": 971,
+    "cost": 0.001144
+   },
+   "process": {
+    "counts": {
+     "grep": 1,
+     "glob": 1,
+     "read_file": 3
+    },
+    "files": 3
+   },
+   "file_ok": true,
+   "key_ok": true,
+   "hit": true
+  },
+  {
+   "run": 1,
+   "id": "q8",
+   "mode": "map",
+   "q": "裁剪旧的工具结果时，哪些结果不会被裁？",
+   "target": "ch12/context.py",
+   "usage": {
+    "input": 26114,
+    "hit": 19456,
+    "miss": 6658,
+    "output": 749
+   },
+   "rounds": 3,
+   "tools": [
+    {
+     "name": "read_file",
+     "args": "{\"path\": \"ch12/context.py\"}",
+     "result": "1\t\"\"\"第十二章：上下文的两种整理办法，裁剪与压缩。"
+    },
+    {
+     "name": "read_file",
+     "args": "{\"path\": \"ch12/agent.py\"}",
+     "result": "1\t\"\"\"第十二章：会整理上下文的Agent。"
+    },
+    {
+     "name": "read_file",
+     "args": "{\"path\": \"ch12/agent.py\", \"offset\": 300}",
+     "result": "300\tOutput plain text, no headings, no bullet nesting. Under 400 words. Write in Chinese.\"\"\""
+    }
+   ],
+   "finish": "stop",
+   "answer": "裁剪逻辑在 `ch12/context.py` 的 `crop()` 里，判断一个工具结果能不能裁，看的是这一行：\n\n```python\nshrinkable = (i < limit and m[\"role\"] == \"tool\" and len(content) > min_chars\n              and not content.startswith(\"error\"))\n```\n\n所以有四种结果不会被裁（`shrinkable` 为假，直接原样 `out.append(m)`）：\n\n1. **最近几轮里的**——`limit = max(0, len(messages) - keep_recent)`，默认 `keep_recent=10`，索引 ≥ 这条线的消息全部保留（ch12/agent.py:349 调用 `context.crop(messages)` 用的就是默认值）。\n2. **不是工具结果的**——只有 `role == \"tool\"` 才裁；用户说的话、assistant 自己的判断和 tool_calls 都不动（函数 docstring 解释了原因：工具结果是历史里唯一「可以重跑一遍」的东西，别的东西重跑不回来）。\n3. **短于 `min_chars` 的**——默认 400 字符，小于等于 400 的结果不动。\n4. **报错的结果**——内容以 `\"error\"` 开头的（比如 `error: snippet not found, nothing changed`）保留，因为失败的记录重跑不回来。\n\n被裁的那些，只留第一行的前 120 个字符加一句占位：`stub = f\"{first}\\n... [已裁剪：原来的 {len(content)} 字符，需要时重新读一遍]\"`。\n\n文件：`ch12/context.py`，第 81–82 行，关键行 `shrinkable = (i < limit and m[\"role\"] == \"tool\" and len(content) > min_chars and not content.startswith(\"error\"))`。",
+   "seconds": 3.48,
+   "account": {
+    "input": 26114,
+    "hit": 19456,
+    "miss": 6658,
+    "output": 749,
+    "cost": 0.001506
+   },
+   "map_chars": 11580,
+   "process": {
+    "counts": {
+     "read_file": 3
+    },
+    "files": 2
+   },
+   "file_ok": true,
+   "key_ok": true,
+   "hit": true
+  }
+ ]
+}

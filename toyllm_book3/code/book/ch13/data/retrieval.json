@@ -1,0 +1,107 @@
+{
+ "files": 86,
+ "chunks": 378,
+ "chars": 327135,
+ "build_seconds": 0.1,
+ "median_ms": 1.1,
+ "min_ms": 0.6,
+ "max_ms": 6.1,
+ "detail": {
+  "q1": {
+   "target": "ch06/stream.py",
+   "rank": 1,
+   "chunk_rank": 1,
+   "top": [
+    "ch06/stream.py",
+    "ch06/agent.py",
+    "ch06/stream.py",
+    "ch07/gateway.py",
+    "ch07/retry.py"
+   ]
+  },
+  "q2": {
+   "target": "ch07/adapters.py",
+   "rank": 5,
+   "chunk_rank": 11,
+   "top": [
+    "ch07/gateway.py",
+    "ch10/plots.py",
+    "ch07/wire.py",
+    "ch10/count.py",
+    "ch07/adapters.py"
+   ]
+  },
+  "q3": {
+   "target": "ch12/context.py",
+   "rank": 1,
+   "chunk_rank": 1,
+   "top": [
+    "ch12/context.py",
+    "ch12/context.py",
+    "ch12/context.py",
+    "ch06/agent.py",
+    "ch05/agent.py"
+   ]
+  },
+  "q4": {
+   "target": "ch09/tui.py",
+   "rank": 3,
+   "chunk_rank": 9,
+   "top": [
+    "ch09/bench.py",
+    "ch09/bench.py",
+    "ch09/tui.py",
+    "ch09/record.py",
+    "ch09/bench.py"
+   ]
+  },
+  "q5": {
+   "target": "ch05/agent.py",
+   "rank": 1,
+   "chunk_rank": 1,
+   "top": [
+    "ch05/agent.py",
+    "ch05/agent.py",
+    "ch05/escape.py",
+    "ch05/escape.py",
+    "ch05/agent.py"
+   ]
+  },
+  "q6": {
+   "target": "ch04/agent.py",
+   "rank": 1,
+   "chunk_rank": 1,
+   "top": [
+    "ch04/agent.py",
+    "ch12/readsize.py",
+    "ch12/context.py",
+    "ch10/agent.py",
+    "ch08/spin.py"
+   ]
+  },
+  "q7": {
+   "target": "ch08/spin.py",
+   "rank": 1,
+   "chunk_rank": 1,
+   "top": [
+    "ch08/spin.py",
+    "ch06/measure.py",
+    "ch08/capture.py",
+    "ch07/stateful.py",
+    "ch08/spin.py"
+   ]
+  },
+  "q8": {
+   "target": "ch12/context.py",
+   "rank": 1,
+   "chunk_rank": 1,
+   "top": [
+    "ch12/context.py",
+    "ch12/agent.py",
+    "ch11/agent.py",
+    "ch07/gateway.py",
+    "ch03/tool_tokens.py"
+   ]
+  }
+ }
+}
