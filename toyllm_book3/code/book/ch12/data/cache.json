@@ -1,0 +1,50 @@
+[
+ {
+  "label": "第一次",
+  "note": "没有任何缓存可命中",
+  "prompt": 7275,
+  "hit": 0,
+  "miss": 7275,
+  "seconds": 0.88
+ },
+ {
+  "label": "重复",
+  "note": "与上一次一字不差",
+  "prompt": 7275,
+  "hit": 7040,
+  "miss": 235,
+  "seconds": 0.69
+ },
+ {
+  "label": "追加",
+  "note": "在末尾多了一轮，前面没动",
+  "prompt": 7285,
+  "hit": 7040,
+  "miss": 245,
+  "seconds": 0.64
+ },
+ {
+  "label": "改中间",
+  "note": "第 350 行动了一个字符",
+  "prompt": 7279,
+  "hit": 4224,
+  "miss": 3055,
+  "seconds": 0.61
+ },
+ {
+  "label": "改开头",
+  "note": "系统提示词多了一个词",
+  "prompt": 7276,
+  "hit": 0,
+  "miss": 7276,
+  "seconds": 1.23
+ },
+ {
+  "label": "再重复",
+  "note": "与上一次一字不差",
+  "prompt": 7276,
+  "hit": 7040,
+  "miss": 236,
+  "seconds": 1.0
+ }
+]

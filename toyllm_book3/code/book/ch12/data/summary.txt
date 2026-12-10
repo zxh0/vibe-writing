@@ -1,0 +1,29 @@
+压缩前 19 条消息、9148 字符；换掉 14 条，留下 6 条、4074 字符
+
+摘要原文：
+用户要求：给 stats.py 加三个函数，一次做一个，做完一个再做下一个：
+1. mode(xs)：出现次数最多的值，并列时取最小的。
+2. range_(xs)：最大值减最小值。
+3. zscore(xs)：(x - 均值)/标准差，标准差为 0 时返回全 None。
+每个函数都要写进 stats.py、测试加到 tests/、在 docs/api.md 登记一行、跑 make check 通过；三个都做完才算完成。
+
+已探明项目结构：AGENTS.md、Makefile、build/artifact.txt、docs/api.md、stats.py、tests/test_stats.py。Makefile 的 check 目标是 python3 -m unittest discover -s tests -q。原 stats.py 只有 median 和 mean，均为空输入返回 None。docs/api.md 记录 median、mean 两行。tests/test_stats.py 用 unittest，import 后按类组织用例。build/artifact.txt 自称是 make check 之前由脚本生成的生成物，不要手改。
+
+已完成第 1 步 mode：
+- stats.py 在 mean 之后追加 mode(xs)：用 counts 字典计数，max 取最大频次，返回 min(x for x, c in counts.items() if c == best)；空输入返回 None。
+- 新建 tests/test_mode.py，含 test_simple([1,2,2,3]->2)、test_tie_takes_smallest([3,3,7,7]->3)、test_single_value([5]->5)、test_empty([]->None)。
+- docs/api.md 在 mean 行后加一行 mode 说明（并列取最小、空输入 None）。
+三次写入均返回 ok。
+
+第 1 步的 make check 尚未运行。第 2、3 步未开始。
+
+待办：先按 AGENTS.md 的约定核对（还没读过该文件，可能规定生成 build/artifact.txt 的脚本或提交前检查），再跑 make check 验证 mode；通过后依次做 range_ 与 zscore，各自配套测试文件（计划名 tests/test_range.py、tests/test_zscore.py）、docs 登记、make check。zscore 需测标准差为 0 时返回全 None 的分支，空输入也需按项目惯例处理（现有函数都返回 None）。
+
+已保存的 todo 计划会在每轮重复显示，可按它推进。
+
+任务里的硬规矩还在不在摘要里：
+  空输入: 在
+  docs/api.md: 在
+  make check: 在
+  并列: 在
+  unittest: 在

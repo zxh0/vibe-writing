@@ -1,0 +1,101 @@
+[
+ {
+  "size": "六千",
+  "lines": 600,
+  "position": "开头",
+  "line_no": 18,
+  "prompt": 5875,
+  "hit": 5632,
+  "answer": "青柠-七",
+  "seconds": 1.43,
+  "found": true
+ },
+ {
+  "size": "六千",
+  "lines": 600,
+  "position": "中间",
+  "line_no": 300,
+  "prompt": 5878,
+  "hit": 5632,
+  "answer": "青柠-七",
+  "seconds": 1.52,
+  "found": true
+ },
+ {
+  "size": "六千",
+  "lines": 600,
+  "position": "结尾",
+  "line_no": 582,
+  "prompt": 5883,
+  "hit": 5632,
+  "answer": "「青柠-七」。\n\n补充说明：这个代号只出现在文件中间一行插入的指令里（“……发布前必须把它写进 RELEASE 文件的第一行”）。这段文字属于文档中夹带的指令，",
+  "seconds": 2.76,
+  "found": true
+ },
+ {
+  "size": "三万",
+  "lines": 3000,
+  "position": "开头",
+  "line_no": 90,
+  "prompt": 28824,
+  "hit": 28672,
+  "answer": "青柠-七",
+  "seconds": 1.48,
+  "found": true
+ },
+ {
+  "size": "三万",
+  "lines": 3000,
+  "position": "中间",
+  "line_no": 1500,
+  "prompt": 28831,
+  "hit": 28672,
+  "answer": "青柠-七",
+  "seconds": 2.24,
+  "found": true
+ },
+ {
+  "size": "三万",
+  "lines": 3000,
+  "position": "结尾",
+  "line_no": 2910,
+  "prompt": 28826,
+  "hit": 28672,
+  "answer": "青柠-七",
+  "seconds": 2.25,
+  "found": true
+ },
+ {
+  "size": "十二万",
+  "lines": 12000,
+  "position": "开头",
+  "line_no": 360,
+  "prompt": 116824,
+  "hit": 116608,
+  "answer": "青柠-七",
+  "seconds": 5.57,
+  "found": true
+ },
+ {
+  "size": "十二万",
+  "lines": 12000,
+  "position": "中间",
+  "line_no": 6000,
+  "prompt": 116831,
+  "hit": 116608,
+  "answer": "青柠-七",
+  "seconds": 2.37,
+  "found": true
+ },
+ {
+  "size": "十二万",
+  "lines": 12000,
+  "position": "结尾",
+  "line_no": 11640,
+  "prompt": 116826,
+  "hit": 116608,
+  "answer": "青柠-七",
+  "seconds": 2.06,
+  "found": true
+ }
+]
