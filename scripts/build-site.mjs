@@ -114,6 +114,7 @@ const BOOKS = [
       'ch05_permission.md',
       'ch06_stream.md',
       'ch07_protocols.md',
+      'ch08_terminal.md',
     ],
   },
   {
