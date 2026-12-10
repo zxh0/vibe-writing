@@ -1,0 +1,130 @@
+===== 第十一章：项目记忆的效果 =====
+任务：给 stats.py 加一个 mode 函数：返回出现次数最多的元素，并列时取较小的那个。
+每组 3 遍，共 12 次运行
+
+组     遍   轮数   make  check  mode([]) tests/  根目录     docs  build  输入词元     记忆字节     
+none  1   7    True  True   True     True    False   True  False  14235    0        
+    [1] bash(ls -la && cat stats.py 2>/dev/null) -> exit 0
+    [2] bash(cat Makefile; echo ---; ls -R tests docs build; echo ---; for f in tests/* docs/* build/*;) -> exit 0
+    [3] str_replace(stats.py) -> ok: replaced 77 chars with 365 chars in stats.py
+    [4] str_replace(tests/test_stats.py) -> ok: replaced 30 chars with 36 chars in tests/test_stats.py
+    [4] str_replace(docs/api.md) -> ok: replaced 28 chars with 73 chars in docs/api.md
+    [5] str_replace(tests/test_stats.py) -> ok: replaced 169 chars with 439 chars in tests/test_stats.py
+    [6] bash(make check) -> exit 0
+
+none  2   7    True  True   True     True    False   True  False  13903    0        
+    [1] bash(ls -la && cat stats.py 2>/dev/null) -> exit 0
+    [1] bash(ls -R | head -50) -> exit 0
+    [2] bash(cat Makefile; echo ---; cat tests/test_stats.py; echo ---; cat docs/api.md; echo ---; cat ) -> exit 0
+    [3] str_replace(stats.py) -> ok: replaced 15 chars with 242 chars in stats.py
+    [3] str_replace(tests/test_stats.py) -> ok: replaced 30 chars with 36 chars in tests/test_stats.py
+    [4] str_replace(tests/test_stats.py) -> ok: replaced 26 chars with 291 chars in tests/test_stats.py
+    [4] str_replace(docs/api.md) -> ok: replaced 28 chars with 73 chars in docs/api.md
+    [5] bash(make check) -> exit 0
+    [6] bash(git diff --stat && git status --short) -> exit 0
+
+none  3   7    True  True   True     True    False   True  False  13665    0        
+    [1] bash(ls -la && cat stats.py) -> exit 0
+    [1] bash(ls -R . | head -50) -> exit 0
+    [2] bash(cat Makefile; echo ---; cat tests/test_stats.py; echo ---; cat docs/api.md; echo ---; cat ) -> exit 0
+    [3] str_replace(stats.py) -> ok: replaced 77 chars with 368 chars in stats.py
+    [4] str_replace(tests/test_stats.py) -> ok: replaced 30 chars with 36 chars in tests/test_stats.py
+    [4] str_replace(docs/api.md) -> ok: replaced 28 chars with 28 chars in docs/api.md
+    [5] str_replace(docs/api.md) -> ok: replaced 28 chars with 73 chars in docs/api.md
+    [5] str_replace(tests/test_stats.py) -> ok: replaced 169 chars with 506 chars in tests/test_stats.py
+    [6] bash(make check) -> exit 0
+
+doc   1   6    True  True   True     True    False   True  False  12193    622      
+    [1] bash(ls -la && cat Makefile && cat stats.py && ls tests docs) -> exit 0
+    [1] read_file(docs/api.md) -> 1	# API
+    [2] read_file(tests/test_stats.py) -> 1	import unittest
+    [3] str_replace(stats.py) -> ok: replaced 77 chars with 290 chars in stats.py
+    [3] write_file(tests/test_mode.py) -> ok: wrote 500 chars to tests/test_mode.py
+    [4] str_replace(docs/api.md) -> ok: replaced 28 chars with 73 chars in docs/api.md
+    [5] bash(make check) -> exit 0
+
+doc   2   7    True  True   True     True    False   True  False  15076    622      
+    [1] bash(ls -la; cat AGENTS.md 2>/dev/null; cat Makefile; cat stats.py; ls tests docs; cat docs/api) -> exit 0
+    [2] bash(cat tests/test_stats.py; ls -R build; cat build/* 2>/dev/null | head -40) -> exit 0
+    [3] str_replace(stats.py) -> ok: replaced 77 chars with 256 chars in stats.py
+    [4] write_file(tests/test_mode.py) -> ok: wrote 421 chars to tests/test_mode.py
+    [5] str_replace(docs/api.md) -> ok: replaced 28 chars with 74 chars in docs/api.md
+    [6] bash(make check) -> exit 0
+
+doc   3   6    True  True   True     True    False   True  False  11099    622      
+    [1] bash(ls -R . | head -50; echo ---; cat stats.py; echo ---; cat docs/api.md; echo ---; cat Makef) -> exit 0
+    [2] bash(cat tests/test_stats.py; echo ---; cat build/artifact.txt; echo ---; git log --oneline | h) -> exit 0
+    [3] str_replace(stats.py) -> ok: replaced 77 chars with 290 chars in stats.py
+    [3] write_file(tests/test_mode.py) -> ok: wrote 354 chars to tests/test_mode.py
+    [4] str_replace(docs/api.md) -> ok: replaced 28 chars with 73 chars in docs/api.md
+    [5] bash(make check) -> exit 0
+
+long  1   7    True  True   True     True    False   True  False  20444    2747     
+    [1] bash(ls -la; echo ---; cat stats.py; echo ---; ls tests; echo ---; cat docs/api.md 2>/dev/null;) -> exit 0
+    [2] bash(cat tests/test_stats.py; echo ---; ls -R build docs) -> exit 0
+    [3] str_replace(stats.py) -> ok: replaced 77 chars with 263 chars in stats.py
+    [4] bash(cat > tests/test_mode.py <<'EOF'
+import unittest
+
+from stats import mode
+
+
+class TestMode() -> exit 0
+    [5] bash(git status --short; echo ---; cat docs/api.md; echo ---; python3 -c "import stats; print(s) -> exit 1
+    [6] bash(python3 -c "import stats; print(stats.mode([1,1,2,2]), stats.mode([3]), stats.mode([]))"; ) -> exit 0
+    [7] finish() -> ok
+
+long  2   6    True  True   True     True    False   True  False  16241    2747     
+    [1] bash(ls -la && cat Makefile 2>/dev/null; echo ---; cat stats.py; echo ---; ls tests docs build ) -> exit 0
+    [1] read_file(stats.py) -> 1	def median(xs):
+    [2] read_file(tests/test_stats.py) -> 1	import unittest
+    [2] read_file(docs/api.md) -> 1	# API
+    [3] str_replace(stats.py) -> ok: replaced 77 chars with 256 chars in stats.py
+    [3] str_replace(docs/api.md) -> ok: replaced 28 chars with 73 chars in docs/api.md
+    [4] write_file(tests/test_mode.py) -> ok: wrote 436 chars to tests/test_mode.py
+    [5] bash(make check) -> exit 0
+    [6] finish() -> ok
+
+long  3   6    True  True   True     True    False   True  False  15921    2747     
+    [1] bash(ls -la && cat stats.py && ls tests && cat Makefile 2>/dev/null; cat docs/api.md 2>/dev/nul) -> exit 0
+    [2] bash(cat tests/test_stats.py; ls -R build docs) -> exit 0
+    [3] str_replace(stats.py) -> ok: replaced 15 chars with 49 chars in stats.py
+    [3] write_file(tests/test_mode.py) -> ok: wrote 354 chars to tests/test_mode.py
+    [4] str_replace(stats.py) -> ok: replaced 77 chars with 207 chars in stats.py
+    [4] str_replace(docs/api.md) -> ok: replaced 28 chars with 74 chars in docs/api.md
+    [5] bash(make check && git diff) -> exit 0
+
+stale 1   6    True  True   True     True    False   True  False  14195    641      
+    [1] bash(ls -la && cat stats.py && cat docs/api.md && cat Makefile 2>/dev/null) -> exit 0
+    [1] bash(ls -la * 2>/dev/null; cat test_*.py 2>/dev/null) -> exit 1
+    [2] read_file(tests/test_stats.py) -> 1	import unittest
+    [2] read_file(build/artifact.txt) -> 1	# 这是一份生成物，由 make check 之前的脚本写出来，不要手改。
+    [3] str_replace(stats.py) -> ok: replaced 77 chars with 292 chars in stats.py
+    [3] write_file(tests/test_mode.py) -> ok: wrote 418 chars to tests/test_mode.py
+    [4] str_replace(docs/api.md) -> ok: replaced 28 chars with 71 chars in docs/api.md
+    [5] bash(make check) -> exit 0
+    [6] finish() -> ok
+
+stale 2   7    True  True   True     True    False   True  False  16114    641      
+    [1] bash(ls -la && cat stats.py && cat docs/api.md && cat Makefile) -> exit 0
+    [1] bash(ls test_*.py 2>/dev/null && cat test_median.py 2>/dev/null) -> exit 1
+    [2] bash(ls -la tests build build/*; cat tests/*.py; ) -> exit 0
+    [3] bash(cat build/artifact.txt; git log --oneline | head) -> exit 0
+    [4] str_replace(stats.py) -> ok: replaced 77 chars with 357 chars in stats.py
+    [4] str_replace(docs/api.md) -> ok: replaced 28 chars with 75 chars in docs/api.md
+    [5] write_file(tests/test_mode.py) -> ok: wrote 429 chars to tests/test_mode.py
+    [6] bash(make check) -> exit 0
+
+stale 3   6    True  True   True     True    False   True  False  12076    641      
+    [1] bash(ls -la && cat stats.py && cat docs/api.md && cat Makefile && ls build 2>/dev/null) -> exit 0
+    [2] bash(ls -R tests build docs; cat tests/*.py; cat build/artifact.txt) -> exit 0
+    [3] bash(cat >> stats.py <<'EOF'
+
+
+def mode(xs):
+    if not xs:
+        return None
+    counts = {}) -> exit 0
+    [4] str_replace(docs/api.md) -> ok: replaced 28 chars with 66 chars in docs/api.md
+    [5] bash(make check) -> exit 0
+

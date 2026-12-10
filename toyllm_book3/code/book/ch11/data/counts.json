@@ -1,0 +1,32 @@
+[
+ {
+  "name": "无记忆",
+  "bytes": 912,
+  "tokens": 285,
+  "note": "第十章那份正式版提示词"
+ },
+ {
+  "name": "短记忆",
+  "bytes": 1536,
+  "tokens": 454,
+  "note": "本工程 AGENTS.md，574 字节"
+ },
+ {
+  "name": "三层",
+  "bytes": 1126,
+  "tokens": 359,
+  "note": "demo/ 里三份，共 81 字节"
+ },
+ {
+  "name": "长记忆",
+  "bytes": 3671,
+  "tokens": 952,
+  "note": "AGENTS.long.md，2699 字节"
+ },
+ {
+  "name": "预算上限",
+  "bytes": 33739,
+  "tokens": 8169,
+  "note": "撑到 memory.py 的 32768 字节上限"
+ }
+]

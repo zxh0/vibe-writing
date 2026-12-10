@@ -1,0 +1,20 @@
+===== 第1遍：先干活，再让它自己写记忆 =====
+-- 干活用了 7 轮，词元 13435+1252
+-- 写记忆用了 4 轮
+-- 它写下 538 字节：
+- 检查命令是 `make check`（等价于 `python3 -m unittest discover -s tests -q`），没有别的脚本。
+- 约定：`median`/`mean`/`mode` 对空输入都返回 `None`，新增函数要遵守。
+- 新函数还得加进 `tests/test_stats.py` 顶部的 `from stats import ...`，并在 `docs/api.md` 按“一行一条中文说明”补条目。
+- `build/artifact.txt` 是生成物（文件头自称由脚本写出），不要手改。
+- `stats.py` 目前零 import、纯手写实现，风格是全局函数 + 函数间空两行。
+
+===== 第2遍：先干活，再让它自己写记忆 =====
+-- 干活用了 11 轮，词元 26523+1506
+-- 写记忆用了 3 轮
+-- 它写下 486 字节：
+- 检查只有 `make check`（= `python3 -m unittest discover -s tests -q`）；项目是扁平布局，测试直接 `from stats import ...`，无第三方依赖。
+- 所有统计函数的约定：空输入返回 `None`，不抛异常。
+- `mode(xs)` 计数并列时取较小的元素，不要改成“先出现者”或返回列表。
+- `build/artifact.txt` 是生成物，不要手改。
+- 新增函数要同步在 `docs/api.md` 按中文一行一条补上签名与空输入行为。
+

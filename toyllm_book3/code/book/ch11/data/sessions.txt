@@ -1,0 +1,20 @@
+===== 一、中断在工具调用中间 =====
+A. 原样重发（assistant 说要调工具，结果没写回）
+   HTTP 400 An assistant message with 'tool_calls' must be followed by tool messages responding to each 'tool_call_id'. (insufficient tool messages following tool_calls message)
+B. 补 1 条 error 结果再发
+   (又调了一次工具)
+C. 从日志重建历史（id 自己编，没存 reasoning_content）
+   HTTP 400 The `reasoning_content` in the thinking mode must be passed back to the API.
+
+===== 第1遍：第一阶段，只读，跑到第二轮强行停 =====
+-- 停下时 2 轮，词元 2652+135，会话存了 7 行
+===== 第1遍：接着跑（读回会话）=====
+-- 轮数 4，read_file 0，输入词元 8460，过关 True，mode([])=None
+===== 第1遍：换个进程从头问（只有项目记忆，没有会话）=====
+-- 轮数 8，read_file 0，输入词元 16153，过关 True，mode([])=None
+===== 第2遍：第一阶段，只读，跑到第二轮强行停 =====
+-- 停下时 2 轮，词元 2798+307，会话存了 7 行
+===== 第2遍：接着跑（读回会话）=====
+-- 轮数 3，read_file 0，输入词元 7020，过关 True，mode([])=None
+===== 第2遍：换个进程从头问（只有项目记忆，没有会话）=====
+-- 轮数 6，read_file 2，输入词元 12188，过关 True，mode([])=None
