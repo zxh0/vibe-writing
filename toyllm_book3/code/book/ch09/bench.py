@@ -4,7 +4,7 @@
 喂给 screen.py 那个模型，顺便数一件眼睛看不到的事：一帧写到一半时，屏幕上
 有多少个字节的位置既不是上一帧、也不是这一帧，那就是「闪」的窗口。
 
-    python3 bench.py            # 打印表格，写 results.json
+    python3 bench.py            # 打印表格，写 data/results.json
 """
 import json
 import time
@@ -110,8 +110,8 @@ def main():
     print(f"全量重画 {t_full} 字节，差分 {t_diff} 字节，"
           f"差 {t_full / t_diff:.1f} 倍")
 
-    json.dump(result, open("results.json", "w"), indent=2)
-    print("\n结果写进 results.json")
+    json.dump(result, open("data/results.json", "w"), indent=2)
+    print("\n结果写进 data/results.json")
 
 
 if __name__ == "__main__":

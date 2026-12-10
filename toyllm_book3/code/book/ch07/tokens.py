@@ -28,7 +28,7 @@ SMALL = [{
                    "required": ["command"]},
 }]
 
-# 同一个工具，描述从两行撑到四十行，把“工具定义占多少输入”放大
+# 同一个工具，描述从一句撑到四十句，把“工具定义占多少输入”放大
 BIG = [{
     "name": "bash",
     "description": "Run one shell command. " + "This tool runs a command in a shell. " * 40,
@@ -97,18 +97,15 @@ def main():
             # 命中与否正是这张表要看的东西
             ask(provider, tools)
             reported, cached = read_usage(provider, ask(provider, tools))
+            # Chat 和 Responses 报的数已经含缓存，Messages 不含，得加回去
+            real = reported if provider != "messages" else reported + cached
             rows.append({"provider": provider, "tools": label,
-                         "reported": reported, "cached": cached})
-            print(f"{provider:9s} {label:4s} 报出来={reported:4d} 命中缓存={cached:4d}")
+                         "reported": reported, "cached": cached,
+                         "real": real})
+            print(f"{provider:9s} {label:4s} 报出来={reported:4d} "
+                  f"命中缓存={cached:4d} 真实输入={real:4d}")
 
-    print("\n把命中缓存加回去，看真实输入：")
-    for provider in ("chat", "messages", "responses"):
-        for label in ("小工具", "大工具"):
-            r = next(x for x in rows if x["provider"] == provider and x["tools"] == label)
-            print(f"{provider:9s} {label:4s} {r['reported']:4d} + {r['cached']:4d}"
-                  f" = {r['reported'] + r['cached']:4d}")
-
-    with open("tokens.json", "w") as f:
+    with open("data/tokens.json", "w") as f:
         json.dump(rows, f, ensure_ascii=False, indent=2)
 
 

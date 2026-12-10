@@ -1,0 +1,13 @@
+A. store=True 先来一轮
+200 id=56e54174-ceff-4a26-b237-6a6b48c735bb store=False
+
+A2. 第一轮让模型记住 7391，第二轮用 previous_response_id 问
+200 '不知道'
+
+第一轮拿到 function_call：call_id=call_00_tLbTrqxlZioN3hwbOuB94420 name=bash arguments={"command": "ls -la"}
+
+B. 只发工具结果 + previous_response_id
+400 {"error": {"message": "No tool call found for tool output with call_id call_00_tLbTrqxlZioN3hwbOuB94420. (request_id: bd6204f9-fb71-4589-b25c-1686334d8df1)", "type": "invalid_request_error", "param": null, "code": "invalid_request_error"}}
+
+C. 整份回传上一轮的 output 条目（含 reasoning），无 previous_response_id
+200 'The current directory contains two files: `a.txt` and `b.txt`.'

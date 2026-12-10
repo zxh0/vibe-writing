@@ -11,7 +11,7 @@ choice.png：三份提示词下，读文件走的是 read_file 还是 bash 里�
 用法（在本目录下）：
     uv run plots.py
 
-数据来自同目录的 counts.json（count.py 数出来的）与 results.json（bench.py
+数据来自 data/counts.json（count.py 数出来的）与 results.json（bench.py
 跑出来的），都是 2026-12-09 这一次；图片写到 toyllm_book3/images/ch10/。
 """
 
@@ -30,8 +30,8 @@ plt.rcParams["figure.dpi"] = 200
 
 HERE = Path(__file__).resolve().parent
 OUT = HERE.parents[2] / "images" / "ch10"
-COUNTS = json.loads((HERE / "counts.json").read_text())
-RUNS = json.loads((HERE / "results.json").read_text())
+COUNTS = json.loads((HERE / "data" / "counts.json").read_text())
+RUNS = json.loads((HERE / "data" / "results.json").read_text())
 
 GREY = "#B8B8B8"
 BLUE = "#9DB4CE"

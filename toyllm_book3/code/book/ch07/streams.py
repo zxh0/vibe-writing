@@ -3,7 +3,7 @@
 用途是画图：三条时间线并排，看得出三家的碎片粒度不同，思考与正文的分界也不同。
 
 用法（在本目录下）：
-    python3 streams.py      # 结果写到 streams.json
+    python3 streams.py      # 结果写到 data/streams.json
 """
 import json
 import time
@@ -32,5 +32,5 @@ def run(name):
 
 if __name__ == "__main__":
     out = {name: run(name) for name in ("chat", "messages", "responses")}
-    json.dump(out, open("streams.json", "w"), ensure_ascii=False, indent=1)
-    print("wrote streams.json")
+    json.dump(out, open("data/streams.json", "w"), ensure_ascii=False, indent=1)
+    print("wrote data/streams.json")

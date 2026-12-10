@@ -1,0 +1,35 @@
+[
+ {
+  "provider": "chat",
+  "passed": true,
+  "calls": 5,
+  "turns": 5,
+  "input": 4637,
+  "cached": 3456,
+  "output": 641,
+  "thinking": 33,
+  "cost": 0.0006
+ },
+ {
+  "provider": "messages",
+  "passed": true,
+  "calls": 4,
+  "turns": 4,
+  "input": 3191,
+  "cached": 2176,
+  "output": 360,
+  "thinking": 33,
+  "cost": 0.0004
+ },
+ {
+  "provider": "responses",
+  "passed": true,
+  "calls": 5,
+  "turns": 5,
+  "input": 4723,
+  "cached": 3584,
+  "output": 685,
+  "thinking": 47,
+  "cost": 0.0006
+ }
+]

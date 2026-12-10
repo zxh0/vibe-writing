@@ -7,7 +7,7 @@
 工具定义在不同协议里的写法不同，占的词元也不同。
 
 用法：
-    python3 compare.py            # 结果写到 results.json
+    python3 compare.py            # 结果写到 data/results.json
 """
 import json
 import statistics
@@ -49,7 +49,7 @@ def main():
                 print(name, "tools" if tools else "no-tools",
                       row["first"], row["total"], row["events"],
                       row["usage"], row["thinking_chars"])
-    json.dump(rows, open("results.json", "w"), ensure_ascii=False, indent=1)
+    json.dump(rows, open("data/results.json", "w"), ensure_ascii=False, indent=1)
 
     print("\n=== 中位数 ===")
     for name in ("chat", "messages", "responses"):

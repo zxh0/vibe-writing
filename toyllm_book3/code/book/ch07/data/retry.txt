@@ -1,0 +1,27 @@
+第七章 退避一次跑完的记录
+运行：2026-12-10，本机 macOS，本地假服务器（127.0.0.1:8766），失败序列 429(Retry-After=2)、429、503
+
+$ python3 retry.py
+  第1次 429，等2.45秒（Retry-After=2）
+  第2次 429，等1.74秒
+  第3次 503，等3.90秒
+成功：第4次，总共8.12秒，抖动开
+服务器看到的请求时刻：[0.03, 2.48, 4.22, 8.12]
+
+$ python3 retry.py --no-jitter
+  第1次 429，等2.00秒（Retry-After=2）
+  第2次 429，等2.00秒
+  第3次 503，等4.00秒
+成功：第4次，总共8.05秒，抖动关
+服务器看到的请求时刻：[0.02, 2.03, 4.04, 8.05]
+
+$ python3 tests.py
+ok   test_error_events
+ok   test_incomplete_reason
+ok   test_message_delta_keeps_input
+ok   test_message_start_counts_cache
+ok   test_pause_turn_is_error
+ok   test_retry_after_is_a_floor
+ok   test_retry_after_seconds_and_date
+ok   test_unknown_finish_is_error
+所有测试通过

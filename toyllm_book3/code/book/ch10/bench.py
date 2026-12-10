@@ -4,7 +4,7 @@
 判对错，再记下过程：第几轮做了什么、用没用`read_file`、有没有跑测试。
 
 用法：python3 bench.py
-输出：results.json（给plots.py）、results.txt（同一次运行的完整记录）
+输出：data/results.json（给plots.py）、data/results.txt（同一次运行的完整记录）
 """
 import json
 import os
@@ -67,7 +67,7 @@ def main():
             for rep in range(1, REPEATS + 1):
                 runs.append(one(task_name, task, task_kind, kind, rep))
 
-    json.dump(runs, open(os.path.join(HERE, "results.json"), "w"),
+    json.dump(runs, open(os.path.join(HERE, "data", "results.json"), "w"),
               ensure_ascii=False, indent=1)
 
     print("\n\n======== 汇总 ========")

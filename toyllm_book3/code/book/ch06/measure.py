@@ -1,6 +1,6 @@
 """第六章的计时实验：把首字延迟和生成速度分开量。
 
-    python3 measure.py            # 跑一轮，结果写到 results.json
+    python3 measure.py            # 跑一轮，结果写到 data/results.json
     python3 measure.py 2          # 每个输入长度跑两遍
 
 输入那一组只问一句话，前缀从0字加到几万字；输出那一组输入很小，只改要它写多长。
@@ -130,9 +130,9 @@ def main():
             print(f"{name} rep{r}: prompt={row['prompt_tokens']} out={row['output_tokens']} "
                   f"first_byte={row['first_byte']:.2f} first_content={row['first_content']} "
                   f"total={row['last']:.2f}")
-    with open(os.path.join(os.path.dirname(__file__), "results.json"), "w") as f:
+    with open(os.path.join(os.path.dirname(__file__), "data", "results.json"), "w") as f:
         json.dump(rows, f, indent=1, ensure_ascii=False)
-    print("wrote results.json")
+    print("wrote data/results.json")
 
 
 if __name__ == "__main__":

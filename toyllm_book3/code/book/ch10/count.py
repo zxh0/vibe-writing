@@ -5,7 +5,7 @@
 跨厂商之间会有几个百分点的偏差，但同一个表里的数字彼此可比。
 
 用法：python3 count.py
-输出：counts.json
+输出：data/counts.json
 """
 import json
 import os
@@ -94,7 +94,7 @@ def main():
     big = open(os.path.join(HERE, "prompts", "codex-gpt-5.2.md"), encoding="utf-8").read()
     out["codex-gpt-5.2 分段"] = slices(big, 8)
 
-    json.dump(out, open(os.path.join(HERE, "counts.json"), "w"),
+    json.dump(out, open(os.path.join(HERE, "data", "counts.json"), "w"),
               ensure_ascii=False, indent=1)
 
     print(f"{'提示词':<28}{'词元':>7}{'字符':>8}{'英文词':>8}  MUST never always")

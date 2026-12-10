@@ -17,6 +17,7 @@ Agent那边只看见四样：一段正文、一段思考、若干工具调用、
 """
 import json
 import os
+import sys
 import time
 import urllib.request
 
@@ -34,6 +35,7 @@ class Turn:
         self.thinking = ""        # 思考，协议不提供时是空串
         self.calls = []           # [{"id":..,"name":..,"arguments":{..}}]，参数已解析
         self.finish = "end"       # end / tools / truncated / error
+        self.error = ""           # finish 为 error 时，服务端给的原文
         self.usage = {"input": 0, "output": 0, "cached": 0, "thinking": 0}
         self.first = None         # 第一个词元到达的时刻
         self.total = 0.0          # 整轮耗时
@@ -53,7 +55,7 @@ def _post(path, body):
         headers["Authorization"] = "Bearer " + KEY
     req = urllib.request.Request(BASE + path, data=json.dumps(body).encode(),
                                  headers=headers)
-    return urllib.request.urlopen(req)
+    return urllib.request.urlopen(req, timeout=120)
 
 
 def _events(resp):
@@ -73,6 +75,26 @@ def _events(resp):
             return
         yield name, json.loads(payload)
         name = ""
+
+
+# 结束原因的映射表。三套取值一个都不重合，所以必须逐个列出来；
+# 没列到的值说明我们没见过它，按 error 处理，不要猜成 end。
+CHAT_FINISH = {"stop": "end", "tool_calls": "tools",
+               "length": "truncated", "content_filter": "error"}
+MSG_FINISH = {"end_turn": "end", "tool_use": "tools",
+              "max_tokens": "truncated", "stop_sequence": "end",
+              "pause_turn": "error", "refusal": "error"}
+
+
+def _finish(mapping, value):
+    """查表；表里没有的值不猜，记一条日志，交给上层当错误。"""
+    if value is None:
+        return "end"
+    if value not in mapping:
+        print(f"[adapter] 未知的结束原因 {value!r}，按 error 处理",
+              file=sys.stderr)
+        return "error"
+    return mapping[value]
 
 
 class Provider:
@@ -139,6 +161,11 @@ class ChatProvider(Provider):
         return turn
 
     def _handle(self, ev, turn, t0):
+        err = ev.get("error")
+        if err:                              # 流中间的错，不能当成说完了
+            turn.finish = "error"
+            turn.error = err.get("message") or json.dumps(err, ensure_ascii=False)
+            return
         for choice in ev.get("choices") or []:
             delta = choice.get("delta") or {}
             if delta.get("reasoning_content"):
@@ -159,9 +186,7 @@ class ChatProvider(Provider):
                     slot["buf"].append(fn["arguments"])
                     self._emit(turn, t0, "call", "")
             if choice.get("finish_reason"):
-                turn.finish = {"stop": "end", "tool_calls": "tools",
-                               "length": "truncated"}.get(choice["finish_reason"],
-                                                          "end")
+                turn.finish = _finish(CHAT_FINISH, choice["finish_reason"])
         if ev.get("usage"):
             u = ev["usage"]
             cached = u.get("prompt_cache_hit_tokens",
@@ -221,11 +246,17 @@ class MessagesProvider(Provider):
 
     def _handle(self, ev, turn, t0):
         kind = ev.get("type")
-        if kind == "message_start":
+        if kind == "error":
+            turn.finish = "error"
+            turn.error = ((ev.get("error") or {}).get("message")
+                          or json.dumps(ev, ensure_ascii=False))
+        elif kind == "message_start":
             u = (ev.get("message") or {}).get("usage") or {}
-            turn.usage = {"input": u.get("input_tokens", 0), "output": 0,
-                          "cached": u.get("cache_read_input_tokens", 0),
-                          "thinking": 0}
+            cached = u.get("cache_read_input_tokens", 0)
+            # 和 message_delta 一样：input_tokens 不含缓存读和缓存写
+            turn.usage = {"input": (u.get("input_tokens", 0) + cached
+                                    + u.get("cache_creation_input_tokens", 0)),
+                          "output": 0, "cached": cached, "thinking": 0}
         elif kind == "content_block_start":
             block = ev.get("content_block") or {}
             if block.get("type") == "tool_use":
@@ -247,18 +278,21 @@ class MessagesProvider(Provider):
                 turn._sig = delta.get("signature", "")
         elif kind == "message_delta":
             stop = (ev.get("delta") or {}).get("stop_reason")
-            turn.finish = {"end_turn": "end", "tool_use": "tools",
-                           "max_tokens": "truncated"}.get(stop, "end")
+            turn.finish = _finish(MSG_FINISH, stop)
             u = ev.get("usage") or {}
-            cached = u.get("cache_read_input_tokens", 0)
-            # Messages的input_tokens不含缓存命中那部分，另外两家含。
-            # 不把cache_read加回来，三家的“输入”就没法比。
-            turn.usage["input"] = (u.get("input_tokens", 0) + cached
-                                   + u.get("cache_creation_input_tokens", 0))
-            turn.usage["cached"] = cached
-            turn.usage["output"] = u.get("output_tokens", 0)
-            turn.usage["thinking"] = (u.get("output_tokens_details") or {}) \
-                .get("thinking_tokens", 0)
+            # message_delta 里的字段是可选的，缺了就保留 message_start 的值。
+            # 原生 Anthropic 这里通常只带 output_tokens，整份覆盖会把输入清零。
+            if "input_tokens" in u:
+                turn.usage["input"] = (u["input_tokens"]
+                                       + u.get("cache_read_input_tokens", 0)
+                                       + u.get("cache_creation_input_tokens", 0))
+            if "cache_read_input_tokens" in u:
+                turn.usage["cached"] = u["cache_read_input_tokens"]
+            if "output_tokens" in u:
+                turn.usage["output"] = u["output_tokens"]
+            details = u.get("output_tokens_details") or {}
+            if "thinking_tokens" in details:
+                turn.usage["thinking"] = details["thinking_tokens"]
 
     def _commit(self, turn):
         blocks = []
@@ -329,10 +363,20 @@ class ResponsesProvider(Provider):
                     if call["id"] == item.get("call_id"):
                         call["arguments"] = json.loads(item.get("arguments") or "{}")
         elif kind in ("response.completed", "response.incomplete", "response.failed"):
-            turn.finish = ("tools" if turn.calls else
-                           "truncated" if kind == "response.incomplete" else
-                           "error" if kind == "response.failed" else "end")
-            u = (ev.get("response") or {}).get("usage") or {}
+            resp = ev.get("response") or {}
+            if kind == "response.failed":
+                turn.finish = "error"
+                turn.error = ((resp.get("error") or {}).get("message")
+                              or json.dumps(resp, ensure_ascii=False))
+            elif kind == "response.incomplete":
+                # 被截断也分两种：撞了长度上限，还是被内容过滤器掐了
+                reason = (resp.get("incomplete_details") or {}).get("reason")
+                turn.finish = "truncated" if reason == "max_output_tokens" else "error"
+                if turn.finish == "error":
+                    turn.error = "incomplete: " + str(reason)
+            else:
+                turn.finish = "tools" if turn.calls else "end"
+            u = resp.get("usage") or {}
             turn.usage = {
                 "input": u.get("input_tokens", 0),
                 "output": u.get("output_tokens", 0),

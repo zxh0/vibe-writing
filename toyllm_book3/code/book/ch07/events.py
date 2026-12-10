@@ -4,7 +4,7 @@
 Messages有八种名字，Responses有十一种。粒度不同，客户端要写的分支就不同。
 
 用法（在本目录下）：
-    python3 events.py       # 结果写到 events.json
+    python3 events.py       # 结果写到 data/events.json
 """
 import json
 import os
@@ -57,7 +57,7 @@ if __name__ == "__main__":
     out["responses"] = count("/responses",
                              {"model": MODEL, "max_output_tokens": 512,
                               "stream": True, "input": QUESTION})
-    json.dump(out, open("events.json", "w"), ensure_ascii=False, indent=1)
+    json.dump(out, open("data/events.json", "w"), ensure_ascii=False, indent=1)
     for name, counts in out.items():
         total = sum(counts.values())
         print(f"{name:9s} 共{total:4d} 个事件，{len(counts)} 种：{counts}")

@@ -95,6 +95,9 @@ def run(provider_name, task):
         if turn.finish == "truncated":
             print("[stats] 被截断，当任务没做完处理")
             break
+        if turn.finish == "error":
+            print(f"[stats] 这一轮出错：{turn.error or '服务端没给原文'}")
+            break
         if not turn.calls:
             break
         pairs = []

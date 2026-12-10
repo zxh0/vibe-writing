@@ -4,7 +4,7 @@
 # ///
 """生成第七章的数据图：同一句话在三套协议里被拆成多少个事件。
 
-数据来自同目录的 events.json（events.py 跑出来的，2026-12-08）。
+数据来自 data/events.json（events.py 跑出来的，2026-12-08）。
 事件按用途分三类，颜色越好越细：内容碎片、结构事件、元信息与收尾。
 图片写到 toyllm_book3/images/ch07/。
 
@@ -25,7 +25,7 @@ plt.rcParams["figure.dpi"] = 200
 
 HERE = Path(__file__).resolve().parent
 OUT = HERE.parents[2] / "images" / "ch07"
-COUNTS = json.loads((HERE / "events.json").read_text())
+COUNTS = json.loads((HERE / "data" / "events.json").read_text())
 
 DELTA = "#A7D3B0"        # 内容碎片
 STRUCT = "#F3C9A0"       # 结构事件

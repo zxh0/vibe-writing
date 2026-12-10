@@ -24,7 +24,7 @@ python3 capture.py spin
 python3 capture.py input
 ```
 
-`results.txt` 是上面这些命令一次跑完的完整输出（2026-12-08，macOS 14.8.9，Python 3.13.12），正文引的都是它。要重新生成：
+`data/results.txt` 是上面这些命令一次跑完的完整输出（2026-12-08，macOS 14.8.9，Python 3.13.12），正文引的都是它。要重新生成：
 
 ```bash
 for d in stty echo kill eof intr raw rawintr; do python3 flow.py $d; done

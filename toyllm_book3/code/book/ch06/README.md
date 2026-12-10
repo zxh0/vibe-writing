@@ -2,8 +2,8 @@
 
 * `stream.py`：最小的流式客户端。逐行读SSE，把碎片拼回完整回复，记下第一个字节、第一个词元、第一句正文的时刻。`--raw 8`只看前8行原始数据，`--tools`带上一个工具，`--cancel-after 12`在第12个chunk之后主动断开。
 * `agent.py`：把第二章的聊天程序改成流式。和第三章同一套原生工具调用，只留一个`bash`，好把注意力放在流上。`--no-stream`是对照组，`--cut 20`模拟用户在第20个chunk按下Esc。
-* `measure.py`：计时实验。四组不同长度的输入、两组不同长度的输出，每组跑两遍，结果写到`results.json`。
-* `plots.py`：把`results.json`画成`images/ch06/timing.png`和`burst.png`（PEP 723，`uv run plots.py`）。
+* `measure.py`：计时实验。四组不同长度的输入、两组不同长度的输出，每组跑两遍，结果写到`data/results.json`。
+* `plots.py`：把`data/results.json`画成`images/ch06/timing.png`和`burst.png`（PEP 723，`uv run plots.py`）。
 * `demo/`：和前几章一样的小项目，`stats.py`里`median`故意写错，留给Agent修。
 
 `stream.py`不需要密钥以外的东西，随便在哪个目录跑：

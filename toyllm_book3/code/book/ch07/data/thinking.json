@@ -1,0 +1,75 @@
+[
+ {
+  "case": "chat 默认",
+  "provider": "chat",
+  "extra": {},
+  "status": 200,
+  "input": 43,
+  "thinking": 20
+ },
+ {
+  "case": "chat thinking=disabled",
+  "provider": "chat",
+  "extra": {
+   "thinking": {
+    "type": "disabled"
+   }
+  },
+  "status": 200,
+  "input": 17,
+  "thinking": 0
+ },
+ {
+  "case": "messages 默认",
+  "provider": "messages",
+  "extra": {},
+  "status": 200,
+  "input": 43,
+  "thinking": 18
+ },
+ {
+  "case": "messages thinking=off",
+  "provider": "messages",
+  "extra": {
+   "thinking": {
+    "type": "disabled"
+   }
+  },
+  "status": 200,
+  "input": 17,
+  "thinking": 0
+ },
+ {
+  "case": "messages budget=1024",
+  "provider": "messages",
+  "extra": {
+   "thinking": {
+    "type": "enabled",
+    "budget_tokens": 1024
+   }
+  },
+  "status": 200,
+  "input": 43,
+  "thinking": 41
+ },
+ {
+  "case": "responses 默认",
+  "provider": "responses",
+  "extra": {},
+  "status": 200,
+  "input": 43,
+  "thinking": 27
+ },
+ {
+  "case": "responses effort=low",
+  "provider": "responses",
+  "extra": {
+   "reasoning": {
+    "effort": "low"
+   }
+  },
+  "status": 200,
+  "input": 43,
+  "thinking": 31
+ }
+]

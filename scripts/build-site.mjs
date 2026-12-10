@@ -113,6 +113,7 @@ const BOOKS = [
       'ch04_coding_tools.md',
       'ch05_permission.md',
       'ch06_stream.md',
+      'ch07_protocols.md',
     ],
   },
   {

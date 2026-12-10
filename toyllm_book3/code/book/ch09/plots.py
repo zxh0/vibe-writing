@@ -7,7 +7,7 @@
 用法（在本目录下）：
     uv run plots.py
 
-数据来自同目录的 results.json（bench.py 跑出来的，本机，2026-12-09）；
+数据来自 data/results.json（bench.py 跑出来的，本机，2026-12-09）；
 图片写到 toyllm_book3/images/ch09/。
 """
 
@@ -25,7 +25,7 @@ plt.rcParams["figure.dpi"] = 200
 
 HERE = Path(__file__).resolve().parent
 OUT = HERE.parents[2] / "images" / "ch09"
-ROWS = json.loads((HERE / "results.json").read_text())
+ROWS = json.loads((HERE / "data" / "results.json").read_text())
 
 FULL = "#C9A2A2"
 DIFF = "#7FA8C9"
