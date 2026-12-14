@@ -154,6 +154,31 @@ const BOOKS = [
     published: [],
   },
   {
+    dir: 'infra_book',
+    route: 'infra',
+    title: '拆解大模型API',
+    status: '初稿',
+    blurb: '每天都在调 OpenAI、Claude、DeepSeek、Gemini 的 API，请求背后到底发生了什么？只用公开资料，沿着一次 API 请求往下走，从接入层、调度、PD 分离、KV 缓存一直拆到芯片、机房和成本账。',
+    cover: 'aigc/front.webp',
+    published: [
+      '_preface.md',
+      'ch01_journey.md',
+      'ch02_gateway.md',
+      'ch03_engine.md',
+      'ch04_routing.md',
+      'ch05_pd_disagg.md',
+      'ch06_moe_ep.md',
+      'ch07_kv_storage.md',
+      'ch08_hardware.md',
+      'ch09_network.md',
+      'ch10_datacenter.md',
+      'ch11_cost.md',
+      'ch12_reliability.md',
+      'ch13_safety.md',
+      'appendix.md',
+    ],
+  },
+  {
     dir: 'ann_book',
     route: 'ann',
     title: '人人能懂的人工神经网络',
@@ -373,11 +398,12 @@ function buildBook(book) {
     if (!names.includes(name)) throw new Error(`${book.dir}/chapters/${name} 不存在，但列在 published 里`)
   }
 
-  // 插图和 AI 生成的章首图各占站点上这本书自己的子目录；封面（aigc/ 下）另拷一份成 cover.png
+  // 插图和 AI 生成的章首图各占站点上这本书自己的子目录；封面（aigc/ 下）另拷一份成 cover.<原扩展名>
   const pub = path.join(publicDir, book.route)
   copyDir(path.join(bookDir, 'images'), path.join(pub, 'images'))
   copyDir(path.join(bookDir, 'aigc'), path.join(pub, 'aigc'))
-  if (book.cover) fs.copyFileSync(path.join(bookDir, book.cover), path.join(pub, 'cover.png'))
+  const coverName = book.cover ? `cover${path.extname(book.cover)}` : undefined
+  if (book.cover) fs.copyFileSync(path.join(bookDir, book.cover), path.join(pub, coverName))
 
   // 工具：tools/<目录>/ 下的纯静态单页，整个目录原样拷到 docs/public/<route>/tools/<目录>/，
   // 站点地址就是 /<route>/tools/<目录>/。README.md 是写给仓库读者的，不上站，
@@ -401,7 +427,7 @@ function buildBook(book) {
     ...book,
     tools,
     link: `/${book.route}`,
-    cover: book.cover ? `/${book.route}/cover.png` : undefined,
+    cover: book.cover ? `/${book.route}/${coverName}` : undefined,
     // 目录页要列全部章节，侧边栏只放已经上站的
     toc: chapters.map(({ title, link }) => ({ text: title, link })),
     sidebar: chapters

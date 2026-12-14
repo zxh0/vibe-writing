@@ -1,0 +1,36 @@
+HTTP 200，响应头在0.141秒时到达
+  Server: openresty
+  Content-Type: text/event-stream; charset=utf-8
+  vary: accept-encoding,origin, access-control-request-method, access-control-request-headers
+  access-control-allow-credentials: true
+  x-ds-trace-id: c4f75ceabbc51bbd1cc9fd47a0eeacc2
+  Strict-Transport-Security: max-age=31536000; includeSubDomains; preload
+  X-Content-Type-Options: nosniff
+  Cache-Control: no-cache
+  Transfer-Encoding: chunked
+  Connection: close
+  Date: Mon, 14 Dec 2026 03:07:27 GMT
+  EO-LOG-UUID: 12625103517876667598
+  EO-Cache-Status: MISS
+
+一共358行，开头8行：
+    0.152s  'data: {"id":"a738e1f1-bba7-43f4-b27f-8e590e6e993e","object":"chat.completion.chunk","created":179721'
+    0.152s  ''
+    0.705s  'data: {"id":"a738e1f1-bba7-43f4-b27f-8e590e6e993e","object":"chat.completion.chunk","created":179721'
+    0.705s  ''
+    0.910s  'data: {"id":"a738e1f1-bba7-43f4-b27f-8e590e6e993e","object":"chat.completion.chunk","created":179721'
+    0.910s  ''
+    0.912s  'data: {"id":"a738e1f1-bba7-43f4-b27f-8e590e6e993e","object":"chat.completion.chunk","created":179721'
+    0.912s  ''
+结尾8行：
+    1.964s  'data: {"id":"a738e1f1-bba7-43f4-b27f-8e590e6e993e","object":"chat.completion.chunk","created":179721'
+    1.964s  ''
+    1.964s  'data: {"id":"a738e1f1-bba7-43f4-b27f-8e590e6e993e","object":"chat.completion.chunk","created":179721'
+    1.964s  ''
+    1.964s  'data: {"id":"a738e1f1-bba7-43f4-b27f-8e590e6e993e","object":"chat.completion.chunk","created":179721'
+    1.964s  ''
+    1.964s  'data: [DONE]'
+    1.965s  ''
+
+data行179个，第一个在0.152秒，间隔中位数0.2毫秒，最大553.6毫秒
+既不是空行也不是data的行：0个

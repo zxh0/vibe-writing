@@ -1,0 +1,8 @@
+芯片                 FP8算力  HBM容量  HBM带宽  算力带宽比  decode  放下DS-V3
+                     TFLOPS       GB     TB/s  FLOP/字节   的批    至少几张
+H100 SXM               1,979       80     3.35        591     295         9
+GB200里的一个B200      5,000      186     8.00        625     312         4
+TPU v5p                  459      102     2.77        166      83         7
+TPU v6e（Trillium）      918       34     1.64        560     280        20
+TPU7x（Ironwood）      4,614      206     7.38        625     313         4
+Trainium2              1,300       96     2.88        452     226         7

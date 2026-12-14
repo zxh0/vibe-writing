@@ -1,0 +1,8 @@
+cold         prompt=   145 hit=0 miss=145 0.74s
+immediate    prompt=   145 hit=0 miss=145 0.37s
+after 6s     prompt=   145 hit=0 miss=145 0.59s
+again        prompt=   145 hit=0 miss=145 0.94s
+cold         prompt=  1044 hit=0 miss=1044 0.51s
+immediate    prompt=  1044 hit=896 miss=148 0.82s
+after 6s     prompt=  1044 hit=896 miss=148 0.55s
+again        prompt=  1044 hit=896 miss=148 0.64s
