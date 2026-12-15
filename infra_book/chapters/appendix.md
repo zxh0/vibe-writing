@@ -44,11 +44,18 @@
 * Gemini API限流文档：<https://aistudio.google.com/docs/rate-limits>（文档，2026年12月读，第二章）
 * Gemini批处理文档：<https://aistudio.google.com/docs/batch-api>（文档，2026年12月读，第四章）
 * Vertex AI的区域和全局端点：<https://docs.cloud.google.com/vertex-ai/generative-ai/docs/learn/locations>（文档，2026年12月读，第二章）
+* 《Ironwood: The first Google TPU for the age of inference》，2025年4月9日（4月23日更新）：<https://blog.google/innovation-and-ai/infrastructure-and-cloud/google-cloud/ironwood-tpu-age-of-inference/>（厂商博客，2026年12月15日读，第八、九、十章：两种Pod规模、42.5 EFLOPS、每瓦性能是Trillium的两倍、9216个芯片的Pod接近10兆瓦、第一个专为推理设计的TPU）
 
 ## 云平台
 
 * Azure的部署类型：<https://learn.microsoft.com/en-us/azure/foundry/foundry-models/concepts/deployment-types>（文档，2026年12月读，第二章）
 * AWS Bedrock的跨区域推理：<https://docs.aws.amazon.com/bedrock/latest/userguide/cross-region-inference.html>（文档，2026年12月读，第二章）
+* AWS《AWS activates Project Rainier》，2025年6月24日（10月29日更新）：<https://www.aboutamazon.com/news/aws/aws-project-rainier-ai-trainium-chips-compute-cluster>（厂商博客，2026年12月15日读，日期未在页面正文里复核，第八、九章：近50万块Trainium2、算力是Anthropic训练上一代模型的5倍多、Claude跑在超过100万块Trainium2上，用于训练和推理）
+
+## 政府和监管文件
+
+* 美国商务部工业与安全局（BIS）《Implementation of Additional Export Controls: Certain Advanced Computing and Semiconductor Manufacturing Items; Supercomputer and Semiconductor End Use; Entity List Modification》，2022年10月7日宣布，87 FR 62186：<https://www.federalregister.gov/documents/2022/10/13/2022-21658/implementation-of-additional-export-controls-certain-advanced-computing-and-semiconductor>（监管文件，2026年12月15日读，第八章：3A090和4A090、600GB/s互连和4800总处理性能两个条件）
+* BIS《Implementation of Additional Export Controls: Certain Advanced Computing Items; Supercomputer and Semiconductor End Use; Updates and Corrections》，2023年10月17日宣布、11月17日生效，88 FR 73458：<https://www.federalregister.gov/documents/2023/10/25/2023-23055/implementation-of-additional-export-controls-certain-advanced-computing-items-supercomputer-and>（监管文件，2026年12月15日读，第八章：总处理性能和性能密度、3A090.a和3A090.b的阈值、堵“小芯片拼起来”的漏洞）
 
 ## 学术论文和开源系统
 
@@ -115,6 +122,7 @@
 * OpenAI《OpenAI、甲骨文与软银为扩展星际之门 (Stargate) 计划宣布新增五处 AI 数据中心》，2025年9月23日：<https://openai.com/index/five-new-stargate-sites/>（厂商公告，2026年12月14日读中文版，第十章）
 * Sam Altman《The Gentle Singularity》，2025年6月11日：<https://blog.samaltman.com/the-gentle-singularity>（个人博客，2026年12月14日读，第十章）
 * OpenAI《AI 要用多少水和电？》，2026年12月9日：<https://openai.com/index/how-much-water-and-electricity-does-ai-use/>（厂商报告的介绍页，2026年12月14日读中文版，第十章）
+* OpenAI《Inference Water and Energy Use》（Steven Chun等，2026年12月9日）：<https://cdn.openai.com/pdf/inference-energy-and-water-use.pdf>（厂商报告的技术报告PDF，2026年12月15日读，第十章：抽样0.1%、覆盖27%以上的推理容量、0.002毫升现场用水、0.91毫升发电用水、0.15克碳排放、预训练摊销2.43瓦时）
 * DeepEP的README，2025年4月27日的版本（提交1a0c8f6）：<https://github.com/deepseek-ai/DeepEP/blob/1a0c8f6/README.md>（开源实现，2026年12月14日读，第六章）
 * 英伟达8-K，2025年4月15日提交：<https://www.sec.gov/Archives/edgar/data/1045810/000104581025000082/nvda-20250409.htm>（监管文件，2026年12月14日读，第八章）
 * 英伟达2026财年第一季度财报，2025年5月28日：<https://www.sec.gov/Archives/edgar/data/1045810/000104581025000115/q1fy26pr.htm>（监管文件，2026年12月14日读，第八章）

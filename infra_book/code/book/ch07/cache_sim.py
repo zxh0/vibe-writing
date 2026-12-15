@@ -27,7 +27,7 @@ TIERS = [                      # (名字, 读带宽 字节/秒)，都是假设�
     ("显存", 3.35e12),
     ("本机内存（PCIe）", 50e9),
     ("本机SSD", 10e9),
-    ("分布式存储（3FS）", 40 * GIB),
+    ("分布式存储（3FS）", 40 * GIB),  # 3FS README：所有KV缓存客户端的读峰值
 ]
 PREFILL_FLOPS = {              # prefill一个token要多少次浮点运算（只算矩阵乘）
     "DeepSeek-V3": 2 * 37e9,   # 按每个token激活的参数算

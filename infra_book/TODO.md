@@ -4,38 +4,6 @@
 
 ---
 
-## 待写的新内容
-
-| # | 事情 | 备注 |
-|---|---|---|
-| T1 | **训练和推理：一套还是两套基础设施。** 读者问：OpenAI、Anthropic一边提供API服务、一边研发下一代模型，是两套infra，还是一套共用？书里只零散碰到过，没有正面回答。打算在第九章“白天推理，夜里训练”前面加一节，暂名“一套还是两套” | 2026-12-14记录，见下面的细节 |
-
-### T1 的细节
-
-**书里已有的证据**（都已核对过）：
-
-* 第九章：DeepSeek推理系统概览，白天全部节点做推理，夜里减少推理节点、拿去做研究和训练（唯一明确的“共用”证据）；“伸缩的代价”一节讲了切换成本（加载权重、前缀缓存丢失）。
-* 第九章：Borg按优先级在同一批机器上腾挪任务（只用到摘要）。
-* 第九章：OpenAI 2021年的7500节点Kubernetes是研究（训练）集群，不是API推理集群，算“有独立训练集群”的间接证据。
-* 第十章：星际之门2025年9月23日的公告说，阿比林新增算力上“已启动早期训练与推理工作负载”。
-* 第十章：OpenAI 2026年12月9日的能耗报告，统计不含训练，并说用的是租用而非自建的算力。
-* 第八章：Anthropic同时用Trainium、GPU、TPU，但正文没有按训练和推理分开讲。
-
-**动笔前要再查的**：
-
-* OpenAI、Anthropic有没有公开说过训练和推理的算力怎么划分；
-* Anthropic的几份算力公告（Google TPU、Project Rainier、Fluidstack）里，哪些写明了用于训练、哪些用于服务；
-* 微软Fairwater的博客是否说明它跑训练还是推理。
-
-**想写的要点**（多数是推断，写的时候要标明）：
-
-* 大规模预训练要独占大集群几个月，对网络拓扑、故障恢复的要求和推理不同，多半是专门的集群；
-* 推理集群有潮汐，闲时的算力可以拿去做研究、评测或小规模训练（DeepSeek明确这样做，OpenAI和Anthropic没见到公开说明）；
-* 为什么很难完全共用：网络要求、作业时长、故障影响面、显存里的状态（权重、KV缓存）都不一样；
-* 新园区在规划时兼顾两种用途，具体切分不公开。
-
----
-
 ## 待查待补（可以交给其他agent）
 
 这一节列的是写作时没查到、或只查到间接来源的事。每一项写明了去哪里查、要带回什么、查到以后改哪里。
@@ -52,7 +20,6 @@
 | # | 章 | 去哪里查 | 要带回什么 | 补到哪里 |
 |---|---|---|---|---|
 | #ch03-1 | 三 | Character.AI的推理优化博客，原URL `https://research.character.ai/optimizing-inference/` 已失效（本机代理也拒绝该域名）；可以在 `character.ai` 的博客或研究页上找，或用Wayback Machine找2024年6月的存档 | 博客标题“Optimizing AI Inference at Character.AI”和发表日期；多查询注意力、跨层共享KV缓存、局部注意力分别把KV缓存缩小了多少，缓存命中率，整体服务成本下降了多少倍 | `chapters/ch03_engine.md`里的占位；详见`code/book/ch03/README.md` |
-| #ch08-1 | 八 | 美国商务部工业与安全局（BIS）的两份新闻稿：2022年10月7日关于先进计算和半导体出口管制的；2023年10月17日更新规则的。`bis.gov`本机时通时不通，也可以找《联邦公报》（federalregister.gov）上对应的规则 | 第一份：管制的对象和目的；第二份：用来划线的指标（总处理性能TPP、性能密度）及其阈值，以及想堵住的漏洞（比如A800/H800这类降规格的卡） | `chapters/ch08_hardware.md`“管制的细节”一节开头的占位；详见`code/book/ch08/README.md` |
 
 ### 二、正文已经写了，但来源是间接的或没读全（建议核对）
 
@@ -60,11 +27,8 @@
 |---|---|---|---|---|
 | V1 | 十一 | Google的定价页被代理拒绝，正文的定价比较里没有Gemini | `https://ai.google.dev/gemini-api/docs/pricing`，或Vertex AI的定价页 | 在“读懂定价表”各小节补上Gemini：输出和输入的倍数、缓存命中价、批处理折扣、长上下文（超过200K之类的分档）加价；本章小结一起改 |
 | V2 | 七 | Google的缓存规则是从Google Cloud的Gemini平台页读的，`ai.google.dev`当时打不开 | `https://ai.google.dev/gemini-api/docs/caching` | 核对隐式缓存的折扣、最小token数、显式缓存的存储计费，和正文有出入就改 |
-| V3 | 八 | Ironwood和Project Rainier的事实来自Google Cloud文档和Anthropic的公告，一手来源`blog.google`、`aboutamazon.com`被拒 | Google发布Ironwood的博客；亚马逊关于Project Rainier的文章 | 核对芯片数量、规格、上线时间 |
 | V4 | 八 | 没找到英伟达官方的H20规格，正文没写具体数字 | 英伟达官网或可靠的官方渠道（数据手册、官方新闻稿） | 如果找到，在“管制的细节”一节用算力、显存带宽和容量说明它为什么适合decode；找不到就不动 |
-| V5 | 九 | Borg（EuroSys 2015）和Jupiter Evolving（SIGCOMM 2022）只读了摘要 | research.google上的论文PDF | Borg：优先级、抢占、超额分配的具体做法，能加强“白天推理，夜里训练”和T1；Jupiter：核对正文引用的数字 |
-| V6 | 一、六、七、九 | 早先引用的GitHub页面（DeepSeek推理系统概览、3FS的README、EPLB的README）当时没法复核，现在GitHub能打开了 | `github.com/deepseek-ai/open-infra-index`、`deepseek-ai/3FS`、`deepseek-ai/EPLB` | 逐条核对正文引用的数字和原话（节点数、token量、吞吐、成本、40GiB/s等） |
-| V7 | 十 | Google Cloud的能耗博客没读；OpenAI 2026年12月9日报告的技术报告PDF没读，只读了介绍页 | `https://cloud.google.com/blog/products/infrastructure/measuring-the-environmental-impact-of-ai-inference`；`https://cdn.openai.com/pdf/inference-energy-and-water-use.pdf` | PDF里如果有每次查询的token数、训练分摊的算法、测量边界的细节，可以加强“单次查询的能耗”一节 |
+| V5 | 九 | Borg（EuroSys 2015）和Jupiter Evolving（SIGCOMM 2022）只读了摘要 | research.google上的论文PDF | Borg：优先级、抢占、超额分配的具体做法，能加强第九章“一套还是两套”和“白天推理，夜里训练”两节；Jupiter：核对正文引用的数字 |
 | V8 | 十三 | 蒸馏攻击是Anthropic一方的指控，没有查被点名的DeepSeek、Moonshot、MiniMax是否回应 | 三家公司的官方渠道 | 如有公开回应，在“蒸馏攻击”一节补一句，保持两边都有；没有就不动 |
 | V9 | 六 | DeepSeek把decode从EP320缩到EP144，文档没解释，正文是推断 | DeepSeek后来的文档、论文或开源周资料 | 有官方解释就替换推断 |
 
@@ -72,7 +36,7 @@
 
 | # | 章 | 问题 | 怎么做 | 补到哪里 |
 |---|---|---|---|---|
-| R1 | 七、一 | 短提示词的缓存门槛是多少；现在的缓存粒度是64还是128个token | 改`code/book/ch01/data/cache_probe.py`（顺便按O4挪到`code/book/ch01/`、改从环境变量读），在100到600个token之间多取几档，每档连发三次，看`prompt_cache_hit_tokens` | 第七章“默认开启的硬盘缓存”那段、第一章“再看命中”那段；数据存`code/book/ch01/data/` |
+| R1 | 七、一 | 短提示词的缓存门槛是多少；现在的缓存粒度是64还是128个token | 脚本已经改好（`code/book/ch01/cache_probe.py`，100到600词八档，每档连发三次），在能访问API的机器上跑一次，输出覆盖`data/cache_probe.txt` | 第七章“默认开启的硬盘缓存”那段、第一章“再看命中”那段；数据存`code/book/ch01/data/` |
 
 ---
 
@@ -83,7 +47,6 @@
 | O1 | 后记 | 全书还没有 |
 | O2 | 配图 | 没有`draw/`和`images/`；第一章的全景图还是代码块里的文字示意 |
 | O3 | 封面 | 全书封面和13张章首图已在2026-12-14出图（`aigc/`，1600×900 WebP），站点脚本已接上封面；站点上`published`仍为空 |
-| O4 | `code/book/ch01/data/cache_probe.py` | 脚本放在了`data/`下，接口地址和模型名写死；按约定应移到`code/book/ch01/`、从环境变量读 |
 | O5 | 价格和档位出版前重核 | 第二、四、七、十一章的厂商价格、档位名、限流数字变化很快 |
 
 ### 封面设计（2026-12-14构思，待作者出图）

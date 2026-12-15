@@ -13,7 +13,7 @@ python3 cache_sim.py | tee data/cache_sim.txt
 
 * 每token的KV缓存（68.6KiB、320KiB）来自第三章的`kv_size.py`；
 * 显存带宽3.35TB/s来自英伟达H100产品页（H100 SXM）；
-* 3FS的40GiB/s来自3FS的README，是一个客户端节点（1块400Gbps网卡）读KV缓存的峰值；
+* 3FS的40GiB/s来自3FS的README：所有KV缓存客户端的读吞吐峰值，每个客户端节点1块400Gbps网卡（不是单个节点的峰值，脚本把它当作一次取回可用的带宽，这是偏乐观的假设）；
 * DeepSeek-V3每token激活370亿参数来自它的技术报告摘要；
 * 主机内存经PCIe的50GB/s、本机SSD的10GB/s、每张卡每秒 $5 \times 10^{14}$ 次浮点运算，以及两轮对话间隔的分布，都是假设的量级。
 
@@ -30,3 +30,11 @@ python3 cache_sim.py | tee data/cache_sim.txt
 
 正文第七章用了这几份里的：64个token的存储单元（只作为2024年的旧说法引用，现在的文档说因为滑动窗口注意力，规则已经变了，实测命中数和64、128的粒度都相容）、落盘时机、保留“几个小时到几天”、命中价五十分之一、`user_id`隔离。门槛那一句（一百多个token的提示词怎么重发都不命中）来自第一章的`data/cache_probe.txt`，不是文档里写的。
 
+
+
+
+## GitHub材料复核（2026年12月15日）
+
+GitHub这次能打开（`raw.githubusercontent.com`仍然被拒，改用`api.github.com`的contents接口取回，base64解码），3FS的README重新取了一份，存成`data/3fs_readme_2026-12-15.md`。核对下来有一处要改：40GiB/s是**所有**KV缓存客户端的读吞吐峰值（每个客户端节点1块400Gbps网卡），不是单个客户端节点。正文和`cache_sim.py`的注释都已改，数字没有动，只是把“一次取回可用的带宽”这个假设说明白了。
+
+3FS的其余数字都对得上：180个存储节点、每个节点2块200Gbps网卡和16块14TiB SSD、500多个客户端、有训练背景流量时6.6TiB/s、裸容量约4万TiB。
