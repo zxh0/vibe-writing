@@ -140,6 +140,10 @@ PAPER_WINDOW = 30  # 书名号前后多少个字符内出现「论文」，就�
 # 不在 arXiv 上的老论文：只写《标题》，不要求编号。新加一篇前先确认 arXiv 上确实没有。
 NO_ARXIV = {
     "On the Resemblance and Containment of Documents",  # Broder 1997，MinHash
+    "Large-scale cluster management at Google with Borg",  # EuroSys 2015
+    # SIGCOMM 2022
+    "Jupiter Evolving: Transforming Google's Datacenter Network via "
+    "Optical Circuit Switches and Software-Defined Networking",
 }
 
 
