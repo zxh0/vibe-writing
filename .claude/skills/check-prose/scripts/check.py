@@ -141,6 +141,8 @@ PAPER_WINDOW = 30  # 书名号前后多少个字符内出现「论文」，就�
 NO_ARXIV = {
     "On the Resemblance and Containment of Documents",  # Broder 1997，MinHash
     "Large-scale cluster management at Google with Borg",  # EuroSys 2015
+    "Improving Language Understanding by Generative Pre-Training",  # GPT-1，OpenAI 2018
+    "Language Models are Unsupervised Multitask Learners",  # GPT-2，OpenAI 2019
     # SIGCOMM 2022
     "Jupiter Evolving: Transforming Google's Datacenter Network via "
     "Optical Circuit Switches and Software-Defined Networking",
