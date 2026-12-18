@@ -1,13 +1,13 @@
 [project]
-name = "code"
+name = "ann-book-code"
 version = "0.1.0"
-description = "Add your description here"
-readme = "README.md"
+description = "《人人能懂的人工神经网络》配套代码"
 requires-python = ">=3.12"
 dependencies = [
-    "gensim>=4.4.0",
-    "numpy>=2.4.4",
-    # "torch>=2.11.0",
-    # "torchvision>=0.26.0",
+    "gensim>=4.3",
+    # torch 2.2.2 是最后一个提供 macOS x86_64 安装包的版本，它是按 NumPy 1.x 编译的
+    "numpy<2",
     "tiktoken>=0.12.0",
+    "torch==2.2.2",
+    "torchvision==0.17.2",
 ]

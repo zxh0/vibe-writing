@@ -1,30 +1,24 @@
 import numpy as np
 
-def calc_qkv(mat_w_q, mat_w_k, mat_w_v, mat_x):
-    mat_q = mat_x @ mat_w_q
-    mat_k = mat_x @ mat_w_k
-    mat_v = mat_x @ mat_w_v
-    return mat_q, mat_k, mat_v
+def softmax(vec_x):
+    vec_e = np.exp(vec_x - vec_x.max())
+    return vec_e / vec_e.sum()
 
+# 打分、Softmax、加权求和
+def attend(vec_q, mat_h):
+    vec_s = mat_h @ vec_q  # 每一行和vec_q做点积，得到一组分数
+    vec_a = softmax(vec_s) # 分数变成权重，加起来等于1
+    vec_c = vec_a @ mat_h  # 按权重把每一行加起来
+    return vec_a, vec_c
 
-def calc_score(mat_q, mat_k, mat_v, sqrt_d_k):
-    mat_score = mat_q @ mat_k.T / sqrt_d_k
-    return softmax(mat_score)
+# 编码器读了三个字符，每一步留下一个隐藏状态（每行一个）
+mat_h = np.array([[1.0, 0.0],
+                  [0.0, 1.0],
+                  [1.0, 1.0]])
 
+# 解码器当前的状态：和第二个隐藏状态最像
+vec_q = np.array([-1.0, 2.0])
 
-def calc_self_attention(mat_w_q, mat_w_k, mat_w_v, sqrt_d_k, mat_x):
-    mat_q, mat_k, mat_v = calc_qkv(mat_w_q, mat_w_k, mat_w_v, mat_x)
-    mat_score = calc_score(mat_q, mat_k, mat_v, sqrt_d_k)
-    return mat_score @ mat_v
-
-
-def new_head(mat_w_q, mat_w_k, mat_w_v, sqrt_d_k):
-    return lambda mat_x: calc_self_attention(mat_w_q, mat_w_k, mat_w_v, sqrt_d_k, mat_x)
-
-
-def new_multi_head(heads, mat_w_o):
-    def multi_head(mat_x):
-        mat_z_list = [head(mat_x) for head in heads]
-        mat_z = np.concatenate(mat_z_list, axis=1)
-        return mat_z @ mat_w_o
-    return multi_head
+vec_a, vec_c = attend(vec_q, mat_h)
+print(vec_a.round(3))
+print(vec_c.round(3))

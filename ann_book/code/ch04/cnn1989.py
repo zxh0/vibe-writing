@@ -1,3 +1,4 @@
+# uv run python ch04/cnn1989.py
 import torch
 import torch.nn as nn
 import torch.optim as optim
@@ -10,9 +11,10 @@ from torch.utils.data import DataLoader
 batch_size = 64
 learning_rate = 0.001
 epochs = 5
+torch.manual_seed(0) # 固定随机种子，每次运行的结果都一样
 
 # =========================
-# 2. 数据集 (28x28 → 16x16)
+# 2. 数据（MNIST，缩小到16×16）
 # =========================
 transform = transforms.Compose([
     transforms.Resize((16,16)),
@@ -36,7 +38,7 @@ train_loader = DataLoader(train_dataset, batch_size=batch_size, shuffle=True)
 test_loader = DataLoader(test_dataset, batch_size=batch_size, shuffle=False)
 
 # =========================
-# 3. 定义神经网络 (LeCun 1989)
+# 3. 模型（LeCun 1989）
 # =========================
 class CNN1989(nn.Module):
 
@@ -78,64 +80,33 @@ class CNN1989(nn.Module):
         return x
 
 # =========================
-# 4. 初始化模型
+# 4. 训练
 # =========================
-device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
-
-model = CNN1989().to(device)
+model = CNN1989()
+print(f"Parameters: {sum(p.numel() for p in model.parameters()):,}")
 
 criterion = nn.CrossEntropyLoss()
-
 optimizer = optim.Adam(model.parameters(), lr=learning_rate)
 
-
-# =========================
-# 5. 训练模型
-# =========================
 for epoch in range(epochs):
     model.train()
-    
     total_loss = 0
-    
     for images, labels in train_loader:
-        
-        images = images.to(device)
-        labels = labels.to(device)
-
         optimizer.zero_grad()
-
-        outputs = model(images)
-
-        loss = criterion(outputs, labels)
-
+        loss = criterion(model(images), labels)
         loss.backward()
         optimizer.step()
-
         total_loss += loss.item()
-
     print(f"Epoch [{epoch+1}/{epochs}], Loss: {total_loss/len(train_loader):.4f}")
 
 # =========================
-# 6. 测试模型
+# 5. 测试
 # =========================
 model.eval()
-
 correct = 0
-total = 0
-
 with torch.no_grad():
     for images, labels in test_loader:
-
-        images = images.to(device)
-        labels = labels.to(device)
-
-        outputs = model(images)
-
-        _, predicted = torch.max(outputs, 1)
-
-        total += labels.size(0)
+        predicted = model(images).argmax(dim=1)
         correct += (predicted == labels).sum().item()
 
-accuracy = 100 * correct / total
-
-print(f"Test Accuracy: {accuracy:.2f}%")
+print(f"Test Accuracy: {100 * correct / len(test_dataset):.2f}%")

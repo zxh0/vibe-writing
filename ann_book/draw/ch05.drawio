@@ -1,0 +1,66 @@
+<mxfile host="Electron">
+  <diagram id="residual" name="residual">
+    <mxGraphModel dx="800" dy="600" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="827" pageHeight="1169" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="t1" value="普通的层" style="text;html=1;align=center;verticalAlign=middle;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="40" y="20" width="200" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="ax" value="𝐱" style="text;html=1;align=center;verticalAlign=middle;fontSize=16;" vertex="1" parent="1">
+          <mxGeometry x="120" y="60" width="40" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="af" value="全连接层" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
+          <mxGeometry x="80" y="130" width="120" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="ay" value="𝐲 = 𝑓(𝐱)" style="text;html=1;align=center;verticalAlign=middle;fontSize=16;" vertex="1" parent="1">
+          <mxGeometry x="90" y="270" width="100" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="ae1" style="edgeStyle=none;html=1;endArrow=block;endFill=1;" edge="1" parent="1" source="ax" target="af">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="ae2" style="edgeStyle=none;html=1;endArrow=block;endFill=1;" edge="1" parent="1" source="af" target="ay">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="t2" value="加上残差连接" style="text;html=1;align=center;verticalAlign=middle;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="300" y="20" width="200" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="bx" value="𝐱" style="text;html=1;align=center;verticalAlign=middle;fontSize=16;" vertex="1" parent="1">
+          <mxGeometry x="360" y="60" width="40" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="bdot" value="" style="ellipse;whiteSpace=wrap;html=1;aspect=fixed;fillColor=#000000;strokeColor=none;" vertex="1" parent="1">
+          <mxGeometry x="376" y="106" width="8" height="8" as="geometry" />
+        </mxCell>
+        <mxCell id="bf" value="全连接层" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
+          <mxGeometry x="320" y="130" width="120" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="bplus" value="+" style="ellipse;whiteSpace=wrap;html=1;aspect=fixed;fontSize=18;fillColor=#fff2cc;strokeColor=#d6b656;" vertex="1" parent="1">
+          <mxGeometry x="365" y="205" width="30" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="by" value="𝐲 = 𝐱 + 𝑓(𝐱)" style="text;html=1;align=center;verticalAlign=middle;fontSize=16;" vertex="1" parent="1">
+          <mxGeometry x="320" y="270" width="120" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="be0" style="edgeStyle=none;html=1;endArrow=none;endFill=0;" edge="1" parent="1" source="bx" target="bdot">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="be1" style="edgeStyle=none;html=1;endArrow=block;endFill=1;" edge="1" parent="1" source="bdot" target="bf">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="be2" style="edgeStyle=none;html=1;endArrow=block;endFill=1;" edge="1" parent="1" source="bf" target="bplus">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="be3" style="edgeStyle=none;html=1;endArrow=block;endFill=1;" edge="1" parent="1" source="bplus" target="by">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="bskip" value="直接通过" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=block;endFill=1;strokeColor=#FF0000;fontColor=#FF0000;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=1;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="bdot" target="bplus">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="480" y="110" />
+              <mxPoint x="480" y="220" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
