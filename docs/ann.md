@@ -3,8 +3,8 @@
 <BookSubtitle book="ann" />
 
 ::: warning 施工中（WIP）
-本书还在草稿阶段，改得差不多的章节会陆续放到这个站点上，目录里能点开的就是已经发布的。还没发布的章节可以直接读仓库里的
-[ann_book/chapters/](https://github.com/zxh0/vibe-writing/tree/main/ann_book/chapters)，不过那些内容更早期，可能有很多逻辑混乱、甚至胡言乱语的地方。
+本书还在草稿阶段，全部章节都已经放到站点上，但还会继续修改，有些插图还没画完。源文件在仓库的
+[ann_book/chapters/](https://github.com/zxh0/vibe-writing/tree/main/ann_book/chapters) 下。
 :::
 
 ![人人能懂的人工神经网络](/ann/cover.png)
@@ -21,6 +21,6 @@
 
 ## 目录
 
-章节标题已经定下来了，正文还在填坑。已经发布的章节可以点开读：
+全书从1940年代的人工神经元一直讲到大语言模型：
 
 <BookToc book="ann" />
