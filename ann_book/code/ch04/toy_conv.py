@@ -32,7 +32,8 @@ def apply_sliding_window(mat_input, k_h, k_w, stride, func):
 
 
 def conv2d(mat_input, mat_kernel, bias, padding=0, stride=1):
-    conv_func = lambda mat_window: np.sum(mat_window * mat_kernel) + bias # 卷积核计算
+    # 卷积核计算
+    conv_func = lambda mat_window: np.sum(mat_window * mat_kernel) + bias
     k_h, k_w = mat_kernel.shape # 获取输入卷积核的高、宽
     mat_input = zero_pad(mat_input, padding) # 填充
     mat_output = apply_sliding_window(mat_input, k_h, k_w, stride, conv_func)
