@@ -1,0 +1,4 @@
+# 模型权重不进版本控制，用 download_model.sh 下载
+models/
+__pycache__/
+.venv/

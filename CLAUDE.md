@@ -13,6 +13,7 @@ A Chinese-language vibe-writing workspace: several books in progress, side by si
 | `toyllm_book2/` | 《自己动手训练LLM》 — sister book: train a small model from scratch, then run it on book 1's engine | drafting, ch01–ch04 | ✓ |
 | `toyllm_book3/` | 《自己动手写智能体》 — third toyllm book: build a toy coding agent from scratch | plan, chapters are frames | ✓ |
 | `toyllm_book4/` | 《自己动手写深度学习框架》 — fourth toyllm book: write a toy PyTorch (PyToych) on NumPy, checked against real torch, ending with a model book 1's engine can run | plan, chapters are frames | ✓ |
+| `toyllm_book5/` | 《自己动手写LLM算子》 — fifth toyllm book: replace book 1's engine's GPU kernels with hand-written CUDA and Triton, then port it to a TPU v5e with JAX and Pallas | plan, outline only | ✓ |
 | `ann_book/` | 《人人能懂的人工神经网络》 — neural networks for general readers, told as history from the 1940s neuron to LLMs | first draft, ch00–ch15; figures and afterword pending | ✓ |
 | `xpu_book1/` | GPU 学习笔记 — one question: how to make a huge matmul fast | drafting, ch01–ch08 | ✓ |
 | `xpu_book2/` | 从零设计 TPU — the pair of `xpu_book1`: design a chip for matmul from first principles | plan, chapters are outlines | ✓ |
@@ -71,7 +72,7 @@ The default, used by `ann_book` and every book that does not say otherwise:
 
 Bold is reserved for vectors, so bold uppercase (`\mathbf{W}`) and arrow vectors (`\vec{x}`) are both wrong. Enforced by the `check-prose` rule 符号记法统一.
 
-Exceptions: `toyllm_book1`, `toyllm_book2`, `toyllm_book4` and `xpu_book1` follow Goodfellow (bold lowercase = vector, **bold uppercase = matrix**, plain = scalar), and `llm_notes` follows each paper's own notation. Both are scopes in `.claude/lint-scope.json`, see below.
+Exceptions: `toyllm_book1`, `toyllm_book2`, `toyllm_book4`, `toyllm_book5` and `xpu_book1` follow Goodfellow (bold lowercase = vector, **bold uppercase = matrix**, plain = scalar), and `llm_notes` follows each paper's own notation. Both are scopes in `.claude/lint-scope.json`, see below.
 
 ## Content Language
 
@@ -116,7 +117,7 @@ Where a book's style really differs, the difference is a scope in `.claude/lint-
 | Scope | Disabled | Why |
 |-------|----------|-----|
 | `llm_notes/**` | 符号记法, 图片宽度, 论文引用 | hand-written: each paper's own notation, images still use `zoom`, citation style is a book convention |
-| `toyllm_book1/**`, `toyllm_book2/**`, `toyllm_book4/**`, `xpu_book1/**` | 符号记法/粗体大写 | Goodfellow notation, matrices are bold uppercase |
+| `toyllm_book1/**`, `toyllm_book2/**`, `toyllm_book4/**`, `toyllm_book5/**`, `xpu_book1/**` | 符号记法/粗体大写 | Goodfellow notation, matrices are bold uppercase |
 
 `exclude` (`CLAUDE.md`, `**/todo.md`, …) lists files not checked at all; a file inherits the union of every matching scope's `disable` list. Exempted counts are always reported (“另有 N 处被 .claude/lint-scope.json 豁免”), never silently dropped. `--all-rules` puts the scope exemptions back for one run; `exclude` still applies.
 

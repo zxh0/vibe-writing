@@ -1,0 +1,22 @@
+[project]
+name = "toy-llm-kernels"
+version = "0.1.0"
+description = "Write toy LLM kernels for GPU and TPU, one operator at a time"
+readme = "README.md"
+requires-python = ">=3.12"
+# 作者的Intel Mac上，PyTorch最高只有2.2.2（2.3起没有macOS x86_64的安装包），
+# numpy也只能用1.x。代码只用torch 2.2就有的API，Colab上的新版torch照样能跑。
+# 本地只做正确性检查；所有测速都在Colab上做，那里用Colab自带的torch，不装这个项目。
+dependencies = [
+    "numpy<2",
+    "safetensors>=0.4",
+    "tokenizers",
+    "torch<2.3",
+]
+
+# transformers只用来核对：第一章拿它和我们的引擎比logits和生成的文字。
+# 只能用4.x：5.x要求torch>=2.5，Intel Mac上装不了。
+[dependency-groups]
+dev = [
+    "transformers<5",
+]
