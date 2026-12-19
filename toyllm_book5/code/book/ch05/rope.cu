@@ -36,7 +36,8 @@ __device__ void rotate(float a, float b, float c, float s, T* out_a,
 // 合并访存：第g个线程处理第g / 32行的第g % 32对
 template <typename T>
 __global__ void rope_kernel(const T* x, const T* cos, const T* sin, T* out,
-                            int H, int T_, int64_t sh, int64_t st, bool exact) {
+                            int H, int T_, int64_t sh, int64_t st,
+                            bool exact) {
     int g = blockIdx.x * blockDim.x + threadIdx.x;
     int row = g / HALF, j = g % HALF;
     if (row >= H * T_) return;

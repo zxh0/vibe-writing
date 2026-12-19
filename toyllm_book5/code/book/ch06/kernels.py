@@ -1,0 +1,83 @@
+"""把common.cuh和各个.cu文件拼在一起，编译成一个Python能调用的模块。
+
+第一次调用时用torch.utils.cpp_extension.load_inline现场编译，在Colab的T4上
+要一分半钟左右；编译结果缓存在~/.cache/torch_extensions下面，同一台机器上
+再次运行，源码没变就不用重新编译。
+"""
+
+import time
+from pathlib import Path
+
+HERE = Path(__file__).parent
+SRC = "\n".join((HERE / f).read_text()
+                for f in ("common.cuh", "silu_mul.cu", "rope.cu", "rmsnorm.cu"))
+
+# load_inline要知道哪些C++函数需要暴露给Python，以及它们的声明
+DECL = """
+torch::Tensor silu(torch::Tensor x, int64_t threads);
+std::vector<torch::Tensor> whoami(int64_t n, int64_t threads);
+torch::Tensor silu_mul(torch::Tensor gate, torch::Tensor up, int64_t threads,
+                       bool twice);
+torch::Tensor rope(torch::Tensor x, torch::Tensor cos, torch::Tensor sin,
+                   bool exact, bool coalesced, int64_t threads);
+torch::Tensor rope_compute(torch::Tensor x, int64_t pos, double theta,
+                           int64_t threads);
+torch::Tensor noop(torch::Tensor x);
+torch::Tensor rms_norm(torch::Tensor x, torch::Tensor w, double eps,
+                       int64_t kind, int64_t threads);
+"""
+FUNCTIONS = ["silu", "whoami", "silu_mul", "rope", "rope_compute", "noop",
+             "rms_norm"]
+
+_module = None
+compile_seconds = None
+
+
+def module():
+    global _module, compile_seconds
+    if _module is None:
+        from torch.utils.cpp_extension import load_inline
+        t0 = time.perf_counter()
+        _module = load_inline("toyllm_ch06", cpp_sources=DECL,
+                              cuda_sources=SRC, functions=FUNCTIONS)
+        compile_seconds = time.perf_counter() - t0
+    return _module
+
+
+def silu(x, threads=256):
+    return module().silu(x, threads)
+
+
+def whoami(n, threads):
+    return module().whoami(n, threads)
+
+
+def silu_mul(gate, up, threads=256, twice=False):
+    """twice=True：像PyTorch那样舍入两次，结果和F.silu(gate) * up逐位相同。"""
+    return module().silu_mul(gate.contiguous(), up.contiguous(), threads,
+                             twice)
+
+
+def rope(x, cos, sin, exact=False, coalesced=True, threads=256):
+    """x是(H, T, 64)，可以是转置过来的视图；返回连续的(H, T, 64)。
+    exact=True：每一步都像PyTorch那样舍入，结果逐位相同。"""
+    return module().rope(x, cos, sin, exact, coalesced, threads)
+
+
+def rope_compute(x, pos, theta, threads=256):
+    """不读cos、sin表，在kernel里按位置pos + t现算角度。"""
+    return module().rope_compute(x, pos, theta, threads)
+
+
+def noop(x):
+    return module().noop(x)
+
+
+KINDS = {"serial": (0, 256), "block": (1, 256), "warp": (2, 128)}
+
+
+def rms_norm(x, w, eps, kind="warp", threads=None):
+    """x是(T, D)，w是(D,)。kind：serial一个线程一行，block一个block一行，
+    warp一个warp一行。threads是每个block的线程数，不给就用KINDS里的默认值。"""
+    k, default = KINDS[kind]
+    return module().rms_norm(x.contiguous(), w, eps, k, threads or default)
