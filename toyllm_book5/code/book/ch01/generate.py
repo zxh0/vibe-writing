@@ -8,12 +8,19 @@
 """
 
 import argparse
+import textwrap
 
 import torch
 
 from model import Model, generate, load_tokenizer
 
 PROMPT = "The key to making a program run fast is"
+
+
+def fold(text, width=78):
+    """按空格折行，保留原来的空行，打印出来不超过一行78列。"""
+    return "\n".join(textwrap.fill(line, width) if line else ""
+                     for line in text.split("\n"))
 
 
 def main():
@@ -31,7 +38,7 @@ def main():
     model = Model(device=args.device, dtype=dtype)
     out = generate(model, prompt_ids, args.n)
     print(f"{args.device}，{args.dtype}，生成{args.n}个词元：")
-    print(PROMPT + tok.decode(out))
+    print(fold(PROMPT + tok.decode(out)))
 
     if args.device == "cpu" and dtype == torch.float32:
         return

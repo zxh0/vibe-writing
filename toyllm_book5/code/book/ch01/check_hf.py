@@ -8,7 +8,7 @@
 import torch
 from transformers import AutoModelForCausalLM
 
-from generate import PROMPT
+from generate import PROMPT, fold
 from model import MODEL_DIR, Model, generate, load_tokenizer
 
 N = 60
@@ -35,7 +35,7 @@ def main():
         ref = hf.generate(ids[None], max_new_tokens=N, do_sample=False,
                           eos_token_id=None)[0, len(prompt_ids):].tolist()
     print(f"贪婪生成{N}个词元：{'完全相同' if out == ref else '不同'}")
-    print(PROMPT + tok.decode(out))
+    print(fold(PROMPT + tok.decode(out)))
     assert err < 1e-5 and out == ref
 
 

@@ -60,7 +60,7 @@ Write Toy LLM Kernels for GPU and TPU (from Scratch)
 * **Triton：** 用Colab自带的版本。T4是sm75，要先确认Triton在它上面哪些功能可用（见PoC）。
 * **TPU这边用JAX，不用PyTorch/XLA。** Pallas只有JAX的接口，而且JAX的纯函数和`jit`本身就是“编译器替你写kernel”的最好入口。代价是要用JAX把引擎重写一遍，这一章正好借机对照PyTorch和JAX两种写法。PyTorch/XLA在正文里只提一句。
 * **在哪里写代码：** 作者的机器是2019款Intel MacBook Pro，没有CUDA也没有TPU。所有测量都在Colab上做，每部分一个notebook，从公开镜像稀疏克隆代码。本地能做的是正确性：Triton的`TRITON_INTERPRET=1`和Pallas的`interpret=True`都能在CPU上解释执行kernel，适合调试和写测试。CUDA C++在本地没法跑。
-* **原始输出：** 每章在Colab上跑出的原始输出存进该章代码目录下的`t4/`或`v5e/`，正文引用的数字必须来自那里。
+* **原始输出（已定）：** 在Colab上跑出的原始输出放在`code/data/chNN/t4/`或`code/data/chNN/v5e/`，和代码分开。正文引用的数字必须来自那里。整个`data/`目录不进版本控制。
 * **记号：** 和toyllm第一、二、四本一致，用Goodfellow那一套。全书公式不多。
 * **不做的：** 训练和反向传播（第二、四本）、多卡和多芯片（只有单卡单芯片）、量化（可能放进后记）、推理服务的调度和批处理（infra_book）、芯片本身的设计（xpu_book2）。
 
@@ -73,6 +73,11 @@ Write Toy LLM Kernels for GPU and TPU (from Scratch)
 * **P2 TPU上的起点：** JAX版的引擎在v5e上`jit`之后每秒多少词元；KV缓存长度变化时重新编译的代价有多大。
 * **P3 本地调试：** `TRITON_INTERPRET=1`和Pallas的`interpret=True`在作者的Intel Mac上能不能用，能覆盖多少测试。
 * **P4 配额：** 免费的T4和v5e一次能用多久，高峰时能不能分到。每个实验最好几分钟内跑完。
+
+第一章的T4实测（2026-12-19，`code/data/ch01/t4/`）已经回答了一部分：
+
+* **P0（T4这边）：** Tesla T4，sm75，40个SM；torch 2.14.1，CUDA 13.0，nvcc和ninja都有。`load_inline`编译一个最小的kernel用了59.7秒，结果正确。Triton 3.8.0的逐元素kernel正确；`tl.dot`的矩阵乘法结果正确，但2048×2048的fp16只有1.2TFLOPS，torch是42.5TFLOPS。很可能Triton在sm75上没用Tensor Core（Triton官方支持的是sm80以上），**第三部分的矩阵乘法和注意力章节要重新考虑**，先查清楚原因再定。
+* **P1：** decode每步fp32 26.47ms、fp16 29.96ms（fp16反而慢）；每步1,238个kernel（fp16 1,420个），GPU真正在算的时间只占三成左右；fp16权重269MB，实测拷贝带宽242GB/s，上限约1.1ms。主线定为“先解决kernel启动的开销，再追带宽上限”。
 
 ## 文档索引
 
