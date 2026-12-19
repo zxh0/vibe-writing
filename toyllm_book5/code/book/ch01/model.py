@@ -4,7 +4,7 @@
 换完以后，生成的文字要和这一章一字不差。
 
 模型的每一步计算都写成一个模块级的小函数（embedding、rms_norm、linear……），
-Model只负责按顺序调用它们。这样做有两个好处：profile.py可以给每个函数
+Model只负责按顺序调用它们。这样做有两个好处：trace_decode.py可以给每个函数
 套上一个标签，看出每一步在GPU上启动了哪些kernel；后面的章节要换掉
 哪一步，只换那一个函数。
 """
@@ -92,7 +92,7 @@ def lm_head(x, w):
     return F.linear(x, w)
 
 
-# 清单的顺序，profile.py按这个顺序给每个函数贴标签
+# 清单的顺序，trace_decode.py按这个顺序给每个函数贴标签
 OPS = ["embedding", "rms_norm", "linear", "rope", "cache_write",
        "attention", "silu_mul", "add", "lm_head"]
 
