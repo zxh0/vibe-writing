@@ -6,7 +6,7 @@
 
     uv run book/ch02/plot_size.py
 
-读code/data/ch02/t4/launch.json，写images/ch02/size.png。横轴是读写的字节数，
+读code/data/ch02_t4/launch.json，写images/ch02/size.png。横轴是读写的字节数，
 纵轴是耗时，都取对数。三条参考线：CPU发出一个kernel的时间、GPU执行一个
 最小kernel的时间（都来自同一个json的第一组实验），以及按最大的那个点的
 带宽搬数据所需的时间。
@@ -26,7 +26,7 @@ plt.rcParams["axes.unicode_minus"] = False
 plt.rcParams["figure.dpi"] = 200
 
 ROOT = Path(__file__).resolve().parents[3]
-DATA = ROOT / "code" / "data" / "ch02" / "t4" / "launch.json"
+DATA = ROOT / "code" / "data" / "ch02_t4" / "launch.json"
 OUT = ROOT / "images" / "ch02" / "size.png"
 
 POINT = "#9BB7DA"

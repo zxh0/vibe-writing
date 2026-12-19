@@ -6,7 +6,7 @@
 
     uv run book/ch03/plot_roofline.py
 
-读code/data/ch03/t4/measure.json，写images/ch03/roofline.png。横轴是算术强度
+读code/data/ch03_t4/measure.json，写images/ch03/roofline.png。横轴是算术强度
 （每读写一个字节做几次运算），纵轴是实际达到的算力，都取对数。两条屋顶：
 实测的拷贝带宽那条斜线，和NVIDIA公布的fp16峰值算力那条横线；再画一条
 实测的矩阵乘法算力作参照。不做运算的算子（embedding、cache_write）画不上去。
@@ -26,7 +26,7 @@ plt.rcParams["axes.unicode_minus"] = False
 plt.rcParams["figure.dpi"] = 200
 
 ROOT = Path(__file__).resolve().parents[3]
-DATA = ROOT / "code" / "data" / "ch03" / "t4" / "measure.json"
+DATA = ROOT / "code" / "data" / "ch03_t4" / "measure.json"
 OUT = ROOT / "images" / "ch03" / "roofline.png"
 PEAK = 65e12
 

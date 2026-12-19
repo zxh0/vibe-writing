@@ -3,7 +3,8 @@
 // silu：每个线程算一个元素，out[i] = x[i] / (1 + exp(-x[i]))，只支持fp32。
 // whoami：不做计算，只把每个线程的编号记下来，看清楚谁算哪一个。
 // silu_mul：SwiGLU的后半段，silu(gate) * up，一个kernel做完原来两个kernel
-//          的事；支持fp32、fp16、bf16，中间一律用fp32算。
+//          的事；支持fp32、fp16、bf16，中间一律用fp32算。twice为true时，
+//          像PyTorch那样先把silu的结果舍入成T再乘，结果和PyTorch逐位相同。
 
 #include <torch/extension.h>
 #include <ATen/cuda/CUDAContext.h>
@@ -74,27 +75,31 @@ template <> __device__ __nv_bfloat16 from_f<__nv_bfloat16>(float x) {
 }
 
 template <typename T>
-__global__ void silu_mul_kernel(const T* gate, const T* up, T* out, int n) {
+__global__ void silu_mul_kernel(const T* gate, const T* up, T* out, int n,
+                                bool twice) {
     int i = blockIdx.x * blockDim.x + threadIdx.x;
     if (i < n) {
         float g = to_f(gate[i]);
-        out[i] = from_f<T>(g / (1.0f + expf(-g)) * to_f(up[i]));
+        float s = g / (1.0f + expf(-g));
+        if (twice) s = to_f(from_f<T>(s));         // 多舍入一次
+        out[i] = from_f<T>(s * to_f(up[i]));
     }
 }
 
 template <typename T>
 void launch(torch::Tensor gate, torch::Tensor up, torch::Tensor out,
-            int threads) {
+            int threads, bool twice) {
     int n = gate.numel();
     int blocks = (n + threads - 1) / threads;
     auto stream = at::cuda::getCurrentCUDAStream();
     silu_mul_kernel<T><<<blocks, threads, 0, stream>>>(
         static_cast<const T*>(gate.data_ptr()),
         static_cast<const T*>(up.data_ptr()),
-        static_cast<T*>(out.data_ptr()), n);
+        static_cast<T*>(out.data_ptr()), n, twice);
 }
 
-torch::Tensor silu_mul(torch::Tensor gate, torch::Tensor up, int64_t threads) {
+torch::Tensor silu_mul(torch::Tensor gate, torch::Tensor up, int64_t threads,
+                       bool twice) {
     TORCH_CHECK(gate.is_cuda() && gate.is_contiguous() && up.is_contiguous(),
                 "gate和up要在GPU上，且连续");
     TORCH_CHECK(gate.sizes() == up.sizes() &&
@@ -102,10 +107,12 @@ torch::Tensor silu_mul(torch::Tensor gate, torch::Tensor up, int64_t threads) {
                 "gate和up的形状、精度要一样");
     auto out = torch::empty_like(gate);
     switch (gate.scalar_type()) {
-        case torch::kFloat: launch<float>(gate, up, out, threads); break;
-        case torch::kHalf: launch<__half>(gate, up, out, threads); break;
+        case torch::kFloat:
+            launch<float>(gate, up, out, threads, twice); break;
+        case torch::kHalf:
+            launch<__half>(gate, up, out, threads, twice); break;
         case torch::kBFloat16:
-            launch<__nv_bfloat16>(gate, up, out, threads); break;
+            launch<__nv_bfloat16>(gate, up, out, threads, twice); break;
         default: TORCH_CHECK(false, "不支持的精度");
     }
     return out;

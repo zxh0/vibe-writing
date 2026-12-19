@@ -9,4 +9,4 @@
     uv run python book/ch01/check_hf.py
     uv run python book/ch01/generate.py
 
-测速都在Colab上做，每章的`colab.ipynb`打开就能跑，跑出来的原始输出放在`data/chNN/t4/`或`data/chNN/v5e/`下。
+测速都在Colab上做，每章的`colab.ipynb`打开就能跑，跑出来的原始输出放在`data/chNN_t4/`或`data/chNN_v5e/`下。

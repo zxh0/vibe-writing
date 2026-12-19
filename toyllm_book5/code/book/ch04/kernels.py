@@ -14,7 +14,8 @@ SRC = Path(__file__).with_name("silu_mul.cu").read_text()
 DECL = """
 torch::Tensor silu(torch::Tensor x, int64_t threads);
 std::vector<torch::Tensor> whoami(int64_t n, int64_t threads);
-torch::Tensor silu_mul(torch::Tensor gate, torch::Tensor up, int64_t threads);
+torch::Tensor silu_mul(torch::Tensor gate, torch::Tensor up, int64_t threads,
+                       bool twice);
 """
 
 _module = None
@@ -41,5 +42,7 @@ def whoami(n, threads):
     return module().whoami(n, threads)
 
 
-def silu_mul(gate, up, threads=256):
-    return module().silu_mul(gate.contiguous(), up.contiguous(), threads)
+def silu_mul(gate, up, threads=256, twice=False):
+    """twice=True：像PyTorch那样舍入两次，结果和F.silu(gate) * up逐位相同。"""
+    return module().silu_mul(gate.contiguous(), up.contiguous(), threads,
+                             twice)

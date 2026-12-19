@@ -6,7 +6,7 @@
 
     uv run book/ch01/plot_timeline.py
 
-读code/data/ch01/t4/trace_float32.json，写images/ch01/timeline.png。
+读code/data/ch01_t4/trace_float32.json，写images/ch01/timeline.png。
 上图是完整的一步decode，下图放大其中一层。每张图两行：上面一行是CPU，
 每段是model.py里的一个算子函数；下面一行是GPU，每段是一个kernel，
 颜色是它所属的算子。颜色和draw/ch01.drawio的结构图一致。
@@ -29,7 +29,7 @@ plt.rcParams["axes.unicode_minus"] = False
 plt.rcParams["figure.dpi"] = 200
 
 ROOT = Path(__file__).resolve().parents[3]
-TRACE = ROOT / "code" / "data" / "ch01" / "t4" / "trace_float32.json"
+TRACE = ROOT / "code" / "data" / "ch01_t4" / "trace_float32.json"
 OUT = ROOT / "images" / "ch01" / "timeline.png"
 LAYER = 15      # 下图放大第几层（从0数）
 

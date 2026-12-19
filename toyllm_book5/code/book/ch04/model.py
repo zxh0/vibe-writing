@@ -20,6 +20,7 @@ import kernels
 
 MODEL_DIR = Path(__file__).resolve().parents[2] / "models" / "SmolLM2-135M"
 USE_KERNELS = True     # False：全部走PyTorch原来的写法
+TWICE = False          # True：silu_mul像PyTorch那样舍入两次，逐位相同
 
 
 # ---- 算子 ---------------------------------------------------------------
@@ -82,7 +83,7 @@ def attention(q, k, v):
 def silu_mul(gate, up):
     """(T, 1536) -> (T, 1536)：SwiGLU里门控的那一半。"""
     if USE_KERNELS and gate.is_cuda:
-        return kernels.silu_mul(gate, up)
+        return kernels.silu_mul(gate, up, twice=TWICE)
     return F.silu(gate) * up
 
 
