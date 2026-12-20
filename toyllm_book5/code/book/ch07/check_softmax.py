@@ -21,14 +21,14 @@ KINDS = [("三遍", "three"), ("在线", "online")]
 
 def unstable():
     print("一、一行4个分数，fp32，三遍的算法减不减最大值")
-    print(pad("分数", 26) + pad("减最大值", 26) + "不减")
+    print(pad("分数", 30) + pad("减最大值", 34) + "不减")
     for row in ([1.0, 2.0, 3.0, 4.0], [10.0, 20.0, 30.0, 40.0],
                 [80.0, 85.0, 90.0, 95.0], [100.0, 200.0, 300.0, 400.0]):
         x = torch.tensor([[row]], device="cuda")
         a = kernels.softmax(x, 1.0, kind="three")[0, 0].tolist()
         b = kernels.softmax(x, 1.0, kind="unstable")[0, 0].tolist()
         f = lambda v: " ".join(f"{p:.3g}" for p in v)
-        print(f"{pad(str(row), 26)}{pad(f(a), 26)}{f(b)}")
+        print(f"{pad(str(row), 30)}{pad(f(a), 34)}{f(b)}")
 
 
 def captured(dtype):
