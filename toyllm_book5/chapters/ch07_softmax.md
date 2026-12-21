@@ -1,5 +1,9 @@
 # Softmax
 
+![cover](../aigc/ch07.webp)
+
+> Atlas 计算机（1962年）：超级计算机的先驱，首创了虚拟内存（Virtual Memory）和分页机制，以及硬件中断与流水线。
+
 上一章的RMSNorm做一次归约：把一行的平方加起来。注意力里的softmax要做两次：先求一行的最大值，再求指数的和，然后才能写出概率。两次归约，最直接的写法就要把一行读三遍。这一章先把三遍的写法写出来，弄清楚那个“先减最大值”是为了什么，再把它改成**在线softmax**（Online Softmax）：一遍同时求出最大值和指数和，一行只读两遍。在线softmax是第10章FlashAttention的基础，原理在这里讲清楚。
 
 本章的代码在`code/book/ch07/`下面。softmax的kernel在`softmax.cu`里，前几章的kernel原样保留。`model.py`把注意力里缩放、掩码、softmax这几步抽成了一个函数`softmax`，在GPU上调用自己写的kernel。另外，按上一章的结论，RMSNorm从这一章起用一个block一行的版本。

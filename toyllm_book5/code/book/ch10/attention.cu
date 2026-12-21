@@ -59,7 +59,7 @@ __global__ void attn_decode_kernel(const T* q, const T* k, const T* v,
         }
     }
 
-    // 各个warp的结果合成一个：先都写进共享内存，再由前64个线程各合一维
+    // 各个warp的结果合成一个：先都写进共享内存，再让每个线程合一个头的一维
     __shared__ float sm[DW][G], ss[DW][G], so[DW][G][HD];
     for (int g = 0; g < G; g++) {
         if (lane == 0) sm[warp][g] = m[g], ss[warp][g] = s[g];
