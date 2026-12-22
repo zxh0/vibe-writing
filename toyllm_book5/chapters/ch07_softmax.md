@@ -35,7 +35,17 @@ def softmax(scores, scale):
     return torch.softmax(scores.float(), dim=-1).to(scores.dtype)
 ```
 
-后面几行就是原来的写法：乘上缩放系数，prefill时建一个上三角的掩码、把被遮住的分数填成 $-\infty$ ，升到fp32做softmax，再降回原来的精度。这里把原来的“除以8”换成了“乘1/8”，两者都是2的幂，结果逐位相同，在CPU上核对过，整个引擎的logits和第1章一模一样。在GPU上，这几行在decode时是几个kernel，prefill时更多。自己写的kernel把它们合成一个：读分数，乘缩放系数，按位置判断要不要遮，在fp32下做softmax，写出概率。
+开头的判断和前几章不一样了。前几章写的是`USE_KERNELS and x.is_cuda`，只有一个总开关，自己写的kernel要么全用，要么全不用。现在kernel多了，想知道softmax单独省了多少时间，就要让前三个kernel照常用自己写的，只把softmax换回PyTorch的写法。所以`model.py`里加了一个集合`PYTORCH_OPS`，名字列在里面的算子仍然走PyTorch，再把几个条件收进一个小函数`ours`：
+
+```python
+def ours(name, x):
+    """这一次的name要不要用自己写的kernel。"""
+    return USE_KERNELS and name not in PYTORCH_OPS and x.is_cuda
+```
+
+集合默认是空的，这时`ours`和原来的判断完全一样。`silu_mul`、`rope`和`rms_norm`里的判断，也都换成了它，后面的章节一直这样用。
+
+函数`softmax`的后面几行就是原来的写法：乘上缩放系数，prefill时建一个上三角的掩码、把被遮住的分数填成 $-\infty$ ，升到fp32做softmax，再降回原来的精度。这里把原来的“除以8”换成了“乘1/8”，两者都是2的幂，结果逐位相同，在CPU上核对过，整个引擎的logits和第1章一模一样。在GPU上，这几行在decode时是几个kernel，prefill时更多。自己写的kernel把它们合成一个：读分数，乘缩放系数，按位置判断要不要遮，在fp32下做softmax，写出概率。
 
 
 
@@ -49,7 +59,7 @@ $$
 p_j = \frac{e^{x_j - m}}{\sum_{k=1}^{L} e^{x_k - m}}
 $$
 
-分子分母同乘了 $e^{-m}$ ，结果不变；但现在所有的指数都不超过 $e^0 = 1$ ，再也不会溢出。代价是多了一次归约：要先求出最大值。`check_softmax.py`的第一部分拿几行4个数的分数，比较减和不减最大值的结果：
+分子分母同乘了 $e^{-m}$ ，结果不变；但现在所有的指数都不超过 $e^0 = 1$ ，再也不会溢出。这种写法常被叫作safe softmax（安全的softmax）。代价是多了一次归约：要先求出最大值。后面的在线softmax，就是想办法把多出来的这一遍读省掉。`check_softmax.py`的第一部分拿几行4个数的分数，比较减和不减最大值的结果：
 
 | 分数 | 减最大值 | 不减 |
 |---|---|---|
@@ -69,22 +79,27 @@ $$
 自己写的kernel让一个block处理一行。三遍的写法是：第一遍求最大值，第二遍求指数和，第三遍写出概率：
 
 ```c++
-        if (kind == 0) {                          // 第一遍：最大值
-            for (int j = tid; j < n; j += blockDim.x)
-                m = fmaxf(m, to_f(xr[j]) * scale);
-            m = block_max(m);
-        } else {
-            m = 0.0f;                             // 不减最大值
-        }
-        for (int j = tid; j < n; j += blockDim.x)   // 第二遍：指数和
-            s += expf(to_f(xr[j]) * scale - m);
-        s = block_sum(s);
+template <typename T>
+__global__ void softmax_three_kernel(const T* x, T* out, int T_, int L,
+                                     float scale) {
+    const T* xr = x + (int64_t)blockIdx.x * L;    // 这个block负责的那一行
+    T* o = out + (int64_t)blockIdx.x * L;
+    int n = L - T_ + blockIdx.x % T_ + 1;         // 这一行看得见几个键
+    int tid = threadIdx.x;
 
-    for (int j = tid; j < L; j += blockDim.x)       // 最后一遍：写出概率
+    float m = -INFINITY, s = 0.0f;
+    for (int j = tid; j < n; j += blockDim.x)     // 第一遍：最大值
+        m = fmaxf(m, to_f(xr[j]) * scale);
+    m = block_max(m);
+    for (int j = tid; j < n; j += blockDim.x)     // 第二遍：指数和
+        s += expf(to_f(xr[j]) * scale - m);
+    s = block_sum(s);
+    for (int j = tid; j < L; j += blockDim.x)     // 第三遍：写出概率
         o[j] = from_f<T>(j < n ? expf(to_f(xr[j]) * scale - m) / s : 0.0f);
+}
 ```
 
-这里的`n`是这一行看得见的键的个数，decode时就是 $L$ ，prefill时第 $i$ 个查询是 $L-T+i+1$ 。前两遍只读看得见的部分，最后一遍把看不见的位置写成0。这就是因果掩码，它不需要单独建一个掩码数组，在kernel里比较一下下标就够了。
+开头的`xr`和`o`指向这个block负责的那一行，`n`是这一行看得见的键的个数，decode时就是 $L$ ，prefill时第 $i$ 个查询是 $L-T+i+1$ 。前两遍只读看得见的部分，最后一遍把看不见的位置写成0。这就是因果掩码，它不需要单独建一个掩码数组，在kernel里比较一下下标就够了。上一节那张表里“不减”的一列，是另一个kernel算的，它跳过第一遍，直接拿分数求指数，只用来演示溢出。
 
 两次归约用的是两个新的函数，`block_max`和`block_sum`。上一章的block归约，每个线程在共享内存里占一格，两两相加要很多轮；这一次换一种做法，把上一章的两种方法组合起来：
 
@@ -119,21 +134,31 @@ $$
 最后得到的 $m$ 就是整行的最大值， $s$ 就是以它为基准的指数和，和两遍分别求出来的一样。这就是在线softmax：
 
 ```c++
-        // 在线softmax：最大值变大时，把已经加起来的和按比例缩小
-        for (int j = tid; j < n; j += blockDim.x) {
-            float v = to_f(xr[j]) * scale;
-            if (v > m) {
-                s *= expf(m - v);
-                m = v;
-            }
-            s += expf(v - m);
+template <typename T>
+__global__ void softmax_online_kernel(const T* x, T* out, int T_, int L,
+                                      float scale) {
+    const T* xr = x + (int64_t)blockIdx.x * L;    // 这个block负责的那一行
+    T* o = out + (int64_t)blockIdx.x * L;
+    int n = L - T_ + blockIdx.x % T_ + 1;         // 这一行看得见几个键
+    int tid = threadIdx.x;
+
+    float m = -INFINITY, s = 0.0f;
+    for (int j = tid; j < n; j += blockDim.x) {   // 第一遍：最大值和指数和
+        float v = to_f(xr[j]) * scale;
+        if (v > m) {
+            s *= expf(m - v);
+            m = v;
         }
-        float M = block_max(m);
-        s = block_sum(s == 0.0f ? 0.0f : s * expf(m - M));
-        m = M;
+        s += expf(v - m);
+    }
+    float M = block_max(m);                       // 整行的最大值
+    s = block_sum(s == 0.0f ? 0.0f : s * expf(m - M));
+    for (int j = tid; j < L; j += blockDim.x)     // 第二遍：写出概率
+        o[j] = from_f<T>(j < n ? expf(to_f(xr[j]) * scale - M) / s : 0.0f);
+}
 ```
 
-每个线程先在自己负责的那些数上走一遍，得到自己的 $m$ 和 $s$ 。然后合起来：用`block_max`求出整行的最大值 $M$ ，每个线程把自己的 $s$ 按同样的道理换算到新的基准上，乘以 $e^{m - M}$ ，再用`block_sum`加起来。一个线程如果一个数都没有分到，它的 $m$ 还是 $-\infty$ ， $s$ 是0，直接记作0。最后一遍和三遍的写法一样，写出概率。这样一行只读两遍。
+开头几行和三遍的写法相同，不同的是第一遍：最大值和指数和一起求。每个线程先在自己负责的那些数上走一遍，得到自己的 $m$ 和 $s$ 。然后合起来：用`block_max`求出整行的最大值 $M$ ，每个线程把自己的 $s$ 按同样的道理换算到新的基准上，乘以 $e^{m - M}$ ，再用`block_sum`加起来。一个线程如果一个数都没有分到，它的 $m$ 还是 $-\infty$ ， $s$ 是0，直接记作0。最后一遍和三遍的写法一样，写出概率。这样一行只读两遍。
 
 “边走边改”的关键在于：一个局部的结果，可以在知道更多信息以后，用一个乘法改正过来。第10章会把这个想法再推一步：注意力的输出也可以这样边走边改，于是连分数和概率都不必写进显存，这就是FlashAttention。下图把这三种做法放在一起，每一条箭头是把一行读一遍：
 

@@ -34,7 +34,7 @@ def linear(x, w):
     return F.linear(x, w)
 ```
 
-只有一个词元时用上一章的矩阵乘向量，多个词元时用这一章的矩阵乘矩阵。和前几章一样，把`"gemm"`放进`PYTORCH_OPS`，prefill时的线性层就退回cuBLAS，decode时不受影响。`lm_head`也是一样。
+只有一个词元时用上一章的矩阵乘向量，多个词元时用这一章的矩阵乘矩阵。这里的`"gemm"`不是函数名，只是给“多个词元时的线性层”单独起的名字，把它放进第7章的`PYTORCH_OPS`，prefill时的线性层就退回cuBLAS，decode时不受影响。`lm_head`也是一样。
 
 
 

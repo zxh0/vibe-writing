@@ -91,7 +91,7 @@ SOFTMAX_KINDS = {"three": 0, "unstable": 1, "online": 2}
 
 def softmax(x, scale, kind="online", threads=256):
     """x是注意力分数(H, T, L)，返回同样形状的概率。先乘scale；T > 1时
-    第i个查询只看前L - T + i + 1个键。kind：three三遍，unstable三遍但
-    不减最大值（会溢出，只用来演示），online在线softmax、读两遍。"""
+    第i个查询只看前L - T + i + 1个键。kind：three三遍，online在线softmax、
+    读两遍，unstable不减最大值（会溢出，只用来演示）。"""
     return module().softmax(x.contiguous(), scale, SOFTMAX_KINDS[kind],
                             threads)

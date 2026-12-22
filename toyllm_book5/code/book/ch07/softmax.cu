@@ -5,10 +5,11 @@
 // T > 1时（prefill）带因果掩码：第i个查询只看得见前L - T + i + 1个键，
 // 后面的概率是0。中间一律用fp32算，输出和输入的精度一样。
 //
-// 一个block算一行。三种算法：
-//   kind 0  三遍：先求最大值，再求指数和，最后写出概率，一行读三遍
-//   kind 1  三遍，但不减最大值：数值不稳定，只为了演示它怎样出错
-//   kind 2  在线softmax：一遍同时求出最大值和指数和，再一遍写出，读两遍
+// 一个block算一行。三种算法，各写成一个kernel：
+//   softmax_three_kernel   三遍：最大值、指数和、写出概率，一行读三遍
+//   softmax_online_kernel  在线softmax：一遍同时求出最大值和指数和，再一遍
+//                          写出概率，一行读两遍
+//   softmax_naive_kernel   不减最大值：会溢出，只为了演示它怎样出错
 
 // 一个warp里32个值的最大值，结果每个线程都有（warp_sum在rmsnorm.cu里）
 __device__ float warp_max(float v) {
@@ -42,44 +43,65 @@ __device__ float block_sum(float v) {
     return v;
 }
 
+// 三遍：最大值、指数和、写出概率
 template <typename T>
-__global__ void softmax_kernel(const T* x, T* out, int T_, int L,
-                               float scale, int kind) {
-    const T* xr = x + (int64_t)blockIdx.x * L;
+__global__ void softmax_three_kernel(const T* x, T* out, int T_, int L,
+                                     float scale) {
+    const T* xr = x + (int64_t)blockIdx.x * L;    // 这个block负责的那一行
     T* o = out + (int64_t)blockIdx.x * L;
-    int i = blockIdx.x % T_;                      // 这一行是第几个查询
-    int n = L - T_ + i + 1;                       // 看得见的键有几个
+    int n = L - T_ + blockIdx.x % T_ + 1;         // 这一行看得见几个键
     int tid = threadIdx.x;
 
     float m = -INFINITY, s = 0.0f;
-    if (kind == 2) {
-        // 在线softmax：最大值变大时，把已经加起来的和按比例缩小
-        for (int j = tid; j < n; j += blockDim.x) {
-            float v = to_f(xr[j]) * scale;
-            if (v > m) {
-                s *= expf(m - v);
-                m = v;
-            }
-            s += expf(v - m);
-        }
-        float M = block_max(m);
-        s = block_sum(s == 0.0f ? 0.0f : s * expf(m - M));
-        m = M;
-    } else {
-        if (kind == 0) {                          // 第一遍：最大值
-            for (int j = tid; j < n; j += blockDim.x)
-                m = fmaxf(m, to_f(xr[j]) * scale);
-            m = block_max(m);
-        } else {
-            m = 0.0f;                             // 不减最大值
-        }
-        for (int j = tid; j < n; j += blockDim.x)   // 第二遍：指数和
-            s += expf(to_f(xr[j]) * scale - m);
-        s = block_sum(s);
-    }
-
-    for (int j = tid; j < L; j += blockDim.x)       // 最后一遍：写出概率
+    for (int j = tid; j < n; j += blockDim.x)     // 第一遍：最大值
+        m = fmaxf(m, to_f(xr[j]) * scale);
+    m = block_max(m);
+    for (int j = tid; j < n; j += blockDim.x)     // 第二遍：指数和
+        s += expf(to_f(xr[j]) * scale - m);
+    s = block_sum(s);
+    for (int j = tid; j < L; j += blockDim.x)     // 第三遍：写出概率
         o[j] = from_f<T>(j < n ? expf(to_f(xr[j]) * scale - m) / s : 0.0f);
+}
+
+// 在线softmax：最大值变大时，把已经加起来的和按比例缩小
+template <typename T>
+__global__ void softmax_online_kernel(const T* x, T* out, int T_, int L,
+                                      float scale) {
+    const T* xr = x + (int64_t)blockIdx.x * L;    // 这个block负责的那一行
+    T* o = out + (int64_t)blockIdx.x * L;
+    int n = L - T_ + blockIdx.x % T_ + 1;         // 这一行看得见几个键
+    int tid = threadIdx.x;
+
+    float m = -INFINITY, s = 0.0f;
+    for (int j = tid; j < n; j += blockDim.x) {   // 第一遍：最大值和指数和
+        float v = to_f(xr[j]) * scale;
+        if (v > m) {
+            s *= expf(m - v);
+            m = v;
+        }
+        s += expf(v - m);
+    }
+    float M = block_max(m);                       // 整行的最大值
+    s = block_sum(s == 0.0f ? 0.0f : s * expf(m - M));
+    for (int j = tid; j < L; j += blockDim.x)     // 第二遍：写出概率
+        o[j] = from_f<T>(j < n ? expf(to_f(xr[j]) * scale - M) / s : 0.0f);
+}
+
+// 不减最大值，直接按定义算：分数大了，expf会溢出成无穷大
+template <typename T>
+__global__ void softmax_naive_kernel(const T* x, T* out, int T_, int L,
+                                     float scale) {
+    const T* xr = x + (int64_t)blockIdx.x * L;    // 这个block负责的那一行
+    T* o = out + (int64_t)blockIdx.x * L;
+    int n = L - T_ + blockIdx.x % T_ + 1;         // 这一行看得见几个键
+    int tid = threadIdx.x;
+
+    float s = 0.0f;
+    for (int j = tid; j < n; j += blockDim.x)
+        s += expf(to_f(xr[j]) * scale);
+    s = block_sum(s);
+    for (int j = tid; j < L; j += blockDim.x)
+        o[j] = from_f<T>(j < n ? expf(to_f(xr[j]) * scale) / s : 0.0f);
 }
 
 // ---- 从Python调用 --------------------------------------------------------
@@ -88,10 +110,13 @@ template <typename T>
 void launch_softmax(torch::Tensor x, torch::Tensor out, float scale, int kind,
                     int threads) {
     int T_ = x.size(1), L = x.size(2);
-    softmax_kernel<T><<<x.size(0) * T_, threads, 0,
-                        at::cuda::getCurrentCUDAStream()>>>(
+    auto kernel = kind == 0 ? softmax_three_kernel<T>
+                : kind == 1 ? softmax_naive_kernel<T>
+                            : softmax_online_kernel<T>;
+    kernel<<<x.size(0) * T_, threads, 0,
+             at::cuda::getCurrentCUDAStream()>>>(
         static_cast<const T*>(x.data_ptr()), static_cast<T*>(out.data_ptr()),
-        T_, L, scale, kind);
+        T_, L, scale);
 }
 
 torch::Tensor softmax(torch::Tensor x, double scale, int64_t kind,
