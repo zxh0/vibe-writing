@@ -1,10 +1,13 @@
-"""什么都不改，直接给第1章的引擎加一句torch.compile。
+"""给第1章的引擎加一句torch.compile，缓存仍然一步比一步长。
 
     python book/ch14/as_is.py --dtype float16
 
 生成N个词元，每一步记下用了多久、到这一步为止一共编译过几张图。
 第1步是prefill，后面每步喂一个词元，KV缓存一步比一步长。编译发生在哪几步，
 那几步的时间就特别长。最后和不编译的比稳定以后每步的时间。
+
+先原样编译model.forward。它带着@torch.inference_mode()，在Colab的PyTorch上
+会报错，这时打印错误，再拆掉这个装饰器，换成torch.no_grad()重来一次。
 """
 
 import argparse
@@ -39,6 +42,16 @@ def run(model, forward, ids):
     return rows, out
 
 
+def without_inference_mode(m):
+    """拆掉forward上的装饰器再编译，用no_grad代替。"""
+    fn = torch.compile(P.Model.forward.__wrapped__)
+
+    @torch.no_grad()
+    def forward(x, cache):
+        return fn(m, x, cache)
+    return forward
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--dtype", default="float16")
@@ -50,7 +63,15 @@ def main():
     ids = P.load_tokenizer().encode(PROMPT).ids
     run(m, m.forward, ids)                             # 预热
     base, ref = run(m, m.forward, ids)
-    rows, out = run(m, torch.compile(m.forward), ids)
+    try:
+        rows, out = run(m, torch.compile(m.forward), ids)
+    except Exception as e:
+        print("原样编译model.forward，报错：")
+        print("\n".join("  " + l[:76] for l in str(e).splitlines()[:2]))
+        print("换成torch.no_grad()再编译：\n")
+        torch._dynamo.reset()
+        counters.clear()
+        rows, out = run(m, without_inference_mode(m), ids)
     print(f"cuda，{args.dtype}，提示词{len(ids)}个词元，生成{N}个")
     print("步    喂几个  缓存长度   不编译     torch.compile   编译过几张图")
     last = 0

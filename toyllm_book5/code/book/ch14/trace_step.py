@@ -2,7 +2,8 @@
 
     python book/ch14/trace_step.py --dtype float16 --json trace.json
 
-三种写法：第1章的引擎原样跑；torch.compile编译过的；第11章手工融合的
+三种写法：第1章的引擎原样跑；torch.compile编译过的（模式由--mode给，
+不给就是默认的）；第11章手工融合的
 （全用CUDA）。用profiler按先后顺序记下GPU上的每个kernel，先按名字归类
 计数，再列出中间一层的kernel。--json存下完整的顺序，画图用。
 """
@@ -39,6 +40,8 @@ def short(name):
     name = re.sub(r"\(anonymous namespace\)::", "", name)
     # PyTorch逐元素的kernel都叫一个名字，真正做什么写在模板参数里
     fn = re.findall(r"\w+Functor|\w+(?=\(at::TensorIterator)", name)
+    if "gemvx::kernel" in name:                    # cuBLAS的矩阵乘向量
+        return "gemvx::kernel"
     base = re.split(r"[<(]", re.sub(r"^void ", "", name))[0].split("::")[-1]
     base = re.sub(r"_\d+$", "", base)
     if fn and fn[-1] != base:
@@ -49,6 +52,7 @@ def short(name):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--dtype", default="float16")
+    ap.add_argument("--mode", help="torch.compile的模式")
     ap.add_argument("--json")
     args = ap.parse_args()
     if not torch.cuda.is_available():
@@ -71,11 +75,12 @@ def main():
     res = {}
     pm = P.Model(device="cuda", dtype=dtype)
     res["第1章的引擎"] = kernels(plain_step(pm))
-    dec = C.Decoder(pm)
+    dec = C.Decoder(pm, args.mode)
     dec.prefill(ids)
 
     @torch.no_grad()
     def compiled_step():
+        torch.compiler.cudagraph_mark_step_begin()
         dec.step(pm, dec.cache, one, dec.pos)
     res["torch.compile"] = kernels(compiled_step)
     M.TRITON_OPS = set()
