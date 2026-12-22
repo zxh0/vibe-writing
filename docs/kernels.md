@@ -3,7 +3,7 @@
 <BookSubtitle book="kernels" />
 
 ::: warning 施工中（WIP）
-书名待定，正文还在写。前十二章（CUDA C++算子和Triton入门）已有初稿，目录里能点开的就是已经发布的。源文件和随书代码在仓库的
+书名待定，正文还在写。前十四章（GPU部分：CUDA C++、Triton和`torch.compile`）已有初稿，目录里能点开的就是已经发布的。源文件和随书代码在仓库的
 [toyllm_book5/](https://github.com/zxh0/vibe-writing/tree/main/toyllm_book5) 下，大纲见
 [outline.md](https://github.com/zxh0/vibe-writing/blob/main/toyllm_book5/outline.md)。
 :::

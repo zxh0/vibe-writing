@@ -15,6 +15,9 @@ import time
 
 import torch
 
+from gpu import pad
+
+LIMIT = 900             # 一次最多等这么多秒
 MODES = ["default", "reduce-overhead", "max-autotune"]
 
 
@@ -33,28 +36,37 @@ def child(mode):
     print(f"RESULT {time.perf_counter() - t0:.1f}")
 
 
+def measure(mode, cache):
+    """在新的进程里量一次，返回秒数；出错或超时就返回原因。"""
+    env = dict(os.environ, TORCHINDUCTOR_CACHE_DIR=cache,
+               TRITON_CACHE_DIR=os.path.join(cache, "triton"))
+    # 输出写进文件，不用管道：编译器会另开进程，管道可能等不到结束
+    with tempfile.TemporaryFile("w+") as f:
+        try:
+            subprocess.run([sys.executable, __file__, mode], env=env,
+                           stdout=f, stderr=subprocess.STDOUT, timeout=LIMIT)
+        except subprocess.TimeoutExpired:
+            return f"超过{LIMIT}秒，放弃"
+        f.seek(0)
+        text = f.read()
+    for line in text.splitlines():
+        if line.startswith("RESULT"):
+            return f"{float(line.split()[1]):>7.1f}s"
+    return "出错：\n" + text[-600:]
+
+
 def main():
     if not torch.cuda.is_available():
         print("没有CUDA")
         return
     if len(sys.argv) > 1:
         return child(sys.argv[1])
-    print("fp16，第一次生成8个词元的秒数")
-    print("模式                 从头编译   磁盘上有缓存")
+    print("fp16，第一次生成8个词元的时间，每量完一次打印一行", flush=True)
     for mode in MODES:
-        ts = []
         with tempfile.TemporaryDirectory() as d:
-            env = dict(os.environ, TORCHINDUCTOR_CACHE_DIR=d,
-                       TRITON_CACHE_DIR=os.path.join(d, "triton"))
-            for _ in range(2):
-                p = subprocess.run([sys.executable, __file__, mode], env=env,
-                                   capture_output=True, text=True)
-                t = [l.split()[1] for l in p.stdout.splitlines()
-                     if l.startswith("RESULT")]
-                ts.append(t[0] if t else "出错")
-                if not t:
-                    print(p.stderr[-600:])
-        print(f"{mode:<20}{ts[0]:>9}{ts[1]:>15}", flush=True)
+            for what in ("从头编译", "磁盘上有缓存"):
+                print(f"{pad(mode, 18)}{pad(what, 14)}{measure(mode, d)}",
+                      flush=True)
 
 
 if __name__ == "__main__":

@@ -37,13 +37,13 @@ Write Toy LLM Kernels for GPU and TPU (from Scratch)
 
 ## 硬件：T4和v5e
 
-在Colab的免费层，可选的加速器是T4 GPU和v5e-1 TPU（2026-12-19在Colab的“更改运行时类型”里看到的）。两者放在一起，正好是一组对照。下表的规格凭记忆写的，**动笔前全部要回到官方数据核实**：
+在Colab的免费层，可选的加速器是T4 GPU和v5e-1 TPU（2026-12-19在Colab的“更改运行时类型”里看到的）。两者放在一起，正好是一组对照。v5e一列已按[Google Cloud的v5e文档](https://docs.cloud.google.com/tpu/docs/v5e)核实（2026-12-22）；T4一列凭记忆写的，**还要回到官方数据核实**：
 
 | | T4 | v5e（单芯片） |
 |---|---|---|
-| 显存 | 16GB GDDR6 | 16GB HBM2 |
-| 显存带宽 | 约320GB/s | 约820GB/s |
-| 低精度算力 | 约65TFLOPS（FP16 Tensor Core） | 约197TFLOPS（BF16 MXU） |
+| 显存 | 16GB GDDR6 | 16GiB HBM |
+| 显存带宽 | 约320GB/s | 819GB/s |
+| 低精度算力 | 约65TFLOPS（FP16 Tensor Core） | 197TFLOPS（BF16 MXU） |
 | 原生BF16 | 不支持 | 支持 |
 | 写kernel的方式 | CUDA C++、Triton | JAX + Pallas |
 

@@ -8,7 +8,7 @@
 * [自己动手训练LLM](toyllm_book2/)（WIP，[在线版](https://zxh0.github.io/vibe-writing/llm-train)）
 * [自己动手写智能体](toyllm_book3/)（写作计划，[在线版](https://zxh0.github.io/vibe-writing/agent)）
 * [自己动手写深度学习框架](toyllm_book4/)（写作计划，[在线版](https://zxh0.github.io/vibe-writing/framework)）
-* [自己动手写LLM算子](toyllm_book5/)（WIP，前十二章初稿，[在线版](https://zxh0.github.io/vibe-writing/kernels)）
+* [自己动手写LLM算子](toyllm_book5/)（WIP，前十四章初稿，[在线版](https://zxh0.github.io/vibe-writing/kernels)）
 * [GPU学习笔记](xpu_book1/)（WIP，构思和初稿，[在线版](https://zxh0.github.io/vibe-writing/gpu)）
 * [从零设计TPU](xpu_book2/)（写作计划，[在线版](https://zxh0.github.io/vibe-writing/tpu)）
 * [拆解大模型API](infra_book/)（WIP，十三章都有初稿，[在线版](https://zxh0.github.io/vibe-writing/infra)）
