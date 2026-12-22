@@ -39,7 +39,7 @@ $$
 
 第三处是残差加法和它后面的RMSNorm。RMSNorm的第一步是把整行读一遍，求平方和，而这一行正是残差加法刚刚写出去的。合成一个kernel，加完的数顺手就平方、累加，少读一遍，也少一个kernel：
 
-```cuda
+```c++
 // 一个block算一行，blockDim.x要是2的幂。x原地更新。
 template <typename T>
 __global__ void add_rms_norm_kernel(T* x, const T* d, const T* w, T* out,
@@ -172,7 +172,7 @@ float16
 
 注意力要改一处。原来缓存有多长，由CPU作为参数传给kernel；现在`attn_decode_kernel`多了一个指针`Lp`，不为空就从显存里读长度：
 
-```cuda
+```c++
 template <typename T, int G>
 __global__ void attn_decode_kernel(const T* q, const T* k, const T* v,
                                    T* out, float* part, const int* Lp,
