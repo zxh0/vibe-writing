@@ -43,6 +43,15 @@ def n_kernels(evt):
         n_kernels(c) for c in evt.cpu_children)
 
 
+# profiler只把PyTorch自己的算子启动的kernel记在标签名下，我们用C++直接
+# 启动的不算，所以按kernel的名字归类。lm_head和linear用的是同一个kernel，
+# 分不开，都算在linear里。
+BY_NAME = {"add_rms_norm_kernel": "add_rms_norm",
+           "rms_norm_block_kernel": "rms_norm", "gemv_": "linear",
+           "rope_kernel": "rope", "attn_": "attention",
+           "silu_mul_cat_kernel": "silu_mul_cat"}
+
+
 def measure(model, one, cache):
     for _ in range(3):
         cache.length = CONTEXT
@@ -54,7 +63,7 @@ def measure(model, one, cache):
             cache.length = CONTEXT
             model.forward(one, cache)
         torch.cuda.synchronize()
-    CPU = torch.autograd.DeviceType.CPU
+    CPU, CUDA = torch.autograd.DeviceType.CPU, torch.autograd.DeviceType.CUDA
     rows = {name: [0, 0.0, 0.0, 0] for name in M.OPS}
     for e in prof.events():
         if e.device_type == CPU and e.name in rows:
@@ -63,6 +72,11 @@ def measure(model, one, cache):
             r[1] += e.cpu_time_total
             r[2] += gpu_us(e)
             r[3] += n_kernels(e)
+        elif e.device_type == CUDA:
+            op = next((v for k, v in BY_NAME.items() if k in e.name), None)
+            if op:
+                rows[op][2] += e.time_range.elapsed_us()
+                rows[op][3] += 1
     return rows
 
 

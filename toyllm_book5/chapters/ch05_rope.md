@@ -2,7 +2,7 @@
 
 ![cover](../aigc/ch05.webp)
 
-> 曼彻斯特宝贝 / 冯·诺依曼架构机（Manchester Baby / EDVAC, 1948-1949年）：确立了“存储程序”架构（指令和数据存在同一个存储器里），统治了此后七十多年的 CPU 设计。
+> EDVAC（1949）：催生“冯·诺依曼架构”报告的里程碑，确立了二进制与“存储程序”设计的现代计算机范式。
 
 上一章的`silu_mul`，每个输出只用到两个输入里同一位置的数，线程和数据一一对应，怎么写都不会错。这一章的RoPE也是逐元素的，每个输出只依赖很少几个输入，但它要成对地读数据：第 $j$ 个数要和第 $j+32$ 个数配成一对一起转。成对读，就带出了一个问题：线程和数据怎样对应。对应得好，GPU一次就能把一个warp要的数据全部取回来；对应得不好，同样的计算会慢几十倍。这就是**合并访存**（Memory Coalescing），写GPU程序时最要紧的一件事。
 
@@ -41,7 +41,7 @@ def rope(x, cos, sin):
 
 自己写的kernel让一个线程负责一对数，一行64个数正好由32个线程处理，也就是一个warp。第 $g$ 个线程处理第 $g/32$ 行的第 $g \bmod 32$ 对：
 
-```cuda
+```c++
 // 合并访存：第g个线程处理第g / 32行的第g % 32对
 template <typename T>
 __global__ void rope_kernel(const T* x, const T* cos, const T* sin, T* out,
@@ -63,7 +63,7 @@ __global__ void rope_kernel(const T* x, const T* cos, const T* sin, T* out,
 
 真正的旋转在`rotate`里：
 
-```cuda
+```c++
 // 一对数的旋转。exact时照PyTorch的x * cos + rotated * sin：两个乘积各舍入
 // 一次，相加再舍入一次；__fmul_rn、__fadd_rn不许编译器把乘加合成一条FMA。
 template <typename T>
@@ -121,7 +121,7 @@ PyTorch                       0    2.02e-04    2.84e-03
 
 上面五种算法里，“不合并”的版本算的东西和合并的版本完全一样，结果也逐位相同，区别只在于哪个线程处理哪个数。合并的版本里，第 $g$ 个线程处理第 $g/32$ 行的第 $g \bmod 32$ 对，一个warp的32个线程处理同一行的32对；不合并的版本反过来，第 $g$ 个线程处理第 $g \bmod R$ 行的第 $g/R$ 对， $R$ 是总行数，一个warp的32个线程处理相邻32行的同一对：
 
-```cuda
+```c++
 // 不合并：第g个线程处理第g % rows行的第g / rows对，算的完全一样
 template <typename T>
 __global__ void rope_strided_kernel(const T* x, const T* cos, const T* sin,

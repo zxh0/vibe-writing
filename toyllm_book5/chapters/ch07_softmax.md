@@ -68,7 +68,7 @@ $$
 
 自己写的kernel让一个block处理一行。三遍的写法是：第一遍求最大值，第二遍求指数和，第三遍写出概率：
 
-```cuda
+```c++
         if (kind == 0) {                          // 第一遍：最大值
             for (int j = tid; j < n; j += blockDim.x)
                 m = fmaxf(m, to_f(xr[j]) * scale);
@@ -88,7 +88,7 @@ $$
 
 两次归约用的是两个新的函数，`block_max`和`block_sum`。上一章的block归约，每个线程在共享内存里占一格，两两相加要很多轮；这一次换一种做法，把上一章的两种方法组合起来：
 
-```cuda
+```c++
 // 一个block里所有线程的值合成一个，结果每个线程都有。先在各自的warp里合，
 // 每个warp的第0个线程把结果写进共享内存；然后每个warp都把这些结果再合一遍。
 // blockDim.x要是32的倍数。
@@ -118,7 +118,7 @@ $$
 
 最后得到的 $m$ 就是整行的最大值， $s$ 就是以它为基准的指数和，和两遍分别求出来的一样。这就是在线softmax：
 
-```cuda
+```c++
         // 在线softmax：最大值变大时，把已经加起来的和按比例缩小
         for (int j = tid; j < n; j += blockDim.x) {
             float v = to_f(xr[j]) * scale;

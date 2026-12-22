@@ -2,7 +2,7 @@
 
 ![cover](../aigc/ch09.webp)
 
-> ILLIAC IV（1972年）：历史上第一台真正意义上的大规模并行计算机，也是 **SIMD（单指令多数据）** 架构的鼻祖。
+> DEC PDP-11（1970）：小型机时代的传奇之作，C 语言与 Unix 操作系统在此孕育，重塑了底层系统编程。
 
 上一章换掉的是decode时的线性层，一次一个词元，矩阵乘向量，速度取决于读权重。prefill时一次喂进整段提示词，几百上千个词元一起过每一个线性层，输入从一个向量变成了一个矩阵，矩阵乘向量也就变成了**矩阵乘矩阵**（GEMM，General Matrix-Matrix multiplication）。同样一份权重，读一次要和几百个词元相乘，算术强度高了几百倍。第3章画过屋顶线，这时候限制速度的不再是带宽，而是算力。
 
@@ -42,7 +42,7 @@ def linear(x, w):
 
 最直接的写法，仍然是一个线程算一个输出，自己从头加到尾：
 
-```cuda
+```c++
 template <typename T>
 __global__ void gemm_naive_kernel(const T* A, const T* W, T* C, int M, int N,
                                   int K) {
@@ -68,7 +68,7 @@ __global__ void gemm_naive_kernel(const T* A, const T* W, T* C, int M, int N,
 
 一个数从显存搬进共享内存以后，被32个线程用到，从显存读的数据少了32倍。代码是这样的：
 
-```cuda
+```c++
 constexpr int TILE = 32;
 
 // block是32x32个线程，线程(ty, tx)算输出的(m0 + ty, n0 + tx)
@@ -103,7 +103,7 @@ __global__ void gemm_tiled_kernel(const T* A, const T* W, T* C, int M, int N,
 
 分块以后，显存不再是瓶颈，瓶颈挪到了共享内存：每做一次乘加，要从共享内存读两个数。共享内存比显存快得多，但比寄存器慢，带宽也有限。再往下分一层，让每个线程算4乘4共16个输出：每一步从共享内存读 $\mathbf{A}$ 的4个数、 $\mathbf{W}$ 的4个数放进寄存器，做16次乘加，每个数在寄存器里被用了4次。
 
-```cuda
+```c++
 constexpr int BM = 64, BN = 64, BK = 16, TM = 4, TN = 4;
 
 // block是16x16个线程，算64x64的输出，每个线程算4x4。要求M、N是64的倍数，
@@ -152,7 +152,7 @@ __global__ void gemm_reg_kernel(const T* A, const T* W, T* C, int M, int N,
 
 在CUDA C++里，用Tensor Core最简单的办法是`wmma`接口。一个`fragment`代表一个16乘16的矩阵，它的256个数分散在32个线程的寄存器里，哪个线程拿哪几个数由硬件决定，程序只能整块地加载、相乘、存回。最朴素的用法是一个warp算一块16乘16的输出，沿着 $K$ 每次直接从显存加载 $\mathbf{A}$ 和 $\mathbf{W}$ 的16乘16，乘一次：
 
-```cuda
+```c++
 using namespace nvcuda;
 
 // 一个block只有一个warp。W是(N, K)按行存放，看成W^T就是(K, N)按列存放，
@@ -182,7 +182,7 @@ __global__ void gemm_wmma_kernel(const __half* A, const __half* W, __half* C,
 
 这个写法没有分块：每个warp直接从显存读，一个数只在这一个16乘16里用16次。Tensor Core算得太快，喂数据的速度跟不上，算力再高也用不上。所以要把前面的分块搬过来：一个block有4个warp，算64乘64的输出，每个warp算其中的32乘32，也就是2乘2个`fragment`；沿着 $K$ 每次把 $\mathbf{A}$ 和 $\mathbf{W}$ 的64乘32搬进共享内存，每个线程一次搬16个字节：
 
-```cuda
+```c++
 // ---- 五、Tensor Core，经共享内存 ------------------------------------------
 
 constexpr int WK = 32, WPAD = WK + 8;            // 每次搬32列，每行多8个防冲突

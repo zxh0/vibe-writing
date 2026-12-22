@@ -44,7 +44,7 @@ def linear(x, w):
 
 最直接的分工，是一个线程算一个输出，也就是负责权重的一行，自己从头加到尾：
 
-```cuda
+```c++
 template <typename T>
 __global__ void gemv_thread_kernel(const T* W, const T* x, T* y, int rows,
                                    int cols) {
@@ -65,7 +65,7 @@ __global__ void gemv_thread_kernel(const T* W, const T* x, T* y, int rows,
 
 把一行交给一个warp：32个线程从第 $0,1,\ldots,31$ 个数开始，每隔32个数取一个，各自累加，最后用第6章的`warp_sum`把32个部分和加起来：
 
-```cuda
+```c++
 // 一个block里有blockDim.x / 32个warp，算blockDim.x / 32个输出
 template <typename T>
 __global__ void gemv_warp_kernel(const T* W, const T* x, T* y, int rows,
@@ -91,7 +91,7 @@ __global__ void gemv_warp_kernel(const T* W, const T* x, T* y, int rows,
 
 在GPU上，一条读指令最多可以读16字节，也就是128位。把权重当成`float4`的数组来读，一次就读进16字节，fp32下是4个数，fp16下是8个数，再把这16字节拆开来用：
 
-```cuda
+```c++
 // 每次读一个float4（16字节），再把它看成N个T。要求cols * sizeof(T)是16的
 // 倍数、W和x的地址按16字节对齐，从Python调用时会检查。
 template <typename T>

@@ -2,7 +2,7 @@
 
 ![cover](../aigc/ch10.webp)
 
-> Cray-1（1976年）：向量超级计算机的传奇巅峰，标志性的 **C 型（马蹄形）结构** 就是为了最大限度缩短铜线长度、降低信号传输延迟。
+> ILLIAC IV（1972年）：历史上第一台真正意义上的大规模并行计算机，也是 **SIMD（单指令多数据）** 架构的鼻祖。
 
 到上一章为止，注意力仍然是PyTorch的几步拼起来的：把3组键值各复制成3份，算 $\mathbf{q}\mathbf{k}^\top$ ，第7章的softmax，再乘 $\mathbf{v}$ 。每一层光注意力就要五个kernel，中间的分数和概率还要写进显存、再读出来。这一章把它们合成一个kernel，分数和概率只在芯片上存在，算完就丢。
 
@@ -42,7 +42,7 @@ $$
 
 写成kernel时，一个block有4个warp，每个warp每次算一个键：32个线程各管64维里的两维，乘完用第6章的`warp_sum`加起来，就是这个键的分数，32个线程人手一份，各自更新自己那两维的 $\mathbf{o}$ 。4个warp轮流取键，第0个warp取第0、4、8……个，各自维护一份 $(m, s, \mathbf{o})$ ：
 
-```cuda
+```c++
 constexpr int DW = 4;                             // decode时一个block 4个warp
 
 // grid是(H / G, S)，每个warp每次算一个键：32个线程各管两维。
@@ -86,7 +86,7 @@ __global__ void attn_decode_kernel(const T* q, const T* k, const T* v,
 
 模板参数`G`是一个block算几个查询头，先当它是1。最后，4个warp的结果还要合成一个，办法和在线softmax一样：取最大的 $m$ ，各自的 $s$ 和 $\mathbf{o}$ 乘上 $e^{m_w - m}$ 再相加：
 
-```cuda
+```c++
     // 各个warp的结果合成一个：先都写进共享内存，再让每个线程合一个头的一维
     __shared__ float sm[DW][G], ss[DW][G], so[DW][G][HD];
     for (int g = 0; g < G; g++) {
@@ -128,7 +128,7 @@ __global__ void attn_decode_kernel(const T* q, const T* k, const T* v,
 
 可是这样一来，一共只剩3个block。第7章已经碰到过这个问题：缓存长了，一个block要走完几千上万个键，只有9个block时GPU的40个SM大半闲着，只有3个更糟。办法是把键也分开：每256个键分成一段，一段交给一个block，各自算出这一段的 $(m, s, \mathbf{o})$ 写进显存，再用一个小kernel把各段合起来，合的办法和合并4个warp一样：
 
-```cuda
+```c++
 template <typename T>
 __global__ void attn_combine_kernel(const float* part, T* out, int S) {
     int h = blockIdx.x, d = threadIdx.x;
@@ -165,7 +165,7 @@ __global__ void attn_combine_kernel(const float* part, T* out, int S) {
 
 代码是这样的：
 
-```cuda
+```c++
 constexpr int KB = 32;                            // 每次搬进共享内存的键数
 
 // grid是((T + BQ - 1) / BQ, H / G)，block有BQ * G个线程：前BQ个算第一个

@@ -41,7 +41,7 @@ def rms_norm(x, w, eps):
 
 最直接的写法，是让一个线程负责一整行，自己从第0个数加到第575个：
 
-```cuda
+```c++
 // 一个线程算一整行
 template <typename T>
 __global__ void rms_norm_serial_kernel(const T* x, const T* w, T* out,
@@ -68,7 +68,7 @@ __global__ void rms_norm_serial_kernel(const T* x, const T* w, T* out,
 
 第二种写法让一个block负责一行，比如256个线程。求和分三步：
 
-```cuda
+```c++
 // 一个block算一行。blockDim.x要是2的幂。
 template <typename T>
 __global__ void rms_norm_block_kernel(const T* x, const T* w, T* out, int D,
@@ -114,7 +114,7 @@ __global__ void rms_norm_block_kernel(const T* x, const T* w, T* out, int D,
 
 第三种写法更进一步：只用一个warp的32个线程负责一行，一个block里放好几个warp，处理好几行。warp是GPU真正一起执行的单位，同一个warp里的32个线程，可以不经过共享内存，直接读别的线程寄存器里的值：
 
-```cuda
+```c++
 // 一个warp里32个线程的值加起来，加完以后每个线程手里都是总和
 __device__ float warp_sum(float v) {
     for (int offset = 16; offset > 0; offset /= 2)

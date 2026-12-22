@@ -22,7 +22,7 @@ $$
 
 在CUDA里，一个kernel就是一个前面带`__global__`的C++函数。它在GPU上执行，但不是执行一次，而是同时启动成千上万份，每一份叫一个**线程**（Thread）。每个线程跑的是同一段代码，区别只在于它知道自己是第几个，于是去处理不同的数据。SiLU的kernel，加上从PyTorch调用它的那个函数，一共二十来行：
 
-```cuda
+```c++
 __global__ void silu_kernel(const float* x, float* out, int n) {
     int i = blockIdx.x * blockDim.x + threadIdx.x;   // 我是第几个线程
     if (i < n) {                                     // 多出来的线程什么也不做
@@ -165,7 +165,7 @@ $ python book/ch04/first_kernel.py
 
 引擎里真正要的不是SiLU本身，而是`F.silu(gate) * up`。在PyTorch里，这是两个kernel：第一个读gate、写一个临时的结果，第二个读这个临时结果和up、写最终的输出。中间那个临时结果写到显存里，马上又读回来，完全是白搬的。把两步合成一个kernel，每个线程读gate和up各一个数，算完直接写输出：
 
-```cuda
+```c++
 template <typename T>
 __global__ void silu_mul_kernel(const T* gate, const T* up, T* out, int n,
                                 bool twice) {
