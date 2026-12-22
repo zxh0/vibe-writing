@@ -145,6 +145,7 @@ const BOOKS = [
       'ch09_gemm.md',
       'ch10_attention.md',
       'ch11_assemble.md',
+      'ch12_triton.md',
     ],
   },
   {
