@@ -14,7 +14,7 @@ A Chinese-language vibe-writing workspace: several books in progress, side by si
 | `toyllm_book3/` | 《自己动手写智能体》 — third toyllm book: build a toy coding agent from scratch | plan, chapters are frames | ✓ |
 | `toyllm_book4/` | 《自己动手写深度学习框架》 — fourth toyllm book: write a toy PyTorch (PyToych) on NumPy, checked against real torch, ending with a model book 1's engine can run | plan, chapters are frames | ✓ |
 | `toyllm_book5/` | 《自己动手写LLM算子》 — fifth toyllm book: replace book 1's engine's GPU kernels with hand-written CUDA and Triton, then port it to a TPU v5e with JAX and Pallas | drafting, ch01–ch14 on the site | ✓ |
-| `ann_book/` | 《人人能懂的人工神经网络》 — neural networks for general readers, told as history from the 1940s neuron to LLMs | first draft, ch00–ch15; figures and afterword pending | ✓ |
+| `ann_book/` | 《人人能懂的人工神经网络》 — neural networks for general readers, told as history from the 1940s neuron to LLMs | first draft, ch00–ch15 and afterword; some figures pending | ✓ |
 | `xpu_book1/` | GPU 学习笔记 — one question: how to make a huge matmul fast | drafting, ch01–ch08 | ✓ |
 | `xpu_book2/` | 从零设计 TPU — the pair of `xpu_book1`: design a chip for matmul from first principles | plan, chapters are outlines | ✓ |
 | `infra_book/` | 《拆解大模型API》 — the infrastructure behind LLM API services (OpenAI, Claude, DeepSeek, Gemini), from public material only, following one request down the stack | first draft, ch01–ch13 | ✓ |
