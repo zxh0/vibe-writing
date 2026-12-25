@@ -23,7 +23,7 @@ export default defineConfig({
   rewrites,
   head: [
     ['meta', { property: 'og:title', content: '学 AI，从零开始' }],
-    ['meta', { property: 'og:image', content: 'https://zxh0.github.io/vibe-writing/ann/cover.png' }],
+    ['meta', { property: 'og:image', content: 'https://zxh0.github.io/vibe-writing/ann/cover.webp' }],
   ],
 
   // 生成的页面不在 git 里，VitePress 自带的 lastUpdated 查不到提交时间；

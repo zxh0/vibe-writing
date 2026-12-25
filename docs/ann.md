@@ -2,12 +2,12 @@
 
 <BookSubtitle book="ann" />
 
-::: warning 施工中（WIP）
-本书还在草稿阶段，全部章节都已经放到站点上，但还会继续修改，有些插图还没画完。源文件在仓库的
+::: warning 初稿完成，修订中
+本书初稿已经完成，全部章节都已经放到站点上，正在修订中，有些插图还没画完。源文件在仓库的
 [ann_book/chapters/](https://github.com/zxh0/vibe-writing/tree/main/ann_book/chapters) 下。
 :::
 
-![人人能懂的人工神经网络](/ann/cover.png)
+![人人能懂的人工神经网络](/ann/cover.webp)
 
 ## 这本书想做什么
 

@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Project Overview
 
-《人人能懂的人工神经网络》(ANN for the Rest of Us) — an accessible introduction to artificial neural networks for general readers, still in early draft (the title page says so outright).
+《人人能懂的人工神经网络》(ANN for the Rest of Us) — an accessible introduction to artificial neural networks for general readers, first draft complete, now under revision (the title page says so outright).
 
 The premise, from `chapters/_preface.md`: 只要掌握中学阶段的基础数学知识，普通读者也完全能读懂人工神经网络. Two structural decisions follow from it, and the manuscript must honour both:
 
@@ -24,7 +24,7 @@ See also the repo-wide conventions in `../CLAUDE.md` — notation, the prose/for
 | `outline.md` | the working plan agreed with the author on 2026-12-18 (chapter-by-chapter outline, conventions, work order); not part of the book, deleted once the book is done |
 | `code/chNN/` | Python examples, one directory per chapter that has code |
 | `draw/chNN.drawio` | draw.io sources, one per chapter (`_pre.drawio` for the preface), named the way `../scripts/export_drawio.py chNN` expects; `images/chNN/` holds the exported PNGs (gitignored) |
-| `aigc/` | AI-generated art: the cover (`ann.png`) and one opening picture per chapter (`chNN.webp`, embedded right under the chapter title with a `>` caption) |
+| `aigc/` | AI-generated art: the cover (`front.webp`) and one opening picture per chapter (`chNN.webp`, embedded right under the chapter title with a `>` caption) |
 
 ```bash
 python3 ../scripts/merge.py            # regenerate Book.md
