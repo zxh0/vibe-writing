@@ -110,7 +110,7 @@ const BOOKS = [
     dir: 'toyllm_book2',
     route: 'llm-train',
     title: '自己动手训练LLM',
-    status: '初稿完成',
+    status: '初稿完成，修订中',
     blurb: '《自己动手写LLM推理引擎》的姊妹篇：从零训练一个自己的小模型，最后再用第一本的引擎把它跑起来。两本书首尾相接。',
     cover: 'aigc/front.png',
     published: [

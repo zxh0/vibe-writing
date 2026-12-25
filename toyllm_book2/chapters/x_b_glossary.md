@@ -78,9 +78,10 @@
 | 上溢 | Overflow | 数太大，变成无穷大 | 第六章 |
 | 下溢 | Underflow | 数太小，变成0；fp16训练里麻烦的是它 | 第六章 |
 | 损失缩放 | Loss Scaling | 反向传播前把loss放大，更新前再把梯度缩回去，小梯度就不会下溢 | 第六章 |
-| 尖峰 | Loss Spike | loss突然往上跳一下，几步之后又回来 | 第六章 |
+| 尖峰 | Loss Spike | loss突然往上跳一下，通常几步之后又回来；大模型上有时会就此发散 | 第六章、第十二章 |
 | 平台 | Plateau | loss很长一段时间不降 | 第六章 |
 | 探针 | Probe | 出几道题让模型续写，看它学到了什么 | 第六章 |
+| 基准测试 | Benchmark | 一组公开的题目和判分规则，用来比较模型 | 第六章、第十三章 |
 | 对话模板 | Chat Template | 把一段多轮对话拼成一串词元，标出谁在说话 | 第七章 |
 | 对话模型 | Chat Model | 在基座模型上用对话数据接着训出来的模型，也叫指令模型（Instruct Model） | 第七章 |
 | 后训练 | Post-training | 预训练之后的各步：SFT、偏好对齐、强化学习、蒸馏 | 第七章 |
@@ -114,18 +115,20 @@
 | QLoRA | Quantized LoRA | 基座量化到4位，只训LoRA | 第十一章 |
 | 数据并行 | Data Parallelism | 每张卡一份完整的模型，各算一部分数据，梯度加起来求平均；PyTorch里叫DDP | 第十二章 |
 | all-reduce | All-Reduce | 各张卡的张量加起来，结果发回每张卡 | 第十二章 |
-| reduce-scatter | Reduce-Scatter | 各张卡的张量加起来，每张卡只拿回其中自己负责的一份 | 第十二章 |
 | ZeRO | Zero Redundancy Optimizer | 把优化器状态、梯度、权重依次切开，每张卡只存一份 | 第十二章 |
+| reduce-scatter | Reduce-Scatter | 各张卡的张量加起来，每张卡只拿回其中自己负责的一份 | 第十二章 |
+| all-gather | All-Gather | 各张卡手里各有一份，收齐以后每张卡都拿到完整的 | 第十二章 |
 | FSDP | Fully Sharded Data Parallel | PyTorch里ZeRO第3阶段的实现，连权重也切开 | 第十二章 |
 | 激活重计算 | Activation Recomputation | 前向时不存中间结果，反向用到时再算一遍，用计算换内存 | 第十二章 |
+| 广播 | Broadcast | 一张卡把自己的张量发给其他所有卡；和第二章里NumPy的广播不是一回事 | 第十二章 |
 | 张量并行 | Tensor Parallelism | 把一层里的矩阵切给几张卡，每层都要通信 | 第十二章 |
 | 流水线并行 | Pipeline Parallelism | 按层把模型切给几张卡，数据分成微批次依次流过 | 第十二章 |
-| loss尖峰 | Loss Spike | 训练中途loss突然往上一跳 | 第十二章 |
+| 微批次 | Micro-batch | 流水线并行时，把一批数据再切成的小份，用来减少空等 | 第十二章 |
+| 卡时 | GPU-Hour | 一张卡跑一个小时，用来估算训练的成本 | 第十二章 |
 | 模型浮点利用率 | Model FLOPs Utilization，简称MFU | 实际做的浮点运算占卡的峰值的比例 | 第十二章 |
-| 基准测试 | Benchmark | 一组公开的题目和判分规则，用来比较模型 | 第六章、第十三章 |
-| 少样本提示 | Few-shot Prompting | 在题目前面先放几道带答案的例题，0-shot就是一道都不放 | 第十三章 |
 | 完形 | Cloze | 不列选项，把每个选项接在题目后面比对数概率 | 第十三章 |
-| acc_norm | Length-Normalized Accuracy | 选项的对数概率先除以字符数再比，长选项不吃亏 | 第十三章 |
+| 少样本提示 | Few-shot Prompting | 在题目前面先放几道带答案的例题，0-shot就是一道都不放 | 第十三章 |
 | 对抗过滤 | Adversarial Filtering | 专门挑当时的模型容易上当的错误选项 | 第十三章 |
+| acc_norm | Length-Normalized Accuracy | 选项的对数概率先除以字符数再比，长选项不吃亏 | 第十三章 |
 | 大模型当裁判 | LLM-as-a-Judge | 让大模型给回答打分或者两两比较 | 第十三章 |
 | 标准误差 | Standard Error | 题目有限带来的误差， $n$ 道题上量出 $p$ 时约为 $\sqrt{p(1-p)/n}$ | 第十三章 |

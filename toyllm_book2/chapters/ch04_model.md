@@ -16,7 +16,7 @@
 
 模型的架构，第一本第四到第九章一个部件一个部件地手写过一遍。读过的读者，可以只看这一节最后的那张图，直接跳到下一节。没读过也不要紧，这一节把训练用得着的部分讲够，每个部件后面注明了第一本对应的章节，想看推理那一侧的细节，可以再翻过去。
 
-先说整体。SmolLM2是一个只有解码器（Decoder-only）的Transformer：2017年最早的Transformer有编码器和解码器两半，后来的GPT只留下了解码器这一半，每个位置只能看见它自己和前面的词元，正好用来预测下一个词元。Llama、Qwen这些今天常见的模型，都是这一类。我们的模型也是这样。下面从入口到出口，把它的部件过一遍。
+先说整体。SmolLM2是一个只有解码器（Decoder-only）的Transformer：2017年最早的Transformer，出自论文《Attention Is All You Need》（arXiv:1706.03762），有编码器和解码器两半，后来的GPT只留下了解码器这一半，每个位置只能看见它自己和前面的词元，正好用来预测下一个词元。Llama、Qwen这些今天常见的模型，都是这一类。我们的模型也是这样。下面从入口到出口，把它的部件过一遍。
 
 
 
@@ -28,7 +28,7 @@
 
 ### RMSNorm
 
-每一个子层计算之前，先把每个词元的向量归一化一下，免得数值一层层越算越大，或者越算越小。我们用的是**RMSNorm**（Root Mean Square Normalization）：向量除以它自己的均方根，再逐元素乘一个可学习的权重 $\mathbf{g}$ ：
+每一个子层计算之前，先把每个词元的向量归一化一下，免得数值一层层越算越大，或者越算越小。我们用的是**RMSNorm**（Root Mean Square Normalization），出自《Root Mean Square Layer Normalization》（arXiv:1910.07467）：向量除以它自己的均方根，再逐元素乘一个可学习的权重 $\mathbf{g}$ ：
 
 $$
 \mathrm{RMSNorm}\left(\mathbf{x}\right) = \frac{\mathbf{x}}{\sqrt{\frac{1}{d}\sum_{i=1}^{d} x_i^2 + \epsilon}} \odot \mathbf{g}
@@ -50,13 +50,13 @@ $$
 
 公式里的 $\mathbf{M}$ 是**因果掩码**（Causal Mask），一个 $T \times T$ 的矩阵，对角线以上全是 $-\infty$ ，其余是0。加上它，第 $t$ 个词元给它后面的词元打的分都变成 $-\infty$ ，softmax之后权重是0，等于看不见后面。一个预测下一个词元的模型，不能偷看答案，靠的就是它。
 
-同样的计算，模型里同时做好几份，叫**多头注意力**（Multi-Head Attention）：512维切成8个头，每个头64维，各算各的注意力，结果拼回512维，再乘一个输出矩阵 $\mathbf{W}_O$ 。不同的头，可以关注不同的东西。我们用的是它的一个变种，**分组查询注意力**（Grouped-Query Attention，简称GQA）：查询有8个头，键和值却只有2个头，每4个查询头共用一组键和值。算键和值的两个矩阵因此小了四倍，推理时要缓存的键和值也少了四倍（第一本第六章）。
+同样的计算，模型里同时做好几份，叫**多头注意力**（Multi-Head Attention）：512维切成8个头，每个头64维，各算各的注意力，结果拼回512维，再乘一个输出矩阵 $\mathbf{W}_O$ 。不同的头，可以关注不同的东西。我们用的是它的一个变种，**分组查询注意力**（Grouped-Query Attention，简称GQA），出自《GQA: Training Generalized Multi-Query Transformer Models from Multi-Head Checkpoints》（arXiv:2305.13245）：查询有8个头，键和值却只有2个头，每4个查询头共用一组键和值。算键和值的两个矩阵因此小了四倍，推理时要缓存的键和值也少了四倍（第一本第六章）。
 
 
 
 ### RoPE
 
-注意力本身不知道词元的先后：把序列打乱，每个词元收集到的信息还是一样的。位置要另外告诉它。我们用的是**旋转位置编码**（Rotary Position Embedding，简称RoPE）：把查询和键的64维两两配成32对，每一对看成平面上的一个点，按词元所在的位置 $m$ 旋转一个角度 $m\theta_i$ 。32对转得有快有慢：
+注意力本身不知道词元的先后：把序列打乱，每个词元收集到的信息还是一样的。位置要另外告诉它。我们用的是**旋转位置编码**（Rotary Position Embedding，简称RoPE），出自《RoFormer: Enhanced Transformer with Rotary Position Embedding》（arXiv:2104.09864）：把查询和键的64维两两配成32对，每一对看成平面上的一个点，按词元所在的位置 $m$ 旋转一个角度 $m\theta_i$ 。32对转得有快有慢：
 
 $$
 \theta_i = 10000^{-i/32}, \quad i = 0, 1, \dots, 31
@@ -70,7 +70,7 @@ $$
 
 ### SwiGLU
 
-注意力之后是**前馈网络**（Feed-Forward Network，简称FFN）。它对每个词元单独计算，词元之间不再交流。我们用的是SwiGLU：两路并行，把512维升到1408维，其中一路过SiLU激活函数当开关，两路逐元素相乘，再降回512维：
+注意力之后是**前馈网络**（Feed-Forward Network，简称FFN）。它对每个词元单独计算，词元之间不再交流。我们用的是SwiGLU，出自《GLU Variants Improve Transformer》（arXiv:2002.05202）：两路并行，把512维升到1408维，其中一路过SiLU激活函数当开关，两路逐元素相乘，再降回512维：
 
 $$
 \mathrm{FFN}\left(\mathbf{x}\right) = \mathbf{W}_{\mathrm{down}}\left(\mathrm{SiLU}\left(\mathbf{W}_{\mathrm{gate}}\mathbf{x}\right) \odot \mathbf{W}_{\mathrm{up}}\mathbf{x}\right)

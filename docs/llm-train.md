@@ -2,9 +2,9 @@
 
 <BookSubtitle book="llm-train" />
 
-::: warning 施工中（WIP）
-书名待定，正文还在写。写完一章发一章，目录里能点开的就是已经发布的。还没发布的章节可以直接读仓库里的
-[toyllm_book2/chapters/](https://github.com/zxh0/vibe-writing/tree/main/toyllm_book2/chapters)，不过那些还只是草稿或提纲。构思见
+::: warning 初稿完成，修订中
+本书十三章的初稿已经写完，全部章节都已经放到站点上，正在逐章修订中。源文件在仓库的
+[toyllm_book2/chapters/](https://github.com/zxh0/vibe-writing/tree/main/toyllm_book2/chapters) 下，构思见
 [idea.md](https://github.com/zxh0/vibe-writing/blob/main/toyllm_book2/idea.md)。
 :::
 

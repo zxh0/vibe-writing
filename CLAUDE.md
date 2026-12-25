@@ -10,7 +10,7 @@ A Chinese-language vibe-writing workspace: several books in progress, side by si
 |------|------|--------|-------------------|
 | `llm_notes/` | standalone 图解 articles, `YYYY-MM-DD-Slug.md` | ongoing | — |
 | `toyllm_book1/` | 《自己动手写LLM推理引擎》 — hand-write an inference engine for SmolLM2-135M on CPU | drafting, the most mature | ✓ (plus `code/CLAUDE.md`) |
-| `toyllm_book2/` | 《自己动手训练LLM》 — sister book: train a small model from scratch, then run it on book 1's engine | drafting, ch01–ch04 | ✓ |
+| `toyllm_book2/` | 《自己动手训练LLM》 — sister book: train a small model from scratch, then run it on book 1's engine | first draft complete, ch01–ch13, under revision | ✓ |
 | `toyllm_book3/` | 《自己动手写智能体》 — third toyllm book: build a toy coding agent from scratch | plan, chapters are frames | ✓ |
 | `toyllm_book4/` | 《自己动手写深度学习框架》 — fourth toyllm book: write a toy PyTorch (PyToych) on NumPy, checked against real torch, ending with a model book 1's engine can run | plan, chapters are frames | ✓ |
 | `toyllm_book5/` | 《自己动手写LLM算子》 — fifth toyllm book: replace book 1's engine's GPU kernels with hand-written CUDA and Triton, then port it to a TPU v5e with JAX and Pallas | drafting, ch01–ch14 on the site | ✓ |

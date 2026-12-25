@@ -5,10 +5,16 @@
 | 年份 | 论文 | 说了什么 | 章节 |
 | ---- | ---- | -------- | ---- |
 | 2022 | 《Training Compute-Optimal Large Language Models》（arXiv:2203.15556） | Chinchilla法则：算力固定时，训练的词元数取参数量的20倍左右最划算 | 第一章、第四章、第六章、第十二章 |
-| 2020 | 《Scaling Laws for Neural Language Models》（arXiv:2001.08361） | 训练的计算量 $C \approx 6ND$ ；loss随参数量、数据量和算力按幂律下降 | 第一章、第六章、第十二章 |
+| 2025 | 《SmolLM2: When Smol Goes Big -- Data-Centric Training of a Small Language Model》（arXiv:2502.02737） | SmolLM2的技术报告，本书的模型架构和数据配方都参照它 | 第一章 |
+| 2020 | 《Scaling Laws for Neural Language Models》（arXiv:2001.08361） | 训练的计算量 $C \approx 6ND$ ；loss随参数量、数据量和算力按幂律下降 | 第一章、第十二章 |
 | 2024 | 《The FineWeb Datasets: Decanting the Web for the Finest Text Data at Scale》（arXiv:2406.17557） | FineWeb和FineWeb-Edu，本书预训练用的语料 | 第二章 |
 | 2019 | 《Exploring the Limits of Transfer Learning with a Unified Text-to-Text Transformer》（arXiv:1910.10683） | T5，以及整理C4语料用的过滤规则 | 第二章 |
 | 2021 | 《Scaling Language Models: Methods, Analysis & Insights from Training Gopher》（arXiv:2112.11446） | Gopher，以及它的过滤规则 | 第二章 |
+| 2017 | 《Attention Is All You Need》（arXiv:1706.03762） | 最早的Transformer，有编码器和解码器两半 | 第四章 |
+| 2019 | 《Root Mean Square Layer Normalization》（arXiv:1910.07467） | RMSNorm：只除以均方根，不减均值 | 第四章 |
+| 2023 | 《GQA: Training Generalized Multi-Query Transformer Models from Multi-Head Checkpoints》（arXiv:2305.13245） | GQA：几个查询头共用一组键和值 | 第四章 |
+| 2021 | 《RoFormer: Enhanced Transformer with Rotary Position Embedding》（arXiv:2104.09864） | RoPE：按位置旋转查询和键 | 第四章 |
+| 2020 | 《GLU Variants Improve Transformer》（arXiv:2002.05202） | SwiGLU：带开关的前馈网络 | 第四章 |
 | 2014 | 《Adam: A Method for Stochastic Optimization》（arXiv:1412.6980） | Adam优化器 | 第五章 |
 | 2017 | 《Decoupled Weight Decay Regularization》（arXiv:1711.05101） | AdamW：权重衰减直接作用在参数上，不经过梯度 | 第五章 |
 | 2020 | 《Language Models are Few-Shot Learners》（arXiv:2005.14165） | GPT-3；模型越大，学习率越小 | 第五章、第十二章 |

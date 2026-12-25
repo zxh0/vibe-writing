@@ -210,7 +210,7 @@ What from my eye, boyet as sistor,
 
 模型有了，该喂多少数据？2022年DeepMind在论文《Training Compute-Optimal Large Language Models》（arXiv:2203.15556）里给出了一个经验法则：在计算量固定的前提下，训练的词元数大约取参数量的20倍，最划算。这篇论文训练的模型叫Chinchilla，所以这条经验通常被称为Chinchilla法则。
 
-按这个比例，26.7M参数的模型，大约要训5.3亿个词元。今天的大模型往往训练得远比这个比例多，比如SmolLM2-135M训了大约2万亿个词元，是参数量的一万多倍，因为它们更在乎训练完之后用起来的效果，而不只是训练本身划不划算。我们预算有限，就按Chinchilla的比例来。
+按这个比例，26.7M参数的模型，大约要训5.3亿个词元。今天的大模型往往训练得远比这个比例多，比如SmolLM2-135M，按技术报告《SmolLM2: When Smol Goes Big -- Data-Centric Training of a Small Language Model》（arXiv:2502.02737）里的说法，训了大约2万亿个词元，是参数量的一万多倍，因为它们更在乎训练完之后用起来的效果，而不只是训练本身划不划算。我们预算有限，就按Chinchilla的比例来。
 
 
 
