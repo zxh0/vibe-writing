@@ -10,7 +10,8 @@
 - **Jouppi et al.，A Domain-Specific Supercomputer for Training Deep Neural Networks**（CACM 2020）。讲 TPU v2/v3，从推理芯片走向训练芯片：bfloat16、HBM、向量单元、片间互连和 pod。
 - **Jouppi et al.，Ten Lessons From Three Generations Shaped Google's TPUv4i**（ISCA 2021）。推理芯片 TPUv4i 的设计复盘，"十条教训"很适合作为本书各章取舍的对照。
 - **Jouppi et al.，TPU v4: An Optically Reconfigurable Supercomputer for Machine Learning with Hardware Support for Embeddings**（ISCA 2023，[arXiv](https://arxiv.org/abs/2304.01433)）。光交换（OCS）可重构拓扑，以及处理 embedding 的 SparseCore。
-- **Google Cloud TPU 文档**（[TPU7x / Ironwood](https://docs.cloud.google.com/tpu/docs/tpu7x)）。最新一代的官方规格：每芯片两个 chiplet、两个 TensorCore 和四个 SparseCore，192 GB HBM，BF16 峰值约 2,307 TFLOPS，一个 pod 9,216 颗芯片。各代的系统架构页也在这套文档里。
+- **Google Cloud TPU 文档**（[TPU7x / Ironwood](https://docs.cloud.google.com/tpu/docs/tpu7x)）。第七代 Ironwood 的官方规格：每芯片两个 chiplet、两个 TensorCore 和四个 SparseCore，192 GB HBM，BF16 峰值约 2,307 TFLOPS，一个 pod 9,216 颗芯片。各代的系统架构页也在这套文档里。
+- **第八代 TPU：8t 与 8i**（2026 年 4 月，[发布文章](https://blog.google/innovation-and-ai/infrastructure-and-cloud/google-cloud/eighth-generation-tpu-agentic-era/)，[技术详解](https://cloud.google.com/blog/products/compute/tpu-8t-and-tpu-8i-technical-deep-dive)）。第一次把训练和推理分成两颗芯片，是本书第 15、19 章的主要对照。目前只看过搜索摘要，具体规格写正文时要逐条核对原文。
 
 ## 二、开源的"小 TPU"项目：最接近本书的动手路线
 
@@ -54,7 +55,7 @@
 2. **开源小 TPU 项目**：能跑、能看波形，但规模停在一个小阵列，几乎不讲为什么，也不涉及训练之外的系统问题（片上存储层次、互连、pod）。
 3. **系统和使用视角的资料**（如 How to Scale Your Model）：把 TPU 当成黑盒来用，讲得清楚，但不回答"它为什么被设计成这样"。
 
-这本书可以占据的位置是：**面向初学者的中文书，以"假装从零设计"为叙事，把 TPU 从一个乘加单元一路推导到 Ironwood pod**。差异点包括：
+这本书可以占据的位置是：**面向初学者的中文书，以"假装从零设计"为叙事，把 TPU 从一个乘加单元一路推导到第八代的 8t 和 8i**。差异点包括：
 
 - 叙事是设计过程而不是结构介绍。每个部件都由一个具体问题引出，先给出读者自己可能想到的方案，再对照 Google 的选择。
 - 一个逐周期的 Python 模拟器贯穿全书，读者随时能测量阵列利用率和瓶颈，相当于 xpu_book1 里那套 benchmark 的角色。

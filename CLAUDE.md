@@ -16,7 +16,7 @@ A Chinese-language vibe-writing workspace: several books in progress, side by si
 | `toyllm_book5/` | 《自己动手写LLM算子》 — fifth toyllm book: replace book 1's engine's GPU kernels with hand-written CUDA and Triton, then port it to a TPU v5e with JAX and Pallas | drafting, ch01–ch14 on the site | ✓ |
 | `ann_book/` | 《人人能懂的人工神经网络》 — neural networks for general readers, told as history from the 1940s neuron to LLMs | first draft, ch00–ch15 and afterword; some figures pending | ✓ |
 | `xpu_book1/` | GPU 学习笔记 — one question: how to make a huge matmul fast | drafting, ch01–ch08 | ✓ |
-| `xpu_book2/` | 从零设计 TPU — the pair of `xpu_book1`: design a chip for matmul from first principles | plan, chapters are outlines | ✓ |
+| `xpu_book2/` | 从零设计 TPU — the pair of `xpu_book1`: design a chip for matmul from first principles | drafting, ch01–ch10 on the site | ✓ |
 | `infra_book/` | 《拆解大模型API》 — the infrastructure behind LLM API services (OpenAI, Claude, DeepSeek, Gemini), from public material only, following one request down the stack | first draft, ch01–ch13 | ✓ |
 
 **Every book has its own CLAUDE.md; read it before working on that book.** It holds only what differs from this file (layout, status, book-specific conventions) and points to the book's `README.md`/`outline.md`/`idea.md` for the plan rather than repeating it. This file holds what is true across the whole workspace. A new book gets a CLAUDE.md in the same shape.

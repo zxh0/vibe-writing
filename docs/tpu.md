@@ -2,8 +2,8 @@
 
 <BookSubtitle book="tpu" />
 
-::: warning 写作计划
-目前还是写作计划，各章只有大纲，没有发布的章节。大纲在仓库的
+::: warning 施工中（WIP）
+前十章（从一个乘加单元到拼成一颗推理芯片）已有初稿，写完一章发一章，目录里能点开的就是已经发布的，后面各章还只有大纲。源文件在仓库的
 [xpu_book2/](https://github.com/zxh0/vibe-writing/tree/main/xpu_book2) 下。
 :::
 
